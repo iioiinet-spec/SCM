@@ -1,0 +1,190 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCM C 문자열</title><style>body{font:16px/1.65 system-ui,sans-serif;color:#182c40;background:#edf3f8;margin:0}main{max-width:900px;margin:auto;padding:20px}section,.lab{background:white;padding:28px;margin:18px 0;border:1px solid #cbd5e1;border-radius:12px}h1,h2{color:#174d80}pre{white-space:pre-wrap;background:#f3f6fa;border:1px solid #cbd5e1;padding:12px;font:14px/1.45 monospace}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aab8c5;padding:7px;text-align:left}button,input,select,textarea{font:inherit;padding:8px;margin:4px;max-width:95%}button{background:#174d80;color:white;border:0;border-radius:6px;cursor:pointer}textarea{width:95%;height:75px}#cells{display:flex;flex-wrap:wrap;gap:5px}#cells span{border:1px solid #829ab1;padding:8px;text-align:center}nav{position:sticky;top:0;background:white;padding:8px;z-index:1} @media print{@page{size:A4;margin:15mm}body,section,pre,.lab{background:white!important;color:black!important}main{padding:0;max-width:none}nav,.lab,textarea,button{display:none!important}section{border:0;padding:0;margin:0;break-after:page}section:last-child{break-after:auto}h1,h2{color:black}pre{font-size:9pt;padding:5px}body{font-size:10pt;line-height:1.35}p{margin:5px 0}h2{font-size:13pt;margin:10px 0}body[data-print=problem] section:not(.problem),body[data-print=answer] section:not(.answer),body[data-print=lesson] section:not(.lesson){display:none}} </style><main><nav><button onclick="pr('all')">통합 인쇄</button><button onclick="pr('lesson')">개념 인쇄</button><button onclick="pr('problem')">문제만 인쇄</button><button onclick="pr('answer')">정답만 인쇄</button><button onclick="document.querySelector('.lab').scrollIntoView()">실습실</button></nav><div class="lab"><h1>SCM 문자열 함수 실습실</h1><p>ASCII 입력 전용 모의 실행입니다. 실제 C 컴파일러가 아닙니다.</p><label>문자열 <input id="s" value="Hello World"></label><label>검색·비교 값 <input id="q" value="World"></label><select id="fn"><option>fgets</option><option>strcspn</option><option>strlen</option><option>strcpy</option><option>strcat</option><option>strcmp</option><option>strncmp</option><option>strchr</option><option>strrchr</option><option>strstr</option><option>strtok</option></select><button onclick="run()">실행</button><button onclick="s.value='Hello World';q.value='World';fn.value='fgets';run()">초기화</button><p id="result" aria-live="polite"></p><div id="cells"></div></div><section class="lesson"><h1>01  fgets()와 문자열 입력</h1><p>학습 목표: 공백이 포함된 문장을 입력하고 string.h 함수로 처리한다. 표준 C에는 fget()이 없으며 fgets()는 문자열, fgetc()는 문자 하나를 읽는다.</p><pre>char str[100];
+if (fgets(str, sizeof(str), stdin) == NULL)
+    return 0;</pre><p>최대 배열 크기 - 1 바이트를 읽고 종료문자 \0을 붙인다. 공간이 충분하면 Enter에 해당하는 \n도 저장한다. 성공 시 배열 주소, 실패 시 NULL을 반환한다.</p><table><tr><th>비교</th><th>scanf(&quot;%s&quot;, str)</th><th>fgets()</th></tr><tr><td>공백</td><td>공백에서 멈춤</td><td>공백 포함</td></tr><tr><td>개행</td><td>저장하지 않음</td><td>공간이 있으면 저장</td></tr><tr><td>길이 제한</td><td>%99s 등 지정</td><td>배열 크기 전달</td></tr></table><h2>메모리 구조: Hello 입력</h2><pre>index  0  1  2  3  4   5   6   7
+       H  e  l  l  o  \n  \0  ?
+제거 후 H  e  l  l  o  \0  \0  ?</pre><p>?는 초기화되지 않은 영역이다. strlen은 종료문자 이전의 바이트 수를 반환한다. UTF-8 한글은 일반적으로 한 글자가 3바이트이다.</p><h2>기본 공식</h2><pre>str[strcspn(str, &quot;\n&quot;)] = &#x27;\0&#x27;;</pre><p>입력이 너무 길면 한 줄 전체를 읽지 못한다. 이 교재는 각 입력 줄이 버퍼에 개행까지 들어가는 경우를 가정한다.</p></section><section class="lesson"><h1>02  string.h 함수 사전</h1><table><tr><th>함수</th><th>기능 및 사용 예</th></tr><tr><td>strlen</td><td>길이: strlen(s)</td></tr><tr><td>strcpy</td><td>복사: strcpy(a, b)</td></tr><tr><td>strncpy</td><td>최대 n바이트 복사: strncpy(a,b,n)</td></tr><tr><td>strcat</td><td>연결: strcat(a,b)</td></tr><tr><td>strncat</td><td>최대 n바이트 추가: strncat(a,b,n)</td></tr><tr><td>strcmp</td><td>비교: strcmp(a,b)</td></tr><tr><td>strncmp</td><td>앞 n바이트 비교: strncmp(a,b,n)</td></tr><tr><td>strchr</td><td>첫 문자 주소: strchr(s,&#x27;a&#x27;)</td></tr><tr><td>strrchr</td><td>마지막 문자 주소: strrchr(s,&#x27;a&#x27;)</td></tr><tr><td>strstr</td><td>부분 문자열 주소: strstr(s,&quot;abc&quot;)</td></tr><tr><td>strtok</td><td>토큰 분리: strtok(s,&quot; &quot;)</td></tr><tr><td>strcspn</td><td>금지 문자 전까지 길이: strcspn(s,&quot;\n&quot;)</td></tr><tr><td>strspn</td><td>허용 문자로 시작하는 길이: strspn(s,&quot;0123456789&quot;)</td></tr><tr><td>memset</td><td>바이트 초기화: memset(s,0,sizeof(s))</td></tr><tr><td>memcpy</td><td>겹치지 않는 영역 복사: memcpy(a,b,n)</td></tr><tr><td>memmove</td><td>겹치는 영역 복사 가능: memmove(a,a+1,n)</td></tr></table><p>복사·연결 대상 배열은 충분히 커야 한다. strncpy는 종료문자를 보장하지 않을 수 있다. strcmp는 음수/0/양수만 보장한다. 검색 함수는 실패 시 NULL을 반환한다.</p></section><section class="lesson"><h1>03  핵심 패턴 01–02</h1><h2>01. 개행 제거 / strcspn</h2><p>개행을 종료문자로 바꾼다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    printf(&quot;[%s]\n&quot;, s);
+    return 0;
+}</pre><p>입력: Hello World    출력: [Hello World]</p><h2>02. 길이 / strlen</h2><p>공백도 포함한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    printf(&quot;%zu\n&quot;, strlen(s));
+    return 0;
+}</pre><p>입력: Hello World    출력: 11</p></section><section class="lesson"><h1>04  핵심 패턴 03–04</h1><h2>03. 복사 / strcpy</h2><p>대상 배열의 용량을 확인한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    char b[200];
+    strcpy(b, s);
+    printf(&quot;%s\n&quot;, b);
+    return 0;
+}</pre><p>입력: Coding is fun    출력: Coding is fun</p><h2>04. 연결 / strcat</h2><p>s의 용량을 200으로 두고 첫 입력은 100으로 제한한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    char b[100];
+    if (!fgets(b, sizeof b, stdin)) return 0;
+    b[strcspn(b, &quot;\n&quot;)] = 0;
+    strcat(s, &quot; &quot;);
+    strcat(s, b);
+    puts(s);
+    return 0;
+}</pre><p>입력: Hello / Python and C    출력: Hello Python and C</p></section><section class="lesson"><h1>05  핵심 패턴 05–06</h1><h2>05. 비교 / strcmp</h2><p>문자열 비교에는 == 대신 strcmp를 사용한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    puts(strcmp(s, &quot;coding123&quot;) == 0 ? &quot;PASS&quot; : &quot;FAIL&quot;);
+    return 0;
+}</pre><p>입력: coding123    출력: PASS</p><h2>06. 접두사 / strncmp</h2><p>앞의 3바이트만 비교한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    puts(strncmp(s, &quot;ABC&quot;, 3) == 0 ? &quot;YES&quot; : &quot;NO&quot;);
+    return 0;
+}</pre><p>입력: ABCDEFG    출력: YES</p></section><section class="lesson"><h1>06  핵심 패턴 07–08</h1><h2>07. 문자 검색 / strchr</h2><p>주소 차이로 인덱스를 구한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    char *p = strchr(s, &#x27;a&#x27;);
+    if (p) printf(&quot;%td\n&quot;, p-s);
+    else puts(&quot;-1&quot;);
+    return 0;
+}</pre><p>입력: banana    출력: 1</p><h2>08. 부분 문자열 / strstr</h2><p>대소문자를 구분한다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    puts(strstr(s, &quot;coding&quot;) ? &quot;FOUND&quot; : &quot;NOT FOUND&quot;);
+    return 0;
+}</pre><p>입력: I love coding very much    출력: FOUND</p></section><section class="lesson"><h1>07  핵심 패턴 09–10</h1><h2>09. 단어 분리 / strtok</h2><p>원본의 구분문자를 종료문자로 바꾼다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    char *p = strtok(s, &quot; &quot;);
+    while (p) {
+        puts(p);
+        p = strtok(NULL, &quot; &quot;);
+    }
+    return 0;
+}</pre><p>입력: I love C programming    출력: I / love / C / programming</p><h2>10. 단어 개수 / strtok</h2><p>연속 구분문자는 건너뛴다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    int count = 0;
+    for (char *p = strtok(s, &quot; \t&quot;); p;
+         p = strtok(NULL, &quot; \t&quot;)) count++;
+    printf(&quot;%d\n&quot;, count);
+    return 0;
+}</pre><p>입력: I   love computer programming    출력: 4</p></section><section class="lesson"><h1>08  핵심 패턴 11–12</h1><h2>11. 숫자 합 / strtok + atoi</h2><p>stdlib.h 필요. 올바른 정수와 합이 int 범위라는 가정이다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    int sum = 0;
+    for (char *p = strtok(s, &quot;,&quot;); p;
+         p = strtok(NULL, &quot;,&quot;)) sum += atoi(p);
+    printf(&quot;%d\n&quot;, sum);
+    return 0;
+}</pre><p>입력: 10,20,30,40,50    출력: 150</p><h2>12. 회문 / strlen</h2><p>앞뒤 대칭 위치를 비교한다. ASCII 기준이다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    int n = (int)strlen(s), ok = 1;
+    for (int i=0; i&lt;n/2; i++)
+        if (s[i] != s[n-1-i]) { ok=0; break; }
+    puts(ok ? &quot;YES&quot; : &quot;NO&quot;);
+    return 0;
+}</pre><p>입력: level    출력: YES</p></section><section class="lesson"><h1>09  scanf와 fgets 혼용 및 기본 템플릿</h1><p>scanf로 정수를 읽은 뒤 남은 개행 때문에 fgets가 빈 줄을 읽을 수 있다. fflush(stdin)은 표준 C의 해결책이 아니다.</p><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    int n, ch;
+    char s[100];
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    while ((ch=getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF) {}
+    for (int i=0; i&lt;n; i++) {
+        if (!fgets(s, sizeof s, stdin)) break;
+        s[strcspn(s, &quot;\n&quot;)] = 0;
+        puts(s);
+    }
+    return 0;
+}</pre><p>입력: 3 / Hello World / I love coding / C programming. 출력: 세 문장을 각각 한 줄에 출력한다.</p><h2>문제풀이 기본 템플릿</h2><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+int main(void) {
+    char s[200];
+    if (!fgets(s, 100, stdin)) return 0;
+    s[strcspn(s, &quot;\n&quot;)] = 0;
+    int len = (int)strlen(s);
+    for (int i=0; i&lt;len; i++) {
+        // 조건에 맞는 문자열 처리
+    }
+    // 결과 출력
+    return 0;
+}</pre></section><section class="problem"><h1>실습 문제 01–05</h1><p>입력은 영문 ASCII 기준이며 한 줄은 최대 98바이트이다. 예제와 같은 형식으로 출력한다.</p><h2>01. 문장 출력</h2><p>문제: 문장 출력 결과를 출력하시오.</p><p>입력 예: Hello World   출력 예: Hello World</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>02. 문자열 길이</h2><p>문제: 문자열 길이 결과를 출력하시오.</p><p>입력 예: Hello World   출력 예: 11</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>03. 문자열 복사</h2><p>문제: 문자열 복사 결과를 출력하시오.</p><p>입력 예: Coding   출력 예: Coding</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>04. 두 줄 연결</h2><p>문제: 두 줄 연결 결과를 출력하시오.</p><p>입력 예: Kim / Min   출력 예: Kim Min</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>05. 비밀번호 검사</h2><p>문제: 비밀번호 검사 결과를 출력하시오.</p><p>입력 예: coding123   출력 예: PASS</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p></section><section class="problem"><h1>실습 문제 06–10</h1><p>입력은 영문 ASCII 기준이며 한 줄은 최대 98바이트이다. 예제와 같은 형식으로 출력한다.</p><h2>06. 사전식 비교 (apple과 비교)</h2><p>문제: 사전식 비교 (apple과 비교) 결과를 출력하시오.</p><p>입력 예: banana   출력 예: AFTER</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>07. a 최초 위치</h2><p>문제: a 최초 위치 결과를 출력하시오.</p><p>입력 예: banana   출력 예: 1</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>08. a 마지막 위치</h2><p>문제: a 마지막 위치 결과를 출력하시오.</p><p>입력 예: banana   출력 예: 5</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>09. coding 검색</h2><p>문제: coding 검색 결과를 출력하시오.</p><p>입력 예: I love coding   출력 예: FOUND</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>10. 공백 개수</h2><p>문제: 공백 개수 결과를 출력하시오.</p><p>입력 예: a b c   출력 예: 2</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p></section><section class="problem"><h1>실습 문제 11–15</h1><p>입력은 영문 ASCII 기준이며 한 줄은 최대 98바이트이다. 예제와 같은 형식으로 출력한다.</p><h2>11. 단어 분리</h2><p>문제: 단어 분리 결과를 출력하시오.</p><p>입력 예: I love C   출력 예: I / love / C</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>12. 가장 긴 단어 (동률이면 첫 단어)</h2><p>문제: 가장 긴 단어 (동률이면 첫 단어) 결과를 출력하시오.</p><p>입력 예: I love coding   출력 예: coding</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>13. 쉼표 정수 합</h2><p>문제: 쉼표 정수 합 결과를 출력하시오.</p><p>입력 예: 10,20,30   출력 예: 60</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>14. 회문 검사</h2><p>문제: 회문 검사 결과를 출력하시오.</p><p>입력 예: level   출력 예: YES</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p><h2>15. ana 등장 횟수 (겹침 포함)</h2><p>문제: ana 등장 횟수 (겹침 포함) 결과를 출력하시오.</p><p>입력 예: banana   출력 예: 2</p><textarea placeholder="C 코드를 작성하세요"></textarea><p>풀이: _________________________________________________</p></section><section class="answer"><h1>정답 코드 01–03</h1><p>공통 헤더와 입력 코드는 09쪽 기본 템플릿을 사용한다. 아래 코드는 개행 제거 이후에 넣는 핵심 정답이다.</p><h2>01. 문장 출력</h2><pre>puts(s);</pre><p>예제 결과: Hello World</p><h2>02. 문자열 길이</h2><pre>printf(&quot;%zu\n&quot;, strlen(s));</pre><p>예제 결과: 11</p><h2>03. 문자열 복사</h2><pre>char b[200];
+strcpy(b, s);
+printf(&quot;%s\n&quot;, b);</pre><p>예제 결과: Coding</p></section><section class="answer"><h1>정답 코드 04–06</h1><p>공통 헤더와 입력 코드는 09쪽 기본 템플릿을 사용한다. 아래 코드는 개행 제거 이후에 넣는 핵심 정답이다.</p><h2>04. 두 줄 연결</h2><pre>char b[100];
+if (!fgets(b, sizeof b, stdin)) return 0;
+b[strcspn(b, &quot;\n&quot;)] = 0;
+strcat(s, &quot; &quot;);
+strcat(s, b);
+puts(s);</pre><p>예제 결과: Kim Min</p><h2>05. 비밀번호 검사</h2><pre>puts(strcmp(s, &quot;coding123&quot;) == 0 ? &quot;PASS&quot; : &quot;FAIL&quot;);</pre><p>예제 결과: PASS</p><h2>06. 사전식 비교 (apple과 비교)</h2><pre>int r=strcmp(s,&quot;apple&quot;);
+puts(r&lt;0?&quot;BEFORE&quot;:r&gt;0?&quot;AFTER&quot;:&quot;EQUAL&quot;);</pre><p>예제 결과: AFTER</p></section><section class="answer"><h1>정답 코드 07–09</h1><p>공통 헤더와 입력 코드는 09쪽 기본 템플릿을 사용한다. 아래 코드는 개행 제거 이후에 넣는 핵심 정답이다.</p><h2>07. a 최초 위치</h2><pre>char *p = strchr(s, &#x27;a&#x27;);
+if (p) printf(&quot;%td\n&quot;, p-s);
+else puts(&quot;-1&quot;);</pre><p>예제 결과: 1</p><h2>08. a 마지막 위치</h2><pre>char *p = strrchr(s, &#x27;a&#x27;);
+if (p) printf(&quot;%td\n&quot;, p-s);
+else puts(&quot;-1&quot;);</pre><p>예제 결과: 5</p><h2>09. coding 검색</h2><pre>puts(strstr(s, &quot;coding&quot;) ? &quot;FOUND&quot; : &quot;NOT FOUND&quot;);</pre><p>예제 결과: FOUND</p></section><section class="answer"><h1>정답 코드 10–12</h1><p>공통 헤더와 입력 코드는 09쪽 기본 템플릿을 사용한다. 아래 코드는 개행 제거 이후에 넣는 핵심 정답이다.</p><h2>10. 공백 개수</h2><pre>int n=0;
+for(int i=0;s[i];i++) if(s[i]==&#x27; &#x27;) n++;
+printf(&quot;%d\n&quot;,n);</pre><p>예제 결과: 2</p><h2>11. 단어 분리</h2><pre>char *p = strtok(s, &quot; &quot;);
+while (p) {
+    puts(p);
+    p = strtok(NULL, &quot; &quot;);
+}</pre><p>예제 결과: I / love / C</p><h2>12. 가장 긴 단어 (동률이면 첫 단어)</h2><pre>char *best=&quot;&quot;;
+for(char *p=strtok(s,&quot; &quot;);p;p=strtok(NULL,&quot; &quot;))
+    if(strlen(p)&gt;strlen(best)) best=p;
+puts(best);</pre><p>예제 결과: coding</p></section><section class="answer"><h1>정답 코드 13–15</h1><p>공통 헤더와 입력 코드는 09쪽 기본 템플릿을 사용한다. 아래 코드는 개행 제거 이후에 넣는 핵심 정답이다.</p><h2>13. 쉼표 정수 합</h2><pre>int sum = 0;
+for (char *p = strtok(s, &quot;,&quot;); p;
+     p = strtok(NULL, &quot;,&quot;)) sum += atoi(p);
+printf(&quot;%d\n&quot;, sum);</pre><p>예제 결과: 60</p><h2>14. 회문 검사</h2><pre>int n = (int)strlen(s), ok = 1;
+for (int i=0; i&lt;n/2; i++)
+    if (s[i] != s[n-1-i]) { ok=0; break; }
+puts(ok ? &quot;YES&quot; : &quot;NO&quot;);</pre><p>예제 결과: YES</p><h2>15. ana 등장 횟수 (겹침 포함)</h2><pre>int n=0;
+for(char *p=s;(p=strstr(p,&quot;ana&quot;))!=NULL;p++) n++;
+printf(&quot;%d\n&quot;,n);</pre><p>예제 결과: 2</p></section></main><script>function pr(m){document.body.dataset.print=m;window.print()}function run(){let a=s.value,b=q.value,f=fn.value,r='',v=a;if(/[^\x20-\x7e]/.test(a+b)){result.textContent='영문 ASCII만 입력하세요';cells.replaceChildren();return}switch(f){case'fgets':v=a+'\n';r='개행 포함 입력';break;case'strcspn':r=a.length;break;case'strlen':r=a.length;break;case'strcpy':r=a;break;case'strcat':r=v=a+b;break;case'strcmp':r=a===b?0:a<b?'음수':'양수';break;case'strncmp':r=a.slice(0,3)===b.slice(0,3)?0:a.slice(0,3)<b.slice(0,3)?'음수':'양수';break;case'strchr':case'strrchr':r=b?(f==='strchr'?a.indexOf(b[0]):a.lastIndexOf(b[0])):a.length;break;case'strstr':r=a.indexOf(b);break;case'strtok':r=a.split(/ +/).filter(Boolean).join(' | ');break}result.textContent='결과: '+(r===-1?'NULL':r);cells.replaceChildren();[...v,'\0'].forEach((c,i)=>{let e=document.createElement('span');e.textContent=i+' : '+(c==='\n'?'\\n':c==='\0'?'\\0':c===' '?'공백':c);cells.append(e)})}document.querySelectorAll('.lab input,.lab select').forEach(e=>e.addEventListener('input',run));run();</script></html>
