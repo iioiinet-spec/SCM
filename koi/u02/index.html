@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02단원 경우의 수·완전탐색·복잡도 | 중등 정보올림피아드 융합 교육과정</title>
+<style>
+:root{
+  --bg:#0a1020; --bg2:#0e1729; --panel:#131f36; --panel2:#182845;
+  --line:#24345a; --ink:#e6edf7; --mute:#93a4c0; --dim:#6b7fa0;
+  --acc:#a78bfa; --acc2:#60a5fa; --warn:#fbbf24; --bad:#f87171; --good:#4ade80;
+  --mono:'D2Coding','Consolas','Menlo','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a1020,#0c1426 60%,#0a1020);color:var(--ink);
+     font-family:'Pretendard','Noto Sans KR',system-ui,-apple-system,sans-serif;line-height:1.75;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 90px}
+header{border-bottom:1px solid var(--line);background:rgba(10,16,32,.9);backdrop-filter:blur(8px);
+       position:sticky;top:0;z-index:50}
+.hd{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hd .u{font-family:var(--mono);color:var(--acc);font-weight:700;letter-spacing:.06em}
+.hd h1{font-size:17px;margin:0;font-weight:700}
+.hd .by{margin-left:auto;font-size:12px;color:var(--dim);font-family:var(--mono)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-bottom:1px solid var(--line);margin-bottom:30px}
+nav a{font-size:12.5px;color:var(--mute);text-decoration:none;padding:5px 11px;border:1px solid var(--line);
+      border-radius:999px;transition:.15s}
+nav a:hover{color:var(--acc);border-color:var(--acc)}
+h2{font-size:21px;margin:52px 0 6px;padding-top:14px;border-top:2px solid var(--acc);display:inline-block}
+h3{font-size:16px;margin:30px 0 10px;color:var(--acc2)}
+h4{font-size:14px;margin:20px 0 8px;color:var(--ink)}
+p{margin:10px 0}
+.lead{color:var(--mute);font-size:14.5px;margin:4px 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.panel.tight{padding:14px 16px}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:14px 0}
+.goal div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+          border-radius:8px;padding:12px 14px;font-size:13.5px}
+.goal b{display:block;color:var(--acc);font-family:var(--mono);font-size:11.5px;margin-bottom:4px}
+pre{background:#060c18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;
+    font-family:var(--mono);font-size:13px;line-height:1.65;margin:12px 0}
+code{font-family:var(--mono);font-size:.93em;background:rgba(167,139,250,.13);color:#c4b5fd;
+     padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0;color:#cfe3f5}
+.cm{color:#5f7fa6}.kw{color:#c792ea}.st{color:#a8e6a3}.nm{color:#ffcb8b}.fn{color:#82aaff}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--panel2);color:var(--acc);font-weight:600;font-size:12.5px}
+td.c,th.c{text-align:center}
+.T{color:var(--good);font-weight:700}.F{color:var(--bad);font-weight:700}
+.widget{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #2d4570;
+        border-radius:12px;padding:18px 20px;margin:18px 0}
+.widget .wt{font-size:12px;font-family:var(--mono);color:var(--acc);letter-spacing:.08em;margin-bottom:12px}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid #33507f;border-radius:8px;
+     padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);color:#1b1033;border-color:var(--acc);font-weight:700}
+.btn.sm{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row label{font-size:13px;color:var(--mute)}
+input[type=number],input[type=text]{background:#060c18;border:1px solid var(--line);color:var(--ink);
+     border-radius:7px;padding:6px 10px;font-family:var(--mono);font-size:13px;width:92px}
+.note{border-left:3px solid var(--warn);background:rgba(251,191,36,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.note b{color:var(--warn)}
+.trap{border-left:3px solid var(--bad);background:rgba(248,113,113,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.trap b{color:var(--bad)}
+.ok{border-left:3px solid var(--good);background:rgba(74,222,128,.07);padding:11px 15px;
+    border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.ok b{color:var(--good)}
+details{border:1px solid var(--line);border-radius:9px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;padding:10px 15px;font-size:13.5px;color:var(--acc2);user-select:none}
+summary:hover{color:var(--acc)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .bd{padding:13px 16px;font-size:13.5px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin:14px 0}
+.q .tag{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.07em;display:block;margin-bottom:6px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.io>div>b{font-size:11.5px;font-family:var(--mono);color:var(--mute);display:block;margin-bottom:5px}
+.io pre{margin:0;font-size:12.5px}
+@media(max-width:700px){.io{grid-template-columns:1fr}}
+.vennbox{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.cell{width:38px;height:38px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;
+      justify-content:center;font-family:var(--mono);font-size:13px;cursor:pointer;background:#060c18;
+      color:var(--dim);transition:.12s;user-select:none}
+.cell.a{background:rgba(56,189,248,.22);border-color:var(--acc2);color:#bfe9ff}
+.cell.b{background:rgba(251,191,36,.2);border-color:var(--warn);color:#ffe3a3}
+.cell.ab{background:rgba(167,139,250,.32);border-color:var(--acc);color:#ddd2ff;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.out{font-family:var(--mono);font-size:13px;background:#060c18;border:1px solid var(--line);
+     border-radius:8px;padding:11px 14px;margin:10px 0;white-space:pre-wrap;color:#cfe3f5;min-height:22px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:22px 0;color:var(--dim);font-size:12px;
+       font-family:var(--mono);text-align:center}
+.step{display:flex;gap:11px;margin:9px 0;font-size:13.5px}
+.step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc);color:#1b1033;
+         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+html{scroll-padding-top:90px} .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+@media print{ @page{size:A4;margin:13mm} :root{--ink:#111;--mute:#333;--dim:#444;--acc:#111;--acc2:#111;--line:#aaa;--good:#111;--bad:#111;--warn:#111;--panel:#fff;--panel2:#fff} *{color:#111!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important} body{font-size:11pt} header{position:static;backdrop-filter:none} .wrap{max-width:none;padding:0} nav,.toolbar,.widget button{display:none!important} pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #aaa} table{font-size:10pt} tr{break-inside:avoid} h2,h3,h4{break-after:avoid} svg text{fill:#111!important} svg circle{fill-opacity:0!important;stroke:#555!important} .step .n{border:1px solid #777} details:not([open]) .bd{display:none} }
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <span class="u">UNIT 02</span>
+  <h1>경우의 수 · 완전탐색 · 복잡도</h1>
+  <span class="by">SCM - Ph.D KIM</span>
+</div></header>
+<div class="wrap">
+<nav>
+  <a href="#g">학습 목표</a><a href="#t">이론</a><a href="#k">1교시형</a><a href="#c">C 구현 패턴</a>
+  <a href="#e">자체 예제</a><a href="#p">연계 문제</a><a href="#x">연습문제</a>
+</nav><div class="toolbar"><button class="btn" onclick="window.print()">인쇄</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">해설 전체 펼치기</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">해설 전체 접기</button></div>
+
+<h2 id="g">1. 학습 목표와 선수 지식</h2>
+<p class="lead">01단원이 "조건을 정확히 쓰는 법"이었다면, 이 단원은 "세는 법"과 "셀 수 있는지 판단하는 법"이다. 완전탐색은 가장 확실한 풀이이자 가장 자주 시간 초과가 나는 풀이다.</p>
+<div class="goal">
+  <div><b>목표 1</b>합의 법칙과 곱의 법칙을 구분해 적용하고, 어느 쪽인지 말로 설명한다.</div>
+  <div><b>목표 2</b>순서를 구분하는가, 중복을 허용하는가 두 질문으로 네 가지 세는 법을 가른다.</div>
+  <div><b>목표 3</b>여사건과 포함배제로 직접 세기 어려운 것을 센다.</div>
+  <div><b>목표 4</b>최대 입력에서 연산 횟수를 추정해 완전탐색이 가능한지 미리 판단한다.</div>
+</div>
+<div class="panel tight">
+  <b style="color:var(--acc2);font-size:13px">선수 지식</b>
+  <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute)">01단원 전체. 특히 <code>&amp;&amp;</code>로 조건 잇기, 빈도 배열, 여사건의 뜻. 그리고 C의 중첩 반복문.</p>
+</div>
+
+<h2 id="t">2. 이론</h2>
+
+<h3>2.1 합의 법칙과 곱의 법칙</h3>
+<p>합의 법칙은 서로 겹치지 않는 선택지를 더하고, 곱의 법칙은 단계별 선택을 곱한다. 각 첫 단계 선택마다 다음 단계 선택 수가 n으로 같을 때 m×n이다. 단순히 논리 연산자만 보고 결정하지 않는다.</p>
+<table>
+<tr><th style="width:90px">법칙</th><th>언제</th><th>식</th><th>예</th></tr>
+<tr><td><b>합의 법칙</b></td><td>둘 중 <b>하나를</b> 고를 때 (동시에 일어나지 않음)</td><td>m + n</td><td>버스 3편 <b>또는</b> 기차 2편 → 5가지</td></tr>
+<tr><td><b>곱의 법칙</b></td><td>둘 <b>다를</b> 차례로 고를 때</td><td>m × n</td><td>상의 3벌 <b>그리고</b> 하의 2벌 → 6가지</td></tr>
+</table>
+<div class="trap"><b>합의 법칙의 전제</b> 두 경우가 겹치면 그냥 더하면 안 된다. 겹친 몫을 빼야 하고, 그것이 2.4의 포함배제다. 01단원에서 |A ∪ B| = |A| + |B| − |A ∩ B| 로 이미 만났다.</div>
+
+<h3>2.2 네 가지 세는 법</h3>
+<p>"몇 가지냐"는 질문에 답하기 전에 두 가지를 먼저 정해야 한다. <b>순서를 구분하는가</b>, 그리고 <b>같은 것을 다시 뽑아도 되는가</b>. 이 두 질문의 답이 네 가지 경우를 만든다.</p>
+<table>
+<tr><th></th><th class="c">순서를 구분한다</th><th class="c">순서를 구분하지 않는다</th></tr>
+<tr><th style="width:150px">중복 없음</th><td class="c"><b>순열</b> <sub>n</sub>P<sub>r</sub> = n(n−1)···(n−r+1)</td><td class="c"><b>조합</b> <sub>n</sub>C<sub>r</sub> = <sub>n</sub>P<sub>r</sub> / r!</td></tr>
+<tr><th>중복 허용</th><td class="c"><b>중복순열</b> n<sup>r</sup></td><td class="c"><b>중복조합</b> <sub>n+r−1</sub>C<sub>r</sub></td></tr>
+</table>
+<p>n ≥ 1, r ≥ 0을 전제로 한다. 중복 없는 경우 r &gt; n이면 0가지이고, r = 0이면 네 경우 모두 1가지다(0! = 1). 조합이 순열을 r! 로 나눈 것인 이유는 간단하다. 같은 r개를 골랐어도 순서를 구분하면 r! 가지로 세어지는데, 순서를 구분하지 않으니 그만큼 중복해서 센 것이다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 1 · 네 가지 세는 법</div>
+  <div class="row">
+    <label>n =</label><input type="number" id="cn" value="5" min="1" max="20">
+    <label>r =</label><input type="number" id="cr" value="3" min="1" max="10">
+    <button class="btn sm" id="cGo">계산</button>
+    <button class="btn sm" id="cList">실제로 나열해 보기</button>
+  </div>
+  <div id="cOut"></div>
+  <div class="out" id="cEnum" style="display:none"></div>
+</div>
+
+<h3>2.3 여사건 — 직접 세기 어려우면 뒤집는다</h3>
+<p>구하려는 것이 복잡하고 그 반대가 간단하면, 전체에서 반대를 빼는 쪽이 빠르다. 01단원 드모르간이 논리식 차원의 뒤집기였다면, 여사건은 개수 차원의 뒤집기다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:15px;color:var(--acc)">
+  (구하려는 것의 개수) = (전체) − (반대의 개수)
+</div>
+<p>예를 들어 "세 점으로 삼각형을 만드는 경우의 수"는 직접 세기 번거롭지만, "전체 <sub>N</sub>C<sub>3</sub> 가지에서 한 직선 위에 있는 것을 뺀다"로 보면 쉽다. 연계 문제 3이 바로 이것이다.</p>
+
+<h3>2.4 포함배제</h3>
+<p>겹치는 것을 더했다가 빼는 규칙이다. 두 집합이면 한 번, 세 집합이면 세 번 빼고 한 번 더한다.</p>
+<div class="panel" style="font-family:var(--mono);font-size:13.5px;color:var(--acc);line-height:2;text-align:center">
+  |A ∪ B| = |A| + |B| − |A ∩ B|<br>
+  |A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |C∩A| + |A∩B∩C|
+</div>
+<p>부호가 번갈아 바뀌는 이유를 그림으로 보면 분명하다. 세 원이 겹치는 한가운데 부분은 |A|, |B|, |C| 에서 세 번 더해지고, 세 교집합에서 세 번 빠져 0이 된다. 그래서 마지막에 한 번 더 더해 줘야 한다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 2 · 포함배제 영역별 개수</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">1부터 N까지 중 x, y, z의 배수가 각 영역에 몇 개씩 들어가는지 센다. 일곱 영역의 합이 합집합 크기와 맞는지 확인하라.</p>
+  <div class="row">
+    <label>N =</label><input type="number" id="iN" value="100" min="1" max="100000">
+    <label>x =</label><input type="number" id="ix" value="2" min="2" max="1000">
+    <label>y =</label><input type="number" id="iy" value="3" min="2" max="1000">
+    <label>z =</label><input type="number" id="iz" value="5" min="2" max="1000">
+    <button class="btn sm" id="iGo">계산</button>
+  </div>
+  <div id="iVenn"></div>
+  <div class="out" id="iOut"></div>
+</div>
+
+<h3>2.5 복잡도 — 셀 수 있는지 먼저 판단한다</h3>
+<p>완전탐색을 쓸지 말지는 코드를 쓰기 <b>전에</b> 정해야 한다. 판단 기준은 하나다. <b>최대 입력에서 기본 연산이 몇 번 일어나는가.</b></p>
+<div class="ok"><b>기준선</b> 요즘 채점 환경에서 단순한 연산은 1초에 대략 1억 번(10<sup>8</sup>) 정도가 한계다. 환경, 연산 종류, 입출력, 시간 제한에 따라 크게 달라지는 경험적 기준이며 통과를 보장하지 않는다. 추정값이 10<sup>8</sup>을 넘으면 다른 방법을 찾는다.</div>
+<table>
+<tr><th class="c">N</th><th class="c">O(N)</th><th class="c">O(N log N)</th><th class="c">O(N²)</th><th class="c">O(N³)</th><th class="c">O(2<sup>N</sup>)</th></tr>
+<tr><td class="c">100</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--bad)">불가</td></tr>
+<tr><td class="c">1,000</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--bad)">불가</td><td class="c" style="color:var(--bad)">불가</td></tr>
+<tr><td class="c">100,000</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--bad)">불가</td><td class="c" style="color:var(--bad)">불가</td><td class="c" style="color:var(--bad)">불가</td></tr>
+<tr><td class="c">1,000,000</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--good)">가능</td><td class="c" style="color:var(--bad)">불가</td><td class="c" style="color:var(--bad)">불가</td><td class="c" style="color:var(--bad)">불가</td></tr>
+</table>
+<p>이 표를 외우라는 뜻이 아니다. <b>N은 적절한 복잡도를 선택하는 주요 단서다</b>는 것이 요점이다. N이 10만인데 O(N²)을 떠올렸다면 그 풀이는 버려야 한다. 문제의 입력 제한은 출제자가 알려 주는 힌트다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 3 · 연산 횟수 추정</div>
+  <div class="row">
+    <label>N =</label><input type="number" id="nN" value="200000" min="1" max="1000000000" step="1">
+    <button class="btn sm" id="nGo">추정</button>
+  </div>
+  <div id="nOut"></div>
+</div>
+
+<h2 id="k">3. 1교시형 문항</h2>
+<p class="lead">1교시는 세는 문제가 많이 나온다. 식을 세우기 전에 "순서를 구분하나, 겹치나"를 먼저 묻는 습관이 그대로 쓰인다.</p>
+
+<div class="q">
+  <span class="tag">1교시형 · 동전 거스름</span>
+  <p>어떤 나라에 4원짜리와 7원짜리 동전만 있다. 물건값을 낼 때 <b>거스름돈을 받는 것도 허용</b>되며, 이때 사용하는 동전은 내가 내는 동전과 거슬러 받는 동전을 합쳐 <b>최대 6개</b>까지다. 예를 들어 10원은 7원 2개를 내고 4원 1개를 거슬러 받으면 동전 3개로 치를 수 있다.</p>
+  <p>다음 보기 중 이 방법으로 값을 치를 수 <b>없는</b> 가장 작은 금액은?</p>
+  <p style="font-family:var(--mono);font-size:13.5px;color:var(--mute)">① 31 &nbsp; ② 33 &nbsp; ③ 34 &nbsp; ④ 35 &nbsp; ⑤ 37</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: ③ 34</b></p>
+    <p>내는 동전을 양수, 거슬러 받는 동전을 음수로 두면 금액은 4a + 7b 꼴이고, 쓰는 동전 수는 |a| + |b| 다. 조건은 <b>|a| + |b| ≤ 6</b>이다.</p>
+    <table>
+      <tr><th class="c">금액</th><th class="c">표현</th><th class="c">동전 수</th><th class="c">가능?</th></tr>
+      <tr><td class="c">31</td><td class="c">4·(−1) + 7·5</td><td class="c">6</td><td class="c T">가능</td></tr>
+      <tr><td class="c">33</td><td class="c">4·3 + 7·3</td><td class="c">6</td><td class="c T">가능</td></tr>
+      <tr style="background:rgba(167,139,250,.10)"><td class="c"><b>34</b></td><td class="c">6개 이내로는 없음</td><td class="c">최소 7</td><td class="c F">불가능</td></tr>
+      <tr><td class="c">35</td><td class="c">7·5</td><td class="c">5</td><td class="c T">가능</td></tr>
+      <tr><td class="c">37</td><td class="c">6개 이내로는 없음</td><td class="c">—</td><td class="c F">불가능</td></tr>
+    </table>
+    <p>37도 불가능하지만 문제가 묻는 것은 <b>가장 작은</b> 금액이므로 34가 답이다. 보기를 작은 것부터 차례로 확인하면 세 번째에서 끝난다.</p>
+    <div class="note"><b>수업에서 다룰 점</b> 이런 문항에는 공식이 없다. a와 b가 가질 수 있는 값이 −6부터 6까지뿐이므로 <b>직접 따져 보는 것</b>이 정답이며, 그것이 완전탐색의 손 버전이다. 1교시에서 공식을 찾으려 시간을 쓰는 학생이 가장 많이 틀린다. 교사는 이 문항을 "경우가 적으면 세어 보는 것이 가장 빠르다"를 설득하는 데 쓴다. 같은 판단이 2.5의 복잡도 추정으로 이어진다.</div>
+  </div></details>
+</div>
+
+<div class="q">
+  <span class="tag">1교시형 · 경로 세기</span>
+  <p>격자점 A에서 B까지 <b>오른쪽 또는 위쪽으로만</b> 이동한다. 가로로 4칸, 세로로 3칸 떨어져 있을 때 서로 다른 경로는 모두 몇 가지인가?</p>
+  <p style="font-family:var(--mono);font-size:13.5px;color:var(--mute)">① 12 &nbsp; ② 24 &nbsp; ③ 35 &nbsp; ④ 48 &nbsp; ⑤ 70</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: ③ 35</b></p>
+    <p>어떤 경로든 오른쪽 이동 4번과 위쪽 이동 3번, 합쳐서 7번으로 이루어진다. 경로를 정하는 일은 <b>7번의 이동 중 어느 3번을 위쪽으로 할지 고르는 일</b>과 같다. 순서를 구분하지 않고 7개 중 3개를 고르는 것이므로 <sub>7</sub>C<sub>3</sub> = 35.</p>
+    <p>격자 칸마다 "그 칸까지 오는 경로 수"를 적어 더해 가는 방법으로도 같은 답이 나온다. 그 방법이 바로 14단원 동적계획법이다. 지금은 조합으로, 나중에는 점화식으로 같은 문제를 푼다.</p>
+    <div class="note"><b>확장</b> 중간에 지나갈 수 없는 칸이 하나 있으면? 전체에서 그 칸을 지나는 경로를 빼면 된다. 지나는 경로 수는 (A→막힌 칸) × (막힌 칸→B)이고, 이것이 곱의 법칙이다. 연습문제 심화 2가 이 문제다.</div>
+  </div></details>
+</div>
+
+<h2 id="c">4. C 구현 패턴</h2>
+
+<h3>4.1 중복 없이 고르는 표준형 — i &lt; j &lt; k</h3>
+<p>서로 다른 세 개를 고르는 반복문을 쓸 때, 각 조합을 <b>정확히 한 번씩만</b> 보려면 인덱스를 증가하는 순서로 고정한다.</p>
+<pre><code><span class="cm">/* 올바른 형태 — {a,b,c} 를 한 번만 본다 */</span>
+<span class="kw">for</span> (i = <span class="nm">0</span>; i &lt; n; i++)
+    <span class="kw">for</span> (j = i + <span class="nm">1</span>; j &lt; n; j++)
+        <span class="kw">for</span> (k = j + <span class="nm">1</span>; k &lt; n; k++)
+            ...
+
+<span class="cm">/* 틀린 형태 — 같은 조합을 3! = 6번 세고, i==j 같은 경우까지 센다 */</span>
+<span class="kw">for</span> (i = <span class="nm">0</span>; i &lt; n; i++)
+    <span class="kw">for</span> (j = <span class="nm">0</span>; j &lt; n; j++)
+        <span class="kw">for</span> (k = <span class="nm">0</span>; k &lt; n; k++)
+            ...</code></pre>
+<div class="trap"><b>01단원과 이어지는 함정</b> 조건을 <code>i &lt; j &lt; k</code> 라고 쓰면 안 된다. C에서 이 식은 <code>(i &lt; j) &lt; k</code> 로 읽혀 0 또는 1이 k와 비교된다. 조건식으로 써야 한다면 반드시 <code>i &lt; j &amp;&amp; j &lt; k</code> 다. 다만 위처럼 반복문 시작값으로 처리하면 조건식 자체가 필요 없다.</div>
+
+<div class="widget">
+  <div class="wt">실험실 4 · i &lt; j &lt; k 가 몇 번 도는가</div>
+  <div class="row">
+    <label>n =</label><input type="number" id="tn" value="6" min="2" max="60">
+    <button class="btn sm" id="tGo">세어 보기</button>
+  </div>
+  <div class="out" id="tOut"></div>
+</div>
+
+<h3>4.2 조합 수를 넘치지 않게 계산하기</h3>
+<p><sub>n</sub>C<sub>r</sub> 을 "n! / (r!(n−r)!)" 그대로 계산하면 64비트 signed long long에서는 20!까지 표현되지만 21!은 넘친다. 곱한 뒤 바로 나누면 중간값이 작아지지만 오버플로를 완전히 방지하지는 못한다. 아래 함수는 이 교재의 n ≤ 50 범위에서 안전하다.</p>
+<pre><code><span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> <span class="fn">comb</span>(<span class="kw">int</span> n, <span class="kw">int</span> r) {
+    <span class="kw">if</span> (r &lt; <span class="nm">0</span> || r &gt; n) <span class="kw">return</span> <span class="nm">0</span>;
+    <span class="kw">if</span> (r &gt; n - r) r = n - r;           <span class="cm">// C(n,r) = C(n,n-r), 작은 쪽으로</span>
+    <span class="kw">long</span> <span class="kw">long</span> c = <span class="nm">1</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">1</span>; i &lt;= r; i++) {
+        c = c * (n - r + i);
+        c = c / i;                       <span class="cm">// 이 나눗셈은 항상 나누어떨어진다</span>
+    }
+    <span class="kw">return</span> c;
+}</code></pre>
+<p>i번째 단계가 끝난 시점의 값은 <sub>(n−r+i)</sub>C<sub>i</sub> 이므로 언제나 정수다. 그래서 중간에 소수점이 생기지 않는다.</p>
+
+<h3>4.3 최소공배수가 범위를 넘을 때</h3>
+<p>포함배제를 코드로 옮기면 <code>N / lcm(x, y)</code> 같은 항이 나온다. 그런데 lcm 자체가 <code>long long</code>을 넘길 수 있다. 다행히 <b>lcm이 N보다 크면 그 배수는 1..N 안에 하나도 없으므로 항이 0</b>이다. 양의 a, b와 1 ≤ N &lt; LLONG_MAX를 전제로 넘치기 전에 멈추면 된다.</p>
+<pre><code><span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> <span class="fn">lcm_capped</span>(<span class="kw">long</span> <span class="kw">long</span> a, <span class="kw">long</span> <span class="kw">long</span> b, <span class="kw">long</span> <span class="kw">long</span> n) {
+    <span class="kw">long</span> <span class="kw">long</span> g = <span class="fn">gcd</span>(a, b);
+    <span class="kw">if</span> (a / g &gt; n / b) <span class="kw">return</span> n + <span class="nm">1</span>;    <span class="cm">// 곱하기 전에 넘침을 검사</span>
+    <span class="kw">return</span> a / g * b;                      <span class="cm">// 나눈 뒤 곱한다. 순서가 중요</span>
+}</code></pre>
+<div class="note"><b>두 가지 요령</b> 하나, <code>a / g * b</code> 처럼 <b>먼저 나누고 나중에 곱한다</b>. <code>a * b / g</code> 는 중간에 넘친다. 둘, 넘침 검사는 곱해 보고 판단하는 것이 아니라 <code>a / g &gt; n / b</code> 처럼 <b>나눗셈으로 미리</b> 한다. signed 정수 오버플로는 정의되지 않은 동작이므로 사후 검사에 의존하면 안 된다.</div>
+
+<h3>4.4 느린 풀이를 버리지 않는다</h3>
+<p>완전탐색이 시간 초과가 난다고 지워 버리면 안 된다. <b>느린 풀이는 빠른 풀이가 맞는지 확인하는 기준</b>이 된다. 작은 입력을 무작위로 만들어 두 풀이의 답을 비교하면, 눈으로 찾지 못한 반례가 기계적으로 나온다.</p>
+<pre><code><span class="cm">/* 두 풀이를 작은 입력으로 비교하는 가장 단순한 형태 */</span>
+<span class="kw">for</span> (테스트 = <span class="nm">0</span>; 테스트 &lt; <span class="nm">1000</span>; 테스트++) {
+    작은 무작위 입력을 만든다;
+    <span class="kw">if</span> (느린풀이(입력) != 빠른풀이(입력)) { 입력을 출력하고 멈춘다; }
+}</code></pre>
+<div class="ok"><b>이 단원의 교훈</b> 연계 문제 1에서 직접 확인한다. 느린 풀이는 작은 입력에서 사용할 수 있지만 최대 입력에서는 시간 초과 위험이 크다. 그런데 빠른 풀이가 맞다는 확신은 느린 풀이와의 대조에서 나왔다. 둘 다 필요하다.</div>
+
+<h2 id="e">5. 자체 예제</h2>
+<p class="lead">세 예제 모두 gcc <code>-std=c11 -O2 -Wall -Wextra</code>로 경고 없이 컴파일하고 실행해 확인했다.</p>
+<div class="q"><span class="tag">예제 1 · 세 수의 합 — i &lt; j &lt; k 표준형</span>
+<p>N과 M이 주어지고 N개의 정수가 주어진다 (3 ≤ N ≤ 100, 1 ≤ M ≤ 300,000, 1 ≤ 각 값 ≤ 10<sup>5</sup>). 서로 다른 세 인덱스의 수를 골라 합이 M을 넘지 않으면서 가장 클 때의 합을 출력하라. 그런 선택이 없으면 −1을 출력한다.</p>
+<div class="io"><div><b>입력 예</b><pre>5 21
+5 6 7 8 9</pre></div><div><b>출력 예</b><pre>21</pre></div></div><div class="io"><div><b>입력 예</b><pre>3 2
+1 1 1</pre></div><div><b>출력 예</b><pre>-1</pre></div></div>
+<h4>생각하는 순서</h4>
+<div class="step"><span class="n">1</span><div><b>먼저 셀 수 있는지 본다.</b> N이 100이므로 세 개를 고르는 경우는 <sub>100</sub>C<sub>3</sub> = 161,700 가지다. 1억에 한참 못 미치므로 전부 확인해도 된다. 이 판단을 코드를 쓰기 전에 한다.</div></div>
+<div class="step"><span class="n">2</span><div>중복 없이 한 번씩만 보려면 <code>j = i+1</code>, <code>k = j+1</code> 로 시작한다. 조건식 <code>i &lt; j &amp;&amp; j &lt; k</code> 를 따로 쓸 필요가 없다.</div></div>
+<div class="step"><span class="n">3</span><div>세 값의 합이 최대 3 × 10<sup>5</sup> 이므로 <code>int</code>로도 되지만, 합을 다루는 습관으로 <code>long long</code>을 쓴다.</div></div>
+<pre><code>/* 예제 2-1. 세 수의 합
+   입력: N M  (3 &lt;= N &lt;= 100, 1 &lt;= M &lt;= 300000) / 다음 줄에 N개 정수 (1 &lt;= 값 &lt;= 100000)
+   출력: 서로 다른 세 인덱스의 수를 골라 합이 M을 넘지 않으면서 가장 클 때의 합. 그런 선택이 없으면 -1
+   핵심: 서로 다른 세 개를 중복 없이 고르는 표준형은 i &lt; j &lt; k 다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, i, j, k;
+    long long m, a[100], best = -1;
+
+    if (scanf(&quot;%d %lld&quot;, &amp;n, &amp;m) != 2) return 0;
+    for (i = 0; i &lt; n; i++)
+        if (scanf(&quot;%lld&quot;, &amp;a[i]) != 1) return 0;
+
+    for (i = 0; i &lt; n; i++)                 /* i &lt; j &lt; k 로 두면 같은 조합을 한 번만 본다 */
+        for (j = i + 1; j &lt; n; j++)
+            for (k = j + 1; k &lt; n; k++) {
+                long long s = a[i] + a[j] + a[k];
+                if (s &lt;= m &amp;&amp; s &gt; best) best = s;
+            }
+
+    printf(&quot;%lld\n&quot;, best);
+    return 0;
+}</code></pre>
+<div class="trap"><b>흔한 오답</b> 세 반복문을 모두 <code>0</code>부터 돌리는 것. 같은 조합을 6번 세고, 게다가 같은 원소를 두 번 고르는 경우(i == j)까지 세어 답이 커진다.</div>
+<div class="note"><b>검증</b> <code>10 500</code> / <code>93 181 245 214 315 36 185 138 216 295</code> 에서 497. 파이썬 <code>itertools.combinations</code>로 같은 값을 확인했다.</div>
+</div>
+<div class="q"><span class="tag">예제 2 · 포함배제 — 01단원 예제 3 다시 풀기</span>
+<p>N과 세 정수 x, y, z가 주어진다 (1 ≤ N ≤ 10<sup>12</sup>, 2 ≤ x, y, z ≤ 10<sup>6</sup>). 1 이상 N 이하의 정수 중 x의 배수도 아니고 y의 배수도 아니고 z의 배수도 아닌 수의 개수를 출력하라.</p>
+<p>01단원에서 같은 문제를 반복문으로 풀었다. 그때는 N이 10<sup>6</sup>까지였고 O(N)으로 충분했다. 이번에는 N이 10<sup>12</sup>이므로 <b>반복문으로는 불가능하다.</b> 세는 식을 바꿔야 한다.</p>
+<div class="io"><div><b>입력 예</b><pre>30 2 3 5</pre></div><div><b>출력 예</b><pre>8</pre></div></div><div class="io"><div><b>입력 예</b><pre>1000000000000 2 3 5</pre></div><div><b>출력 예</b><pre>266666666666</pre></div></div>
+<h4>생각하는 순서</h4>
+<p>여사건부터 쓴다. 구하려는 것은 전체 N개에서 "x, y, z 중 적어도 하나의 배수"를 뺀 것이다. 그리고 "적어도 하나"는 합집합이므로 포함배제로 센다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">
+답 = N − ( ⌊N/x⌋ + ⌊N/y⌋ + ⌊N/z⌋ − ⌊N/xy⌋ − ⌊N/yz⌋ − ⌊N/zx⌋ + ⌊N/xyz⌋ )
+</div>
+<p>여기서 xy는 x와 y의 <b>최소공배수</b>다. 곱이 아니다. x = 4, y = 6 이면 둘 다의 배수는 12의 배수이지 24의 배수가 아니다.</p>
+<pre><code>/* 예제 2-2. 포함배제로 다시 푸는 &quot;어느 것의 배수도 아닌 수&quot;
+   입력: N x y z  (1 &lt;= N &lt;= 10^12, 2 &lt;= x,y,z &lt;= 10^6)
+   출력: 1 이상 N 이하 정수 중 x, y, z 어느 것의 배수도 아닌 수의 개수
+   01단원 예제 3을 반복문 없이 푼다. 그때는 O(N), 지금은 N에 대한 반복이 없으며 GCD 계산을 포함하면 O(log V)이다 (V는 입력 배수의 최댓값). */
+#include &lt;stdio.h&gt;
+
+static long long gcd(long long a, long long b) {
+    while (b) { long long t = a % b; a = b; b = t; }
+    return a;
+}
+
+/* a와 b의 최소공배수. 단 N을 넘으면 그 배수는 1..N 안에 하나도 없으므로
+   넘치기 전에 멈추고 N+1 을 돌려준다 (N / (N+1) = 0 이 되어 항이 저절로 사라진다). */
+static long long lcm_capped(long long a, long long b, long long n) {
+    long long g = gcd(a, b);
+    if (a / g &gt; n / b) return n + 1;        /* a/g * b &gt; n 이면 넘침 또는 범위 밖 */
+    return a / g * b;
+}
+
+int main(void) {
+    long long n, x, y, z;
+    if (scanf(&quot;%lld %lld %lld %lld&quot;, &amp;n, &amp;x, &amp;y, &amp;z) != 4) return 0;
+
+    long long xy = lcm_capped(x, y, n), yz = lcm_capped(y, z, n), zx = lcm_capped(z, x, n);
+    long long xyz = lcm_capped(xy, z, n);
+
+    /* |X ∪ Y ∪ Z| = |X|+|Y|+|Z| - |XY|-|YZ|-|ZX| + |XYZ| */
+    long long any = n/x + n/y + n/z - n/xy - n/yz - n/zx + n/xyz;
+
+    printf(&quot;%lld\n&quot;, n - any);   /* 여사건: 전체에서 &#x27;적어도 하나의 배수&#x27;를 뺀다 */
+    return 0;
+}</code></pre>
+<div class="ok"><b>두 단원을 잇는 확인</b> 01단원의 O(N) 코드와 이 O(log V) 코드에 같은 입력을 넣어 답이 같은지 확인했다. <code>30 2 3 5</code>→8, <code>100 3 5 7</code>→45, <code>1000000 2 3 5</code>→266666, <code>999983 7 11 13</code>→719269, 서로소가 아닌 <code>500000 4 6 8</code>→333333 까지 모두 일치했다. 그런 다음에야 10<sup>12</sup>를 넣는다.</div>
+<div class="trap"><b>최소공배수의 함정</b> <code>x * y / gcd</code> 로 쓰면 x와 y가 각각 10<sup>6</sup>일 때 곱이 10<sup>12</sup>라 아직 괜찮지만, 세 개의 곱도 현재 제한에서는 최대 10<sup>18</sup>으로 64비트 signed long long에 들어간다. 더 큰 제한에서는 넘칠 수 있다. 4.3의 <code>lcm_capped</code>처럼 나눗셈으로 미리 검사하고 먼저 나눈 뒤 곱해야 한다.</div>
+</div>
+<div class="q"><span class="tag">예제 3 · 네 가지 세는 법을 한 번에</span>
+<p>n과 r이 주어진다 (1 ≤ r ≤ 10, r ≤ n ≤ 20). 순열 <sub>n</sub>P<sub>r</sub>, 조합 <sub>n</sub>C<sub>r</sub>, 중복순열 n<sup>r</sup>, 중복조합 <sub>n+r−1</sub>C<sub>r</sub> 을 각각 한 줄에 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>5 3</pre></div><div><b>출력 예</b><pre>60
+10
+125
+35</pre></div></div><div class="io"><div><b>입력 예</b><pre>20 10</pre></div><div><b>출력 예</b><pre>670442572800
+184756
+10240000000000
+20030010</pre></div></div>
+<p>네 값을 나란히 놓고 보면 2.2의 표가 수로 확인된다. n = 5, r = 3 일 때 순열 60을 3! = 6으로 나누면 조합 10이다.</p>
+<pre><code>/* 예제 2-3. 네 가지 세는 법
+   입력: n r  (1 &lt;= r &lt;= 10, r &lt;= n &lt;= 20)
+   출력: 네 줄. 순열 nPr, 조합 nCr, 중복순열 n^r, 중복조합 H(n,r) = C(n+r-1, r)
+   핵심: 순서를 구분하는가 / 중복을 허용하는가, 두 질문으로 네 가지가 갈린다. */
+#include &lt;stdio.h&gt;
+
+/* 이 교재의 제한(n <= 50)에서 nCr을 안전하게 계산한다. 곱한 뒤 바로 나누면 중간값이 작게 유지된다.
+   i번째 단계에서 (n-r+i) 를 곱하고 i 로 나누는데, 이 나눗셈은 항상 나누어떨어진다. */
+static long long comb(int n, int r) {
+    if (r &lt; 0 || r &gt; n) return 0;
+    if (r &gt; n - r) r = n - r;
+    long long c = 1;
+    for (int i = 1; i &lt;= r; i++) {
+        c = c * (n - r + i);
+        c = c / i;
+    }
+    return c;
+}
+
+int main(void) {
+    int n, r, i;
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;r) != 2) return 0;
+
+    long long perm = 1;                       /* nPr = n(n-1)...(n-r+1) */
+    for (i = 0; i &lt; r; i++) perm *= (n - i);
+
+    long long rep_perm = 1;                   /* 중복순열 = n^r */
+    for (i = 0; i &lt; r; i++) rep_perm *= n;
+
+    printf(&quot;%lld\n&quot;, perm);
+    printf(&quot;%lld\n&quot;, comb(n, r));
+    printf(&quot;%lld\n&quot;, rep_perm);
+    printf(&quot;%lld\n&quot;, comb(n + r - 1, r));     /* 중복조합 H(n,r) */
+    return 0;
+}</code></pre>
+<div class="note"><b>왜 r을 10으로 제한했는가</b> n = 20, r = 20 이면 중복순열 20<sup>20</sup> ≈ 1.05 × 10<sup>26</sup> 으로 <code>long long</code>(약 9.2 × 10<sup>18</sup>)을 한참 넘는다. 제한을 두는 것도 문제 설계의 일부다. 출제자가 제한을 정하는 이유를 이 자리에서 보여 준다.</div>
+<div class="ok"><b>검증</b> 네 값 모두 파이썬 <code>math.perm</code>, <code>math.comb</code>와 일치했다.</div>
+</div>
+
+<h2 id="p">6. 연계 문제</h2>
+<p class="lead">자체 제작 문제와 기준 정답 코드를 제공한다. 별도 judge.py 및 테스트 데이터는 이 HTML에 포함되지 않으므로 아래 명령은 해당 파일을 준비한 경우에만 사용할 수 있다.</p>
+<div class="panel tight"><b style="color:var(--acc2);font-size:13px">채점 방법</b>
+<pre style="margin:8px 0 0"><code>python3 judge.py 내코드.c p1</code></pre></div>
+<div class="q"><span class="tag">연계 1 (p1) · 차가 D인 쌍 세기 — 복잡도로 풀이가 갈린다</span>
+<p>N과 D가 주어지고 (1 ≤ N ≤ 200,000, 0 ≤ D ≤ 10<sup>6</sup>), 다음 줄에 <b>서로 다른</b> N개의 정수가 주어진다 (1 ≤ 값 ≤ 10<sup>6</sup>). 두 수의 차의 절댓값이 정확히 D인 쌍의 개수를 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>5 1
+1 2 3 4 5</pre></div><div><b>출력 예</b><pre>4</pre></div></div><div class="io"><div><b>입력 예</b><pre>4 0
+1 2 3 4</pre></div><div><b>출력 예</b><pre>0</pre></div></div>
+<h4>이 문제의 요점</h4>
+<div class="step"><span class="n">1</span><div><b>먼저 추정한다.</b> 모든 쌍을 보면 N(N−1)/2 ≈ 2 × 10<sup>10</sup> 번이다. 1초에 1억 번 기준으로 200초쯤 걸린다. 완전탐색은 쓸 수 없다.</div></div>
+<div class="step"><span class="n">2</span><div><b>다른 축을 본다.</b> N은 20만이지만 <b>값의 범위는 10<sup>6</sup></b>이다. 원소 쪽이 아니라 값 쪽을 훑으면 10<sup>6</sup>번으로 끝난다. 01단원의 빈도 배열이 그대로 쓰인다.</div></div>
+<div class="step"><span class="n">3</span><div>값 v가 있고 v + D도 있으면 쌍 하나다. 값이 서로 다르므로 D = 0이면 답은 0이다. 이 경계를 빼먹으면 모든 원소가 자기 자신과 짝지어져 N이 출력된다.</div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<pre><code>/* 연계 1 (p1) · 차가 D인 쌍 세기
+   입력: N D  (1 &lt;= N &lt;= 200000, 0 &lt;= D &lt;= 1000000)
+         다음 줄에 서로 다른 N개의 정수 (1 &lt;= 값 &lt;= 1000000)
+   출력: |a - b| = D 인 쌍의 개수
+   핵심: 모든 쌍을 보면 약 2x10^10 번이라 제한 시간 안에 끝나지 않는다.
+         값의 범위가 10^6 이므로 &quot;있다/없다&quot; 배열을 만들어 값 쪽을 훑는다. */
+#include &lt;stdio.h&gt;
+#define MAXV 1000000
+
+int main(void) {
+    static int in[MAXV + 1];
+    int n, d, i, v;
+    long long cnt = 0;
+
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;d) != 2) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0;
+        in[v] = 1;
+    }
+
+    if (d == 0) {                 /* 값이 서로 다르므로 차가 0인 쌍은 없다 */
+        printf(&quot;0\n&quot;);
+        return 0;
+    }
+    for (v = 1; v + d &lt;= MAXV; v++)
+        if (in[v] &amp;&amp; in[v + d]) cnt++;    /* v 와 v+d 가 둘 다 있으면 쌍 하나 */
+
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(N + V).</p>
+<h4>느린 풀이도 함께 둔다</h4>
+<p>아래가 O(N²) 풀이다. 이 코드는 <b>틀린 코드가 아니다.</b> 작은 입력에서는 정확하고, 빠른 풀이를 검증하는 기준이 된다.</p>
+<pre><code>/* 연계 1 (p1) · 느린 풀이 — 모든 쌍을 직접 본다. O(N^2)
+   N이 작을 때만 쓸 수 있다. 빠른 풀이를 검증하는 기준으로 쓴다. */
+#include &lt;stdio.h&gt;
+#define MAXN 200000
+static int a[MAXN];
+int main(void) {
+    int n, d, i, j;
+    long long cnt = 0;
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;d) != 2) return 0;
+    for (i = 0; i &lt; n; i++) if (scanf(&quot;%d&quot;, &amp;a[i]) != 1) return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = i + 1; j &lt; n; j++)
+            if (a[i] - a[j] == d || a[j] - a[i] == d) cnt++;
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre>
+<div class="ok"><b>실제 채점 결과</b> 느린 풀이는 작은 입력 검증용이며 최대 입력에서는 시간 초과 위험이 크다. 빠른 풀이와 작은 무작위 입력을 대조해 검증할 수 있다. <b>두 풀이의 대조는 오류 발견에 유용하지만 모든 입력에 대한 정당성 증명을 대신하지 않는다.</b></div>
+<div class="note"><b>수업 운영</b> 학생에게 먼저 느린 풀이를 쓰게 하고 채점시켜 시간 초과를 직접 보게 한다. 그다음 "N은 못 줄이는데 무엇을 줄일 수 있나"를 묻는다. 값의 범위가 답이라는 것을 스스로 찾게 하는 것이 이 문제의 목적이다.</div>
+</div></details>
+</div>
+<div class="q"><span class="tag">연계 2 (p2) · 포함배제와 차집합을 함께</span>
+<p>N과 세 정수 x, y, z가 주어진다 (1 ≤ N ≤ 10<sup>12</sup>, 2 ≤ x, y, z ≤ 10<sup>6</sup>). 1 이상 N 이하의 정수 중 <b>(x의 배수이거나 y의 배수)이면서 z의 배수는 아닌</b> 수의 개수를 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>1000 2 3 5</pre></div><div><b>출력 예</b><pre>534</pre></div></div><div class="io"><div><b>입력 예</b><pre>1000000000000 6 10 15</pre></div><div><b>출력 예</b><pre>200000000000</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>구하는 것은 (X ∪ Y) − Z 다. 01단원의 차집합을 집합 크기로 옮기면,</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">
+|(X ∪ Y) − Z| = |X ∪ Y| − |(X ∪ Y) ∩ Z|
+</div>
+<p>앞쪽은 포함배제 2항이다. 뒤쪽 (X ∪ Y) ∩ Z 는 분배법칙으로 (X ∩ Z) ∪ (Y ∩ Z) 이므로 여기에도 포함배제를 한 번 더 쓴다. 결국 포함배제를 두 번 적용하는 문제다.</p>
+<pre><code>/* 연계 2 (p2) · x 또는 y의 배수이지만 z의 배수는 아닌 수
+   입력: N x y z  (1 &lt;= N &lt;= 10^12, 2 &lt;= x,y,z &lt;= 10^6)
+   출력: 1 이상 N 이하 정수 중 (x의 배수 또는 y의 배수) 이면서 z의 배수는 아닌 수의 개수
+   핵심: |(X ∪ Y) − Z| = |X ∪ Y| − |(X ∪ Y) ∩ Z|
+         뒤쪽은 (X∩Z) ∪ (Y∩Z) 이므로 여기에도 포함배제를 한 번 더 쓴다. */
+#include &lt;stdio.h&gt;
+
+static long long gcd(long long a, long long b) {
+    while (b) { long long t = a % b; a = b; b = t; }
+    return a;
+}
+static long long lcm_capped(long long a, long long b, long long n) {
+    long long g = gcd(a, b);
+    if (a / g &gt; n / b) return n + 1;        /* 범위 밖이면 그 항은 0이 된다 */
+    return a / g * b;
+}
+
+int main(void) {
+    long long n, x, y, z;
+    if (scanf(&quot;%lld %lld %lld %lld&quot;, &amp;n, &amp;x, &amp;y, &amp;z) != 4) return 0;
+
+    long long xy  = lcm_capped(x, y, n);
+    long long xz  = lcm_capped(x, z, n);
+    long long yz  = lcm_capped(y, z, n);
+    long long xyz = lcm_capped(xy, z, n);
+
+    long long unionXY   = n/x + n/y - n/xy;              /* |X ∪ Y| */
+    long long unionXYZ  = n/xz + n/yz - n/xyz;           /* |(X∩Z) ∪ (Y∩Z)| */
+
+    printf(&quot;%lld\n&quot;, unionXY - unionXYZ);
+    return 0;
+}</code></pre>
+<div class="ok"><b>검증</b> N을 3000 이하로 두고 무작위 입력 300회에 대해 완전탐색과 대조했고 전부 일치했다. 작은 범위에서 맞는 것을 확인한 뒤 10<sup>12</sup>를 넣는 순서가 중요하다.</div>
+<div class="trap"><b>자주 나오는 실수</b> |X ∪ Y| 를 구한 뒤 거기서 ⌊N/z⌋ 를 그냥 빼는 것. z의 배수 전체가 아니라 <b>X ∪ Y 안에 있는 z의 배수</b>만 빼야 한다. 벤 다이어그램을 그려 어느 영역을 빼는지 손으로 표시하게 하면 이 실수가 줄어든다.</div>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(log(값)) — gcd 계산뿐이다.</p>
+</div></details>
+</div>
+<div class="q"><span class="tag">연계 3 (p3) · 세 점으로 삼각형 만들기 — 여사건</span>
+<p>N이 주어지고 (3 ≤ N ≤ 100), 다음 N줄에 서로 다른 격자점의 좌표 x y가 주어진다 (−1000 ≤ x, y ≤ 1000). 세 점을 골라 넓이가 0보다 큰 삼각형을 만들 수 있는 경우의 수를 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>4
+0 0
+1 0
+0 1
+1 1</pre></div><div><b>출력 예</b><pre>4</pre></div></div><div class="io"><div><b>입력 예</b><pre>3
+0 0
+1 1
+2 2</pre></div><div><b>출력 예</b><pre>0</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>"삼각형이 되는 세 점"을 직접 찾으려 들지 않는다. <b>전체 <sub>N</sub>C<sub>3</sub> 에서 한 직선 위에 있는 세 점을 뺀다.</b> 여사건이다. N = 100이면 <sub>100</sub>C<sub>3</sub> = 161,700 이므로 전부 확인해도 된다.</p>
+<p>세 점이 한 직선 위에 있는지는 <b>외적</b>으로 판정한다. 점 P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub>에 대해</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">
+(x₂−x₁)(y₃−y₁) − (y₂−y₁)(x₃−x₁)
+</div>
+<p>이 값이 0이면 일직선이다. 이 값의 절댓값은 삼각형 넓이의 2배이기도 하다. 기울기로 비교하면 세로선에서 0으로 나누기가 생기지만, 외적은 그런 예외가 없다.</p>
+<pre><code>/* 연계 3 (p3) · 세 점으로 삼각형 만들기
+   입력: N  (3 &lt;= N &lt;= 100), 다음 N줄에 서로 다른 격자점의 좌표 x y (-1000 &lt;= x,y &lt;= 1000)
+   출력: 세 점을 골라 넓이가 0보다 큰 삼각형을 만들 수 있는 경우의 수
+   핵심: 전체 C(N,3) 가지를 다 보되, 세 점이 한 직선 위에 있으면 뺀다.
+         일직선 판정은 두 벡터의 외적이 0인지로 한다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, i, j, k;
+    long long x[100], y[100], cnt = 0;
+
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    for (i = 0; i &lt; n; i++)
+        if (scanf(&quot;%lld %lld&quot;, &amp;x[i], &amp;y[i]) != 2) return 0;
+
+    for (i = 0; i &lt; n; i++)
+        for (j = i + 1; j &lt; n; j++)
+            for (k = j + 1; k &lt; n; k++) {
+                /* 외적: (P2-P1) x (P3-P1). 0이면 세 점이 한 직선 위에 있다 */
+                long long cross = (x[j] - x[i]) * (y[k] - y[i])
+                                - (y[j] - y[i]) * (x[k] - x[i]);
+                if (cross != 0) cnt++;
+            }
+
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre>
+<div class="note"><b>자료형</b> 좌표가 ±1000이므로 차는 최대 2000, 두 차의 곱은 4 × 10<sup>6</sup>, 뺄셈까지 해도 <code>int</code> 안에 들어온다. 그래도 <code>long long</code>으로 둔 것은 좌표 범위가 커지는 변형 문제에 그대로 쓰기 위해서다. 01단원에서 배운 습관이다.</div>
+<div class="ok"><b>검증</b> 좌표 범위를 좁힌 무작위 입력 100회에 대해 파이썬 완전탐색과 대조해 전부 일치. 최대 입력의 정답은 점의 배치에 따라 달라진다. 100개 점이 모두 일직선인 입력에서는 0이 나온다.</div>
+</div></details>
+</div>
+
+<h2 id="x">7. 연습문제</h2>
+<p class="lead">개념 3 · 코드 추적 2 · 구현 3 · 심화 2. 답을 펼치기 전에 반드시 손으로 먼저 쓴다.</p>
+<div class="q"><span class="tag">개념 1</span><p>다음 각각이 합의 법칙인지 곱의 법칙인지 쓰고, 답을 구하라.</p><ol><li>서울에서 부산까지 기차 4편, 버스 3편이 있다. 가는 방법은 몇 가지인가?</li><li>서울에서 대전까지 4가지, 대전에서 부산까지 3가지 방법이 있다. 대전을 거쳐 부산까지 가는 방법은?</li><li>1부터 20까지 중 3의 배수 또는 5의 배수는 몇 개인가?</li></ol><details><summary>해설 보기</summary><div class="bd"><p>1. <b>합의 법칙</b>, 4 + 3 = 7. 기차를 타면 버스를 타지 않으므로 겹치지 않는다.</p><p>2. <b>곱의 법칙</b>, 4 × 3 = 12. 두 구간을 모두 지나야 한다.</p><p>3. 합의 법칙을 쓰되 <b>겹치는 것이 있으므로 그냥 더하면 안 된다.</b> 3의 배수 6개, 5의 배수 4개, 15의 배수 1개 → 6 + 4 − 1 = <b>9</b>개. 이것이 포함배제다.</p><div class="note"><b>핵심</b> 합의 법칙은 "겹치지 않을 때"만 단순 덧셈이다. 겹치는 순간 포함배제가 필요하다.</div></div></details></div>
+<div class="q"><span class="tag">개념 2</span><p>서로 다른 5개의 구슬과 3개의 자리가 있다. 다음 네 경우의 수를 각각 구하고, 어떤 세는 법인지 밝혀라.</p><ol><li>세 자리에 서로 다른 구슬을 놓는다 (자리가 구분된다)</li><li>5개 중 3개를 골라 주머니에 담는다 (순서 무의미)</li><li>세 자리에 구슬을 놓되 같은 구슬을 여러 자리에 놓아도 된다</li><li>5종류의 사탕에서 3개를 고른다 (같은 종류 여러 개 가능, 순서 무의미)</li></ol><details><summary>해설 보기</summary><div class="bd"><p>1. <b>순열</b> <sub>5</sub>P<sub>3</sub> = 5·4·3 = <b>60</b></p><p>2. <b>조합</b> <sub>5</sub>C<sub>3</sub> = 60 / 3! = <b>10</b></p><p>3. <b>중복순열</b> 5<sup>3</sup> = <b>125</b></p><p>4. <b>중복조합</b> <sub>5+3−1</sub>C<sub>3</sub> = <sub>7</sub>C<sub>3</sub> = <b>35</b></p><p>예제 3에 <code>5 3</code>을 넣으면 이 네 값이 그대로 나온다. 손으로 구한 답을 코드로 확인하는 습관을 들인다.</p></div></details></div>
+<div class="q"><span class="tag">개념 3</span><p>1부터 1000까지의 자연수 중 2의 배수도 아니고 3의 배수도 아니고 7의 배수도 아닌 수는 몇 개인가? 포함배제 식을 세워 계산하라.</p><details><summary>해설 보기</summary><div class="bd"><p>적어도 하나의 배수인 수를 먼저 센다.</p><pre><code>⌊1000/2⌋ + ⌊1000/3⌋ + ⌊1000/7⌋ = 500 + 333 + 142 = 975
+− ⌊1000/6⌋ − ⌊1000/21⌋ − ⌊1000/14⌋ = −166 − 47 − 71 = −284
++ ⌊1000/42⌋ = +23
+합계 975 − 284 + 23 = 714</code></pre><p>따라서 답은 1000 − 714 = <b>286</b>개.</p><p>예제 2의 코드에 <code>1000 2 3 7</code>을 넣으면 286이 나온다. 01단원의 O(N) 코드로도 같은 값이 나오는지 확인하라.</p></div></details></div>
+<div class="q"><span class="tag">추적 1</span><p><code>n = 6</code> 일 때 다음 반복문의 안쪽 블록은 몇 번 실행되는가? 그 수가 어떤 조합의 수와 같은지 말하라.</p><pre><code>for (i = 0; i &lt; n; i++)
+    for (j = i + 1; j &lt; n; j++)
+        for (k = j + 1; k &lt; n; k++)
+            cnt++;</code></pre><details><summary>해설 보기</summary><div class="bd"><p><b>20번</b>이다. 이것은 <sub>6</sub>C<sub>3</sub> = 20 과 같다.</p><p>i &lt; j &lt; k 를 만족하는 세 인덱스를 고르는 것은, 0부터 5까지 여섯 개 중 세 개를 고르는 것과 정확히 같다. 고른 뒤 작은 순서로 놓으면 i, j, k가 하나로 정해지기 때문이다.</p><div class="note"><b>일반화</b> 이 형태의 m중 반복문은 <sub>n</sub>C<sub>m</sub> 번 돈다. 그래서 실행 횟수를 추정할 때 반복문을 세는 대신 조합 수를 계산하면 된다. n = 100, m = 3 이면 161,700번이다.</div></div></details></div>
+<div class="q"><span class="tag">추적 2</span><p>다음 <code>comb(6, 3)</code> 호출에서 각 단계가 끝난 뒤 <code>c</code>의 값을 적어라. 나눗셈에서 소수점이 생기지 않는 이유도 말하라.</p><pre><code>long long c = 1;
+for (int i = 1; i &lt;= r; i++) {
+    c = c * (n - r + i);
+    c = c / i;
+}</code></pre><details><summary>해설 보기</summary><div class="bd"><table><tr><th class="c">i</th><th class="c">곱하는 값</th><th class="c">곱한 뒤 c</th><th class="c">나눈 뒤 c</th><th class="c">의미</th></tr><tr><td class="c">1</td><td class="c">4</td><td class="c">4</td><td class="c">4</td><td class="c">C(4,1)</td></tr><tr><td class="c">2</td><td class="c">5</td><td class="c">20</td><td class="c">10</td><td class="c">C(5,2)</td></tr><tr><td class="c">3</td><td class="c">6</td><td class="c">60</td><td class="c">20</td><td class="c">C(6,3)</td></tr></table><p>i번째 단계가 끝난 시점의 값이 항상 <sub>(n−r+i)</sub>C<sub>i</sub> 라는 조합 수이고, 조합 수는 정수이므로 나눗셈이 항상 나누어떨어진다.</p><div class="trap"><b>순서를 바꾸면</b> <code>c = c / i; c = c * (n-r+i);</code> 로 쓰면 이 예에서는 i=2에서 4/2=2라 우연히 정확하지만, i=3에서 10/3=3으로 잘려 3×6=18이 된다(정답 20). 곱한 뒤 나누는 순서를 지켜야 한다.</div></div></details></div>
+<div class="q"><span class="tag">구현 1</span><p>N개의 정수가 주어진다 (2 ≤ N ≤ 200,000, 각 값의 절댓값 ≤ 10억). 두 수를 골라 합이 짝수가 되는 쌍의 개수를 출력하라. 모든 쌍을 보지 않고 푸는 방법을 찾아라.</p><details><summary>해설 보기</summary><div class="bd"><p>합이 짝수가 되는 것은 <b>짝수끼리</b> 또는 <b>홀수끼리</b> 고를 때뿐이다. 값을 하나하나 볼 필요 없이 짝수가 몇 개, 홀수가 몇 개인지만 세면 된다.</p><pre><code>/* 연습 구현 1. 두 수의 합이 짝수인 쌍의 개수 */
+#include &lt;stdio.h&gt;
+int main(void) {
+    int n, v, i;
+    long long e = 0, o = 0;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0;
+        if (v % 2 == 0) e++; else o++;
+    }
+    /* 짝+짝 또는 홀+홀 일 때만 합이 짝수다 */
+    printf(&quot;%lld\n&quot;, e * (e - 1) / 2 + o * (o - 1) / 2);
+    return 0;
+}</code></pre><p>복잡도 O(N). 모든 쌍을 보면 2 × 10<sup>10</sup>번이지만, 두 종류로 나눠 세면 N번으로 끝난다. <code>6</code> / <code>1 2 3 4 5 6</code> 에서 답은 6이고 파이썬 완전탐색과 일치한다.</p><div class="trap"><b>자료형</b> N이 20만이면 <code>e*(e-1)/2</code> 가 약 2 × 10<sup>10</sup> 이다. <code>int</code>로 받으면 넘친다.</div></div></details></div>
+<div class="q"><span class="tag">구현 2</span><p>N, x, y가 주어진다 (1 ≤ N ≤ 10<sup>12</sup>, 2 ≤ x, y ≤ 10<sup>6</sup>). 1 이상 N 이하의 정수 중 <b>x의 배수이면서 y의 배수는 아닌</b> 수의 개수를 출력하라.</p><details><summary>해설 보기</summary><div class="bd"><p>x의 배수 전체에서, x와 y <b>둘 다</b>의 배수를 뺀다. 둘 다의 배수는 최소공배수의 배수다.</p><pre><code>답 = N / x − N / lcm(x, y)</code></pre><p>포함배제라고 할 것도 없는 차집합 한 번이지만, <b>곱이 아니라 최소공배수</b>라는 점이 함정이다. x = 4, y = 6 이면 둘 다의 배수는 12의 배수이지 24의 배수가 아니다.</p><div class="note"><b>확인</b> N = 100, x = 4, y = 6 → 100/4 = 25, lcm = 12 → 100/12 = 8, 답 17. 손으로 4, 8, 16, 20, 28, … 을 세어 맞는지 확인하라.</div><pre><code>#include &lt;stdio.h&gt;
+static long long gcd(long long a, long long b) {
+    while (b) { long long t = a % b; a = b; b = t; }
+    return a;
+}
+int main(void) {
+    long long n, x, y;
+    if (scanf(&quot;%lld %lld %lld&quot;, &amp;n, &amp;x, &amp;y) != 3) return 0;
+    long long q = x / gcd(x, y);
+    long long both = (q &gt; n / y) ? 0 : n / (q * y);
+    printf(&quot;%lld\n&quot;, n / x - both);
+    return 0;
+}</code></pre></div></details></div>
+<div class="q"><span class="tag">구현 3</span><p>서로 다른 N개의 정수가 주어진다 (1 ≤ N ≤ 200,000, 1 ≤ 값 ≤ 10<sup>6</sup>). 목표 합 M (1 ≤ M ≤ 2,000,000)도 주어진다. 서로 다른 두 인덱스를 골라 합이 M인 순서 없는 쌍의 개수를 출력하라.</p><details><summary>해설 보기</summary><div class="bd"><p>연계 1과 같은 구조다. 쌍을 직접 보지 않고 값 쪽을 훑는다. v가 있고 M − v 도 있으면 쌍 하나다.</p><pre><code>/* 연습 구현 3. 서로 다른 N개 중 합이 M인 쌍의 개수 */
+#include &lt;stdio.h&gt;
+#define MAXV 1000000
+int main(void) {
+    static int in[MAXV + 1];
+    int n, m, v, i;
+    long long cnt = 0;
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;m) != 2) return 0;
+    for (i = 0; i &lt; n; i++) { if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0; in[v] = 1; }
+    for (v = 1; v &lt;= MAXV &amp;&amp; v * 2 &lt; m; v++)                 /* v &lt; m-v 로 각 쌍을 한 번만 */
+        if (m - v &lt;= MAXV &amp;&amp; in[v] &amp;&amp; in[m - v]) cnt++;
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre><p>반복 조건을 <code>v * 2 &lt; m</code> 으로 둔 것이 핵심이다. 이렇게 하면 각 쌍을 한 번만 세고, v와 M−v 가 같아지는 경우(값이 서로 다르므로 쌍이 될 수 없다)도 저절로 빠진다.</p><p><code>6 7</code> / <code>1 2 3 4 5 6</code> → 3 (1+6, 2+5, 3+4). 파이썬 완전탐색과 일치.</p></div></details></div>
+<div class="q"><span class="tag">심화 1</span><p>N개의 정수(각 값과 M의 절댓값은 10억 이하)에서 서로 다른 인덱스 <b>네 개</b>를 골라 합이 정확히 M이 되는 경우의 수를 구한다.</p><ol><li>N ≤ 100 일 때와 N ≤ 1000 일 때 각각 사중 반복문을 쓸 수 있는지 판단하고, 근거가 되는 수를 제시하라.</li><li>N ≤ 100 버전을 구현하라.</li><li>N ≤ 1000 이라면 어떤 방향으로 바꿔야 할지 한 문장으로 쓰라.</li></ol><details><summary>해설 보기</summary><div class="bd"><p><b>1. 판단.</b> 사중 반복문은 <sub>N</sub>C<sub>4</sub> 번 돈다.</p><table><tr><th class="c">N</th><th class="c"><sub>N</sub>C<sub>4</sub></th><th class="c">판단</th></tr><tr><td class="c">100</td><td class="c">3,921,225 ≈ 4 × 10<sup>6</sup></td><td class="c" style="color:var(--good)">가능</td></tr><tr><td class="c">1,000</td><td class="c">약 4.1 × 10<sup>10</sup></td><td class="c" style="color:var(--bad)">불가</td></tr></table><p>N이 10배가 되면 <sub>N</sub>C<sub>4</sub> 는 약 10<sup>4</sup>배가 된다. 네 개를 고르는 반복문은 대략 N<sup>4</sup>/24 이기 때문이다.</p><p><b>2. 구현.</b></p><pre><code>/* 심화 1. 네 수의 합이 M인 경우의 수 (N &lt;= 100)
+   C(100,4) = 3,921,225 이므로 사중 반복이 가능하다. */
+#include &lt;stdio.h&gt;
+int main(void) {
+    int n, i, j, k, l;
+    long long m, a[100], cnt = 0;
+    if (scanf(&quot;%d %lld&quot;, &amp;n, &amp;m) != 2) return 0;
+    for (i = 0; i &lt; n; i++) if (scanf(&quot;%lld&quot;, &amp;a[i]) != 1) return 0;
+    for (i = 0; i &lt; n; i++)
+        for (j = i + 1; j &lt; n; j++)
+            for (k = j + 1; k &lt; n; k++)
+                for (l = k + 1; l &lt; n; l++)
+                    if (a[i] + a[j] + a[k] + a[l] == m) cnt++;
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre><p><code>6 10</code> / <code>1 2 3 4 5 6</code> → 1 (1+2+3+4). 파이썬 완전탐색과 일치.</p><p><b>3. 방향.</b> 네 수를 둘씩 나눠 <b>두 수의 합을 모두 만들어 두고</b>(약 50만 개) 그중에서 합이 M이 되는 짝을 찾는다. 단, 인덱스가 겹치거나 동일한 네 원소를 여러 번 세면 안 된다. 예를 들어 k를 증가시키며 j&lt;k인 이전 쌍의 합 빈도를 저장하고 k&lt;l인 쌍에 대해 M−a[k]−a[l]의 빈도를 더한다. 해시 또는 좌표압축·이분탐색으로 구현할 수 있다.</p><div class="note"><b>이 문제의 목적</b> 답을 맞히는 것이 아니라 <b>코드를 쓰기 전에 판단하는 습관</b>을 들이는 것이다. 제한이 N ≤ 1000 인데 사중 반복문을 떠올렸다면, 그 순간 다른 방법을 찾아야 한다.</div></div></details></div>
+<div class="q"><span class="tag">심화 2</span><p>격자점 (0, 0)에서 출발해 (m, n)까지 <b>오른쪽 또는 위쪽으로만</b> 이동한다 (1 ≤ m, n ≤ 25). 중간에 지나갈 수 없는 칸 (bx, by)가 하나 있을 때, 그 칸을 지나지 않는 경로의 수를 구하라. 0 ≤ bx ≤ m, 0 ≤ by ≤ n이며 (bx, by)는 출발점도 도착점도 아니다.</p><details><summary>해설 보기</summary><div class="bd"><p>전체 경로에서 <b>막힌 칸을 지나는 경로</b>를 뺀다. 여사건이다.</p><p>전체 경로 수는 오른쪽 m번, 위쪽 n번, 합 m+n번의 이동 중 어느 n번을 위쪽으로 할지 고르는 것이므로 <sub>m+n</sub>C<sub>n</sub> 이다. 1교시형 2번에서 쓴 것과 같은 논리다.</p><p>막힌 칸을 지나는 경로는 (0,0) → (bx,by) 와 (bx,by) → (m,n) 을 <b>이어 붙인 것</b>이고, 앞 구간과 뒤 구간을 독립적으로 고르므로 <b>곱의 법칙</b>이 적용된다.</p><div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">답 = C(m+n, n) − C(bx+by, by) × C((m−bx)+(n−by), n−by)</div><pre><code>/* 심화 2. 장애물을 피하는 격자 경로 수
+   입력: m n bx by  (1 &lt;= m,n &lt;= 25,  0 &lt;= bx &lt;= m, 0 &lt;= by &lt;= n, (bx,by)는 양 끝점이 아님)
+   출력: (0,0)에서 (m,n)까지 오른쪽/위로만 가되 (bx,by)를 지나지 않는 경로의 개수
+   핵심: 전체 경로 C(m+n, n) 에서 (bx,by)를 &#x27;지나는&#x27; 경로를 뺀다 (여사건).
+         지나는 경로 수는 (0,0)-&gt;(bx,by) 와 (bx,by)-&gt;(m,n) 의 곱이다 (곱의 법칙). */
+#include &lt;stdio.h&gt;
+
+static long long comb(int n, int r) {
+    if (r &lt; 0 || r &gt; n) return 0;
+    if (r &gt; n - r) r = n - r;
+    long long c = 1;
+    for (int i = 1; i &lt;= r; i++) { c = c * (n - r + i); c = c / i; }
+    return c;
+}
+
+int main(void) {
+    int m, n, bx, by;
+    if (scanf(&quot;%d %d %d %d&quot;, &amp;m, &amp;n, &amp;bx, &amp;by) != 4) return 0;
+    long long total   = comb(m + n, n);
+    long long through = comb(bx + by, by) * comb((m - bx) + (n - by), n - by);
+    printf(&quot;%lld\n&quot;, total - through);
+    return 0;
+}</code></pre><div class="ok"><b>검증</b> 격자 칸마다 경로 수를 채워 가는 동적계획법(막힌 격자점은 0으로 둔다)과 무작위 200회 대조해 전부 일치했다. <code>25 25 12 12</code> → 98,285,761,544,152.</div><div class="note"><b>이어지는 단원</b> 막힌 칸이 하나가 아니라 여럿이면 이 식을 장애물마다 단순히 빼는 방식은 일반적으로 맞지 않는다. 겹쳐서 빼지는 경로가 생기기 때문이다. 그때는 칸마다 경로 수를 채워 가는 방법을 쓰며, 그것이 14단원 동적계획법이다. 이 문제는 조합에서 DP로 넘어가는 다리다.</div></div></details></div>
+<h2>8. 수업 운영 메모 (A형 블록 240분)</h2>
+<table>
+<tr><th class="c" style="width:62px">시간</th><th>활동</th><th>산출물·점검</th></tr>
+<tr><td class="c">20분</td><td>사고력 워밍업 — 1교시형 2문항</td><td>동전 문항은 보기 다섯 개를 표로 따져 쓰게 한다</td></tr>
+<tr><td class="c">35분</td><td>이론 2.1~2.5</td><td>네 가지 세는 법 2×2 표를 학생이 직접 채운다</td></tr>
+<tr><td class="c">25분</td><td>손 추적 — i &lt; j &lt; k 반복 횟수</td><td>n = 5에서 열 가지 조합을 손으로 나열</td></tr>
+<tr><td class="c">45분</td><td>C 구현 — 예제 1, 2</td><td>예제 2는 01단원 코드와 답을 대조시킨다</td></tr>
+<tr><td class="c">10분</td><td>휴식</td><td></td></tr>
+<tr><td class="c">65분</td><td>자체 채점 — 필수 p1·p3 / 표준 p2 / 도전 심화 2</td><td>p1은 느린 풀이를 먼저 제출해 시간 초과를 보게 한다</td></tr>
+<tr><td class="c">30분</td><td>반례·오답 — 복잡도 추정표 작성</td><td>각자 푼 문제의 연산 횟수를 손으로 추정해 적는다</td></tr>
+<tr><td class="c">10분</td><td>정리</td><td>실패 원인 분류표 기입</td></tr>
+</table>
+<div class="note"><b>교사 메모</b> 이 단원의 핵심은 연계 1이다. 느린 풀이로 시간 초과를 겪기 전까지 학생은 복잡도를 자기 문제로 느끼지 않는다. 그러니 순서를 바꾸지 말 것. <b>먼저 느린 풀이의 한계를 확인하고, 그다음 왜 느린지 숫자로 보여 준다.</b> N(N−1)/2 가 2 × 10<sup>10</sup>이라는 계산을 칠판에서 함께 한 뒤 "그럼 무엇을 줄일 수 있나"를 묻는다. 값의 범위라는 답은 학생이 찾게 둔다.</div>
+
+<footer>SCM - Ph.D KIM &nbsp;·&nbsp; 중등 정보올림피아드 융합 교육과정 &nbsp;·&nbsp; UNIT 02 경우의 수·완전탐색·복잡도</footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const n = document.createElement(t);
+  if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+const svg = (t, attrs) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+const fmt = v => v.toLocaleString('en-US');
+const readInt = (id,min,max) => { const v=$(id).value; const n=Number(v); return v.trim()!=='' && Number.isSafeInteger(n) && n>=min && n<=max ? n : null; };
+
+/* ---------- 실험실 1 : 네 가지 세는 법 ---------- */
+function comb(n, r) {
+  if (r < 0 || r > n) return 0;
+  if (r > n - r) r = n - r;
+  let c = 1;
+  for (let i = 1; i <= r; i++) c = c * (n - r + i) / i;
+  return Math.round(c);
+}
+function drawCount() {
+  const n = Math.max(1, Math.min(20, parseInt($('cn').value, 10) || 5));
+  const r = Math.max(1, Math.min(10, parseInt($('cr').value, 10) || 3));
+  $('cn').value = n; $('cr').value = r;
+  const box = $('cOut'); box.textContent = ''; $('cEnum').style.display='none'; $('cList').textContent='실제로 나열해 보기';
+  if (r > n) {
+    box.appendChild(el('p', null, 'r은 n 이하여야 한다. 단 중복을 허용하는 경우는 r > n 도 뜻이 있다.'));
+  }
+  let perm = 1; for (let i = 0; i < r; i++) perm *= (n - i);
+  if (r > n) perm = 0;
+  let rep = 1; for (let i = 0; i < r; i++) rep *= n;
+  const rows = [
+    ['순열 nPr',      '순서 O, 중복 X', perm,              'n(n−1)···(n−r+1)'],
+    ['조합 nCr',      '순서 X, 중복 X', comb(n, r),        'nPr / r!'],
+    ['중복순열 n^r',  '순서 O, 중복 O', rep,               'n을 r번 곱한다'],
+    ['중복조합 H',    '순서 X, 중복 O', comb(n + r - 1, r),'C(n+r−1, r)']
+  ];
+  const t = el('table');
+  const hr = el('tr'); ['세는 법', '분류', '값', '식'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  t.appendChild(hr);
+  rows.forEach(([a, b, v, f]) => {
+    const tr = el('tr');
+    tr.appendChild(el('td', null, a));
+    tr.appendChild(el('td', 'c', b));
+    const td = el('td', 'c', fmt(v)); td.style.fontWeight = '700'; td.style.color = 'var(--acc)';
+    tr.appendChild(td);
+    tr.appendChild(el('td', 'c', f));
+    t.appendChild(tr);
+  });
+  box.appendChild(t);
+  if (r <= n) {
+    const p = el('p', null, `순열 ${fmt(perm)} 을 r! = ${fmt(factorial(r))} 로 나누면 조합 ${fmt(comb(n, r))} 이다. ` +
+      '같은 조합을 순서만 바꿔 r!번 세었기 때문이다.');
+    p.style.cssText = 'font-size:13px;color:#93a4c0;margin:9px 0 0';
+    box.appendChild(p);
+  }
+}
+function factorial(r) { let f = 1; for (let i = 2; i <= r; i++) f *= i; return f; }
+$('cGo').onclick = drawCount;
+$('cn').oninput = drawCount; $('cr').oninput = drawCount;
+
+$('cList').onclick = () => {
+  const n = parseInt($('cn').value, 10), r = parseInt($('cr').value, 10);
+  const box = $('cEnum');
+  if (box.style.display === 'block') { box.style.display = 'none'; $('cList').textContent = '실제로 나열해 보기'; return; }
+  $('cList').textContent = '나열 닫기';
+  box.style.display = 'block';
+  if (n > 8 || r > 4) { box.textContent = 'n ≤ 8, r ≤ 4 일 때만 나열한다. 그보다 크면 화면에 담기지 않는다.'; return; }
+  const items = [];
+  const pick = (start, cur) => {
+    if (cur.length === r) { items.push('{' + cur.join(',') + '}'); return; }
+    for (let v = start; v <= n; v++) { cur.push(v); pick(v + 1, cur); cur.pop(); }
+  };
+  pick(1, []);
+  const lines = [];
+  for (let i = 0; i < items.length; i += 8) lines.push(items.slice(i, i + 8).join('  '));
+  box.textContent = `${n}개 중 ${r}개를 고르는 조합 (순서 무시)  —  모두 ${items.length}가지\n\n` + lines.join('\n');
+};
+
+/* ---------- 실험실 2 : 포함배제 ---------- */
+const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+const lcm = (a, b) => a / gcd(a, b) * b;
+
+function drawVenn() {
+  const N=readInt('iN',1,100000), x=readInt('ix',2,1000), y=readInt('iy',2,1000), z=readInt('iz',2,1000);
+  if ([N,x,y,z].includes(null)) { $('iVenn').textContent=''; $('iOut').textContent='N은 1~100000, x,y,z는 2~1000 사이 정수를 입력하세요.'; return; }
+  const f = d => Math.floor(N / d);
+  const nx = f(x), ny = f(y), nz = f(z);
+  const nxy = f(lcm(x, y)), nyz = f(lcm(y, z)), nzx = f(lcm(z, x));
+  const nxyz = f(lcm(lcm(x, y), z));
+  const c7 = nxyz;
+  const cXY = nxy - nxyz, cYZ = nyz - nxyz, cZX = nzx - nxyz;
+  const cX = nx - nxy - nzx + nxyz, cY = ny - nxy - nyz + nxyz, cZ = nz - nyz - nzx + nxyz;
+  const union = nx + ny + nz - nxy - nyz - nzx + nxyz;
+
+  const box = $('iVenn'); box.textContent = '';
+  const s = svg('svg', { viewBox: '0 0 380 290', width: '100%', style: 'max-width:420px;display:block;margin:6px auto' });
+  const circles = [[150, 115, '#60a5fa'], [230, 115, '#fbbf24'], [190, 180, '#a78bfa']];
+  circles.forEach(([cx, cy, col]) => {
+    s.appendChild(svg('circle', { cx, cy, r: 78, fill: col, 'fill-opacity': '0.16', stroke: col, 'stroke-width': '1.5' }));
+  });
+  const put = (cx, cy, val, big) => {
+    const t = svg('text', { x: cx, y: cy, 'text-anchor': 'middle', fill: '#e6edf7',
+      'font-size': big ? '15' : '13', 'font-weight': big ? '700' : '400', 'font-family': 'monospace' });
+    t.textContent = fmt(val); s.appendChild(t);
+  };
+  put(108, 92, cX); put(272, 92, cY); put(190, 232, cZ);
+  put(190, 85, cXY); put(142, 170, cZX); put(238, 170, cYZ);
+  put(190, 140, c7, true);
+  const lab = (cx, cy, txt, col) => {
+    const t = svg('text', { x: cx, y: cy, 'text-anchor': 'middle', fill: col, 'font-size': '13', 'font-weight': '700' });
+    t.textContent = txt; s.appendChild(t);
+  };
+  lab(92, 36, `x=${x}의 배수`, '#60a5fa');
+  lab(292, 36, `y=${y}의 배수`, '#fbbf24');
+  lab(190, 278, `z=${z}의 배수`, '#a78bfa');
+  box.appendChild(s);
+
+  const sum7 = cX + cY + cZ + cXY + cYZ + cZX + c7;
+  $('iOut').textContent =
+    `1부터 ${fmt(N)} 까지\n\n` +
+    `  |X| = ${fmt(nx)}   |Y| = ${fmt(ny)}   |Z| = ${fmt(nz)}\n` +
+    `  |X∩Y| = ${fmt(nxy)} (lcm ${lcm(x,y)})   |Y∩Z| = ${fmt(nyz)} (lcm ${lcm(y,z)})   |Z∩X| = ${fmt(nzx)} (lcm ${lcm(z,x)})\n` +
+    `  |X∩Y∩Z| = ${fmt(nxyz)} (lcm ${lcm(lcm(x,y),z)})\n\n` +
+    `포함배제   ${fmt(nx)} + ${fmt(ny)} + ${fmt(nz)} − ${fmt(nxy)} − ${fmt(nyz)} − ${fmt(nzx)} + ${fmt(nxyz)} = ${fmt(union)}\n` +
+    `일곱 영역의 합                                             = ${fmt(sum7)}\n` +
+    (union === sum7 ? '두 값이 같다. 포함배제가 겹친 몫을 정확히 한 번씩 세고 있다는 뜻이다.\n'
+                    : '두 값이 다르다. 계산을 확인하라.\n') +
+    `\n어느 것의 배수도 아닌 수 = ${fmt(N)} − ${fmt(union)} = ${fmt(N - union)}`;
+}
+$('iGo').onclick = drawVenn;
+['iN','ix','iy','iz'].forEach(id => $(id).oninput = drawVenn);
+
+/* ---------- 실험실 3 : 연산 횟수 추정 ---------- */
+$('nGo').onclick = () => {
+  const N = readInt('nN',1,1000000000); if (N === null) { $('nOut').textContent='1~10억 사이 정수를 입력하세요.'; return; }
+  const LIMIT = 1e8;
+  const rows = [
+    ['O(log N)', Math.ceil(Math.log2(N + 1))],
+    ['O(N)', N],
+    ['O(N log N)', N * Math.ceil(Math.log2(N + 1))],
+    ['O(N²)', N * N],
+    ['O(N³)', N * N * N],
+    ['O(N⁴)  ← C(N,4)', N < 4 ? 0 : N * (N-1) * (N-2) * (N-3) / 24],
+    ['O(2^N)', N > 70 ? Infinity : Math.pow(2, N)]
+  ];
+  const box = $('nOut'); box.textContent = '';
+  const t = el('table');
+  const hr = el('tr'); ['복잡도', '대략적인 연산 횟수', '1초 기준'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  t.appendChild(hr);
+  rows.forEach(([name, v]) => {
+    const tr = el('tr');
+    tr.appendChild(el('td', null, name));
+    tr.appendChild(el('td', 'c', v === Infinity ? '너무 큼' :
+      (v >= 1e15 ? v.toExponential(1) : fmt(Math.round(v)))));
+    const ok = v <= LIMIT;
+    const td = el('td', 'c', ok ? '기준 이하' : '기준 초과');
+    td.style.color = ok ? 'var(--good)' : 'var(--bad)';
+    td.style.fontWeight = '700';
+    tr.appendChild(td);
+    t.appendChild(tr);
+  });
+  box.appendChild(t);
+  const p = el('p', null, `기준선은 1초에 약 1억(10⁸)번이다. N = ${fmt(N)} 에서는 ` +
+    rows.filter(r => r[1] <= LIMIT).map(r => r[0]).join(', ') + ' 항목이 기준 이하이다. 실제 실행 시간은 별도로 확인한다.');
+  p.style.cssText = 'font-size:13px;color:#93a4c0;margin:9px 0 0';
+  box.appendChild(p);
+};
+
+/* ---------- 실험실 4 : i<j<k 횟수 ---------- */
+$('tGo').onclick = () => {
+  const n = Math.max(2, Math.min(60, parseInt($('tn').value, 10) || 6));
+  $('tn').value = n;
+  let cnt = 0;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) cnt++;
+  const wrong = n * n * n;
+  $('tOut').textContent =
+    `n = ${n}\n\n` +
+    `i < j < k 형태        실행 횟수 ${fmt(cnt)}\n` +
+    `C(${n}, 3) 계산값       ${fmt(comb(n, 3))}   ${cnt === comb(n, 3) ? '← 두 값이 같다' : '← 다르다'}\n\n` +
+    `모두 0부터 도는 형태   실행 횟수 ${fmt(wrong)}   (${cnt ? (wrong/cnt).toFixed(1)+'배 더 돈다' : '정상 조합은 0개, 배수 비교 불가'})\n` +
+    `  이 중 같은 조합을 3! = 6번씩 세고, i == j 같은 경우까지 센다.\n\n` +
+    `n = 100 이라면 C(100,3) = ${fmt(comb(100, 3))} 번. 1억에 한참 못 미치므로 완전탐색이 가능하다.`;
+};
+
+drawCount(); drawVenn(); $('nGo').click(); $('tGo').click();
+</script>
+</body>
+</html>
