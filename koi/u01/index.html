@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01단원 명제·집합·분기 | 중등 정보올림피아드 융합 교육과정</title>
+<style>
+:root{
+  --bg:#0a1020; --bg2:#0e1729; --panel:#131f36; --panel2:#182845;
+  --line:#24345a; --ink:#e6edf7; --mute:#93a4c0; --dim:#6b7fa0;
+  --acc:#2dd4bf; --acc2:#38bdf8; --warn:#fbbf24; --bad:#f87171; --good:#4ade80;
+  --mono:'D2Coding','Consolas','Menlo','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a1020,#0c1426 60%,#0a1020);color:var(--ink);
+     font-family:'Pretendard','Noto Sans KR',system-ui,-apple-system,sans-serif;line-height:1.75;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 90px}
+header{border-bottom:1px solid var(--line);background:rgba(10,16,32,.9);backdrop-filter:blur(8px);
+       position:sticky;top:0;z-index:50}
+.hd{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hd .u{font-family:var(--mono);color:var(--acc);font-weight:700;letter-spacing:.06em}
+.hd h1{font-size:17px;margin:0;font-weight:700}
+.hd .by{margin-left:auto;font-size:12px;color:var(--dim);font-family:var(--mono)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-bottom:1px solid var(--line);margin-bottom:30px}
+nav a{font-size:12.5px;color:var(--mute);text-decoration:none;padding:5px 11px;border:1px solid var(--line);
+      border-radius:999px;transition:.15s}
+nav a:hover{color:var(--acc);border-color:var(--acc)}
+h2{font-size:21px;margin:52px 0 6px;padding-top:14px;border-top:2px solid var(--acc);display:inline-block}
+h3{font-size:16px;margin:30px 0 10px;color:var(--acc2)}
+h4{font-size:14px;margin:20px 0 8px;color:var(--ink)}
+p{margin:10px 0}
+.lead{color:var(--mute);font-size:14.5px;margin:4px 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.panel.tight{padding:14px 16px}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:14px 0}
+.goal div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+          border-radius:8px;padding:12px 14px;font-size:13.5px}
+.goal b{display:block;color:var(--acc);font-family:var(--mono);font-size:11.5px;margin-bottom:4px}
+pre{background:#060c18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;
+    font-family:var(--mono);font-size:13px;line-height:1.65;margin:12px 0}
+code{font-family:var(--mono);font-size:.93em;background:rgba(45,212,191,.11);color:#7dd3c8;
+     padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0;color:#cfe3f5}
+.cm{color:#5f7fa6}.kw{color:#c792ea}.st{color:#a8e6a3}.nm{color:#ffcb8b}.fn{color:#82aaff}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--panel2);color:var(--acc);font-weight:600;font-size:12.5px}
+td.c,th.c{text-align:center}
+.T{color:var(--good);font-weight:700}.F{color:var(--bad);font-weight:700}
+.widget{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #2d4570;
+        border-radius:12px;padding:18px 20px;margin:18px 0}
+.widget .wt{font-size:12px;font-family:var(--mono);color:var(--acc);letter-spacing:.08em;margin-bottom:12px}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid #33507f;border-radius:8px;
+     padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);color:#06201d;border-color:var(--acc);font-weight:700}
+.btn.sm{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row label{font-size:13px;color:var(--mute)}
+input[type=number],input[type=text]{background:#060c18;border:1px solid var(--line);color:var(--ink);
+     border-radius:7px;padding:6px 10px;font-family:var(--mono);font-size:13px;width:92px}
+.note{border-left:3px solid var(--warn);background:rgba(251,191,36,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.note b{color:var(--warn)}
+.trap{border-left:3px solid var(--bad);background:rgba(248,113,113,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.trap b{color:var(--bad)}
+.ok{border-left:3px solid var(--good);background:rgba(74,222,128,.07);padding:11px 15px;
+    border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.ok b{color:var(--good)}
+details{border:1px solid var(--line);border-radius:9px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;padding:10px 15px;font-size:13.5px;color:var(--acc2);user-select:none}
+summary:hover{color:var(--acc)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .bd{padding:13px 16px;font-size:13.5px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin:14px 0}
+.q .tag{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.07em;display:block;margin-bottom:6px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.io>div>b{font-size:11.5px;font-family:var(--mono);color:var(--mute);display:block;margin-bottom:5px}
+.io pre{margin:0;font-size:12.5px}
+@media(max-width:700px){.io{grid-template-columns:1fr}}
+.vennbox{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.cell{width:38px;height:38px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;
+      justify-content:center;font-family:var(--mono);font-size:13px;cursor:pointer;background:#060c18;
+      color:var(--dim);transition:.12s;user-select:none}
+.cell.a{background:rgba(56,189,248,.22);border-color:var(--acc2);color:#bfe9ff}
+.cell.b{background:rgba(251,191,36,.2);border-color:var(--warn);color:#ffe3a3}
+.cell.ab{background:rgba(45,212,191,.3);border-color:var(--acc);color:#aff3e9;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.out{font-family:var(--mono);font-size:13px;background:#060c18;border:1px solid var(--line);
+     border-radius:8px;padding:11px 14px;margin:10px 0;white-space:pre-wrap;color:#cfe3f5;min-height:22px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:22px 0;color:var(--dim);font-size:12px;
+       font-family:var(--mono);text-align:center}
+.step{display:flex;gap:11px;margin:9px 0;font-size:13.5px}
+.step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc);color:#06201d;
+         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+html{scroll-padding-top:85px}
+.cell:focus-visible,.btn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+@media print{
+ :root{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--line:#aaa;--ink:#111;--mute:#333;--dim:#444;--acc:#111;--acc2:#111;--warn:#111;--bad:#111;--good:#111}
+ body,header,.widget,.panel,.q,details,pre,code,.out,.note,.trap,.ok,th,td,.goal div{background:#fff!important;color:#111!important;box-shadow:none!important}
+ *{color:#111!important;text-shadow:none!important}
+ header{position:static;backdrop-filter:none}nav,.print-tools{display:none!important}
+ .wrap{max-width:none;padding:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt}h2,h3,h4{break-after:avoid}tr{break-inside:avoid}.io{break-inside:avoid}.widget{break-inside:avoid}
+ @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <span class="u">UNIT 01</span>
+  <h1>명제 · 집합 · 분기</h1>
+  <span class="by">SCM - Ph.D KIM</span>
+</div></header>
+<div class="wrap">
+<nav>
+  <a href="#g">학습 목표</a><a href="#t">이론</a><a href="#k">1교시형</a><a href="#c">C 구현 패턴</a>
+  <a href="#e">자체 예제</a><a href="#p">연계 문제</a><a href="#x">연습문제</a>
+</nav><div class="row print-tools"><button class="btn" onclick="window.print()">인쇄</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">해설 전체 펼치기</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">해설 전체 접기</button></div>
+
+<h2 id="g">1. 학습 목표와 선수 지식</h2>
+<p class="lead">이 단원은 "조건을 정확하게 쓰는 법"을 다룬다. 알고리즘을 아무리 잘 떠올려도 조건 한 줄이 틀리면 전부 틀린다.</p>
+<div class="goal">
+  <div><b>목표 1</b>명제의 참·거짓을 진리표로 판정하고, 함의 p → q 가 언제 거짓인지 설명한다.</div>
+  <div><b>목표 2</b>드모르간 법칙으로 복합 조건을 변형하고, 그 결과를 C의 논리식으로 옮긴다.</div>
+  <div><b>목표 3</b>집합 연산을 존재 여부 배열(0/1 배열)로 구현하고, 값의 범위가 작을 때의 이점을 설명한다.</div>
+  <div><b>목표 4</b>등호 경계·공집합·연속 비교에서 깨지지 않는 분기를 작성한다.</div>
+</div>
+<div class="panel tight">
+  <b style="color:var(--acc2);font-size:13px">선수 지식</b>
+  <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute)">C의 <code>if</code> / <code>else</code>, 비교 연산자, 배열 선언과 인덱스 접근, <code>scanf</code> / <code>printf</code>. 이것만 되면 충분하다.</p>
+</div>
+
+<h2 id="t">2. 이론</h2>
+
+<h3>2.1 명제와 진리값</h3>
+<p><b>명제</b>는 참인지 거짓인지가 분명히 정해지는 문장이다. "3은 홀수다"는 명제이고(참), "오늘 날씨가 좋다"는 사람마다 다르므로 명제가 아니다. 명제의 값은 참(T) 아니면 거짓(F), 둘뿐이다.</p>
+<p>C11에는 <code>_Bool</code> 자료형이 있으며, <code>&lt;stdbool.h&gt;</code>를 포함하면 <code>bool</code>, <code>true</code>, <code>false</code>를 사용할 수 있다. <b>0이면 거짓, 0이 아니면 참</b>이다. 그리고 비교 연산과 논리 연산의 결과는 <code>int</code> 타입의 <code>0</code> 또는 <code>1</code>이다. 이 두 문장이 이 단원 함정의 절반을 만든다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 1 · 진리표</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">p와 q를 눌러 바꿔 보고, 다섯 개의 식이 어떻게 변하는지 보라.</p>
+  <div class="row">
+    <button class="btn" id="pBtn">p = F</button>
+    <button class="btn" id="qBtn">q = F</button>
+    <button class="btn sm" id="ttAll">전체 진리표 보기</button>
+  </div>
+  <div id="ttLive"></div>
+  <div id="ttFull"></div>
+</div>
+
+<h3>2.2 함의 — 가장 많이 틀리는 연산</h3>
+<p>"p이면 q이다"를 <b>함의</b>라 하고 p → q 로 쓴다. 함의가 <b>거짓이 되는 경우는 단 하나</b>, p가 참인데 q가 거짓일 때뿐이다. 나머지 세 경우는 모두 참이다.</p>
+<p>특히 p가 거짓이면 q가 무엇이든 p → q 는 참이다. 이것을 <b>공허참</b>이라 한다. "이 배열의 모든 원소가 음수다"라는 문장은, 배열이 비어 있으면 참이다. 반례가 하나도 없기 때문이다.</p>
+<div class="note"><b>코드로 옮기면</b> p → q 는 <code>!p || q</code> 와 같다. 반복문에서 "모든 원소가 조건을 만족하는가"를 검사할 때, 원소가 0개면 답이 참이어야 한다는 뜻이다. 플래그를 <code>1</code>로 두고 시작해 반례를 만나면 <code>0</code>으로 바꾸는 방식이 이 성질을 자동으로 지킨다.</p></div>
+<pre><code><span class="cm">/* 모든 원소가 음수인가? 배열이 비면 참(공허참)이 되어야 한다 */</span>
+<span class="kw">int</span> all_neg = <span class="nm">1</span>;              <span class="cm">// 참으로 시작</span>
+<span class="kw">for</span> (<span class="kw">int</span> i = <span class="nm">0</span>; i &lt; n; i++)
+    <span class="kw">if</span> (a[i] &gt;= <span class="nm">0</span>) { all_neg = <span class="nm">0</span>; <span class="kw">break</span>; }   <span class="cm">// 반례를 만나면 거짓</span></code></pre>
+
+<h3>2.3 드모르간 법칙</h3>
+<p>부정을 괄호 안으로 밀어 넣을 때 쓰는 법칙이다. 두 줄뿐이지만 쓰임새는 단원 전체에 걸쳐 있다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:15px;color:var(--acc)">
+  ¬(p ∧ q) ≡ ¬p ∨ ¬q &nbsp;&nbsp;&nbsp;&nbsp; ¬(p ∨ q) ≡ ¬p ∧ ¬q
+</div>
+<p>말로 하면 "그리고의 부정은 또는, 또는의 부정은 그리고"다. 부호가 뒤집히면서 연결사도 뒤집힌다.</p>
+<p>이 법칙이 실전에서 값어치를 하는 순간은 <b>조건을 뒤집는 쪽이 훨씬 간단할 때</b>다. 두 구간이 겹치는지 판정하는 문제가 대표적이다. "겹친다"를 직접 쓰면 경우가 여럿이지만, "겹치지 않는다"는 단 두 가지다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 2 · 드모르간 변환기</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">식을 고르면 동치인 식과, 두 식의 값이 모든 경우에 같다는 것을 진리표로 보여 준다.</p>
+  <div class="row" id="dmBtns"></div>
+  <div id="dmOut"></div>
+</div>
+
+<h3>2.4 집합과 집합 연산</h3>
+<p>집합은 원소를 모아 놓은 것이고, 같은 원소를 두 번 담지 않는다. 기본 연산은 네 가지다.</p>
+<table>
+<tr><th>연산</th><th>기호</th><th>뜻</th><th class="c">C 조건식</th></tr>
+<tr><td>합집합</td><td>A ∪ B</td><td>A에 있거나 B에 있거나</td><td class="c"><code>inA[v] || inB[v]</code></td></tr>
+<tr><td>교집합</td><td>A ∩ B</td><td>A에도 있고 B에도 있고</td><td class="c"><code>inA[v] &amp;&amp; inB[v]</code></td></tr>
+<tr><td>차집합</td><td>A − B</td><td>A에는 있고 B에는 없고</td><td class="c"><code>inA[v] &amp;&amp; !inB[v]</code></td></tr>
+<tr><td>여집합</td><td>A<sup>c</sup></td><td>전체집합에서 A를 뺀 것</td><td class="c"><code>!inA[v]</code></td></tr>
+</table>
+<p>집합에도 드모르간이 그대로 성립한다. (A ∪ B)<sup>c</sup> = A<sup>c</sup> ∩ B<sup>c</sup> 이고, (A ∩ B)<sup>c</sup> = A<sup>c</sup> ∪ B<sup>c</sup> 이다. 위 표의 C 조건식을 보면 왜 같은 법칙인지 바로 보인다. 논리 연산과 집합 연산은 같은 구조다.</p>
+<div class="ok"><b>핵심 구현 아이디어</b> 원소의 값이 1부터 1000처럼 작은 범위라면, 집합을 <b>배열 한 칸씩</b>으로 표현한다. <code>inA[v]</code>가 1이면 v가 A에 있다는 뜻이다. 중복 입력이 와도 저절로 한 번만 표시되고, 합집합·교집합·차집합이 전부 조건식 한 줄이 된다.</div>
+
+<div class="widget">
+  <div class="wt">실험실 3 · 집합 연산</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">각 칸을 누르면 없음 → A만 → A와 B 모두 → B만 → 없음 순서로 바뀐다. 전체집합 U는 1부터 12까지이다. 아래 결과가 즉시 바뀐다.</p>
+  <div class="legend">
+    <span><i style="background:rgba(56,189,248,.5)"></i>A만</span>
+    <span><i style="background:rgba(251,191,36,.5)"></i>B만</span>
+    <span><i style="background:rgba(45,212,191,.6)"></i>A ∩ B</span>
+  </div>
+  <div class="vennbox" id="setGrid"></div>
+  <div class="out" id="setOut"></div>
+</div>
+
+<h3>2.5 관계와 함수</h3>
+<p>두 집합 A, B 사이의 <b>관계(Relation)</b>는 순서쌍의 집합인 A × B의 부분집합이다. 그중에서 "정의역의 모든 원소가 빠짐없이, 그리고 단 하나의 값에만" 대응되면 <b>함수</b>다.</p>
+<p>이 정의가 프로그래밍에서 중요한 이유는 하나다. <b>초기화된 배열은 유효한 인덱스에서 값으로 대응하는 함수로 볼 수 있다.</b> <code>a[i]</code>는 인덱스 i를 값 <code>a[i]</code>로 보내는 함수이고, 함수의 조건을 자동으로 만족한다. 모든 인덱스에 값이 하나씩 들어 있기 때문이다. 2.4의 <code>inA[v]</code>도 값 v를 0 또는 1로 보내는 함수이며, 수학에서는 이것을 집합 A의 <b>지시함수(Indicator Function, 특성함수)</b>라 부른다.</p>
+
+<h2 id="k">3. 1교시형 문항</h2>
+<p class="lead">KOI 1차 1교시는 코드를 쓰지 않고 푸는 문항이다. 같은 개념을 이 형태로 한 번 더 만난다.</p>
+
+<div class="q">
+  <span class="tag">1교시형 · 논리 추론</span>
+  <p>네 사람 A, B, C, D 중 정확히 한 명이 범인이다. 네 사람의 진술은 다음과 같다.</p>
+  <table>
+    <tr><th class="c" style="width:60px">사람</th><th>진술</th></tr>
+    <tr><td class="c">A</td><td>"범인은 B다."</td></tr>
+    <tr><td class="c">B</td><td>"범인은 D다."</td></tr>
+    <tr><td class="c">C</td><td>"나는 범인이 아니다."</td></tr>
+    <tr><td class="c">D</td><td>"B의 진술은 거짓이다."</td></tr>
+  </table>
+  <p>네 진술 중 <b>참인 것이 정확히 하나</b>일 때, 범인은 누구인가?</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: C</b></p>
+    <p>범인을 넷 중 하나로 가정하고 네 진술의 참·거짓을 각각 적는다. 경우가 넷뿐이므로 전부 따져도 금방 끝난다. 이것이 1교시 문항의 기본 전략이다.</p>
+    <table>
+      <tr><th class="c">가정</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">참인 수</th></tr>
+      <tr><td class="c">범인 = A</td><td class="c F">F</td><td class="c F">F</td><td class="c T">T</td><td class="c T">T</td><td class="c">2</td></tr>
+      <tr><td class="c">범인 = B</td><td class="c T">T</td><td class="c F">F</td><td class="c T">T</td><td class="c T">T</td><td class="c">3</td></tr>
+      <tr style="background:rgba(45,212,191,.09)"><td class="c"><b>범인 = C</b></td><td class="c F">F</td><td class="c F">F</td><td class="c F">F</td><td class="c T">T</td><td class="c"><b>1</b></td></tr>
+      <tr><td class="c">범인 = D</td><td class="c F">F</td><td class="c T">T</td><td class="c T">T</td><td class="c F">F</td><td class="c">2</td></tr>
+    </table>
+    <p>D의 진술은 B의 진술을 부정한 것이므로 B와 D는 항상 반대값이다. 즉 둘 중 정확히 하나는 늘 참이다. 참인 진술이 하나뿐이려면 A와 C가 모두 거짓이어야 하고, C가 거짓이려면 C가 범인이어야 한다. 이렇게 <b>항상 성립하는 관계를 먼저 찾으면</b> 네 줄을 다 적지 않고도 답이 나온다.</p>
+  </div></details>
+</div>
+
+<div class="q">
+  <span class="tag">1교시형 · 여사건 세기</span>
+  <p>1부터 60까지의 자연수 중에서 <b>2의 배수도 아니고 3의 배수도 아닌</b> 수는 모두 몇 개인가?</p>
+  <p style="font-family:var(--mono);font-size:13.5px;color:var(--mute)">① 10 &nbsp; ② 15 &nbsp; ③ 20 &nbsp; ④ 24 &nbsp; ⑤ 30</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: ③ 20</b></p>
+    <p>구하려는 것은 ¬(2의 배수) ∧ ¬(3의 배수)이고, 드모르간으로 이것은 ¬(2의 배수 ∨ 3의 배수)와 같다. 즉 <b>전체에서 "둘 중 하나라도 해당되는 수"를 빼면 된다.</b></p>
+    <p>2의 배수는 30개, 3의 배수는 20개, 둘 다인 수(6의 배수)는 10개다. 같은 수를 두 번 세지 않도록 겹친 몫을 한 번 빼면 30 + 20 − 10 = 40개. 따라서 답은 60 − 40 = <b>20</b>이다.</p>
+    <p>직접 세는 쪽이 아니라 여사건을 세는 쪽을 택한 것이 요점이다. 겹친 몫을 빼는 계산은 02단원 포함배제에서 본격적으로 다룬다.</p>
+  </div></details>
+</div>
+
+<h2 id="c">4. C 구현 패턴</h2>
+
+<h3>4.1 연속 비교는 C에서 다르게 읽힌다</h3>
+<p>수학에서 0 ≤ x &lt; n 은 "x가 0 이상이고 n 미만"이다. 그런데 C에서 <code>0 &lt;= x &lt; n</code> 은 전혀 다른 뜻이 된다. C는 이 식을 왼쪽부터 둘씩 묶어 읽는다.</p>
+<div class="trap"><b>무슨 일이 벌어지는가</b> <code>0 &lt;= x</code> 가 먼저 계산되어 <code>0</code> 또는 <code>1</code>이 된다. 그다음 그 <b>0 또는 1</b>을 <code>n</code>과 비교한다. x가 아무리 커도 <code>0 &lt;= x</code> 는 1이므로, n이 2 이상이면 언제나 참이 되어 버린다.</div>
+
+<div class="widget">
+  <div class="wt">실험실 4 · 연속 비교 함정</div>
+  <div class="row">
+    <label>x =</label><input type="number" id="ccx" value="7">
+    <label>n =</label><input type="number" id="ccn" value="5">
+    <button class="btn sm" id="ccGo">평가 과정 보기</button>
+  </div>
+  <div class="out" id="ccOut"></div>
+</div>
+<pre><code><span class="cm">/* 틀린 코드 — 컴파일은 되지만 뜻이 다르다 */</span>
+<span class="kw">if</span> (<span class="nm">0</span> &lt;= x &lt; n) ...
+
+<span class="cm">/* 올바른 코드 — 두 조건을 &amp;&amp; 로 잇는다 */</span>
+<span class="kw">if</span> (<span class="nm">0</span> &lt;= x &amp;&amp; x &lt; n) ...</code></pre>
+
+<h3>4.2 단락 평가 — 순서가 안전을 만든다</h3>
+<p><code>&amp;&amp;</code>는 왼쪽이 거짓이면 오른쪽을 <b>아예 계산하지 않는다</b>. <code>||</code>는 왼쪽이 참이면 오른쪽을 계산하지 않는다. 이것을 단락 평가라 한다.</p>
+<p>덕분에 "먼저 안전한지 확인하고, 그다음 접근한다"를 한 줄로 쓸 수 있다. 다만 순서를 바꾸면 그 보호가 사라진다.</p>
+<pre><code><span class="cm">/* 안전: a가 0이면 나눗셈을 시도조차 하지 않는다 */</span>
+<span class="kw">if</span> (a != <span class="nm">0</span> &amp;&amp; b / a &gt; <span class="nm">1</span>) ...
+
+<span class="cm">/* 위험: a가 0일 때 나눗셈이 먼저 실행된다 */</span>
+<span class="kw">if</span> (b / a &gt; <span class="nm">1</span> &amp;&amp; a != <span class="nm">0</span>) ...
+
+<span class="cm">/* 격자 범위 검사의 표준형 — 범위를 먼저, 접근은 나중에 */</span>
+<span class="kw">if</span> (<span class="nm">0</span> &lt;= nr &amp;&amp; nr &lt; R &amp;&amp; <span class="nm">0</span> &lt;= nc &amp;&amp; nc &lt; C &amp;&amp; board[nr][nc] == <span class="nm">0</span>) ...</code></pre>
+
+<h3>4.3 빈도 배열로 집합 표현하기</h3>
+<pre><code><span class="cm">/* 값의 범위가 1..1000 이라면 */</span>
+<span class="kw">int</span> inA[<span class="nm">1001</span>] = {<span class="nm">0</span>};        <span class="cm">// 전부 0으로 초기화 (= 공집합)</span>
+inA[v] = <span class="nm">1</span>;                  <span class="cm">// v를 A에 넣는다. 두 번 넣어도 결과는 같다</span>
+
+<span class="kw">for</span> (<span class="kw">int</span> v = <span class="nm">1</span>; v &lt;= <span class="nm">1000</span>; v++) {
+    <span class="kw">if</span> (inA[v] || inB[v]) uni++;      <span class="cm">// 합집합 크기</span>
+    <span class="kw">if</span> (inA[v] &amp;&amp; inB[v]) inter++;    <span class="cm">// 교집합 크기</span>
+    <span class="kw">if</span> (inA[v] &amp;&amp; !inB[v]) diff++;    <span class="cm">// 차집합 A-B 크기</span>
+}</code></pre>
+<div class="note"><b>크기 감각</b> 값의 범위가 1,000이면 배열 칸이 1,001개, <code>int</code> 기준 약 4KB다. 1,000,000이면 약 4MB가 되어 메모리 제한을 신경 써야 한다. 범위가 더 크거나 값이 띄엄띄엄 있으면 09단원의 좌표압축으로 넘긴다.</div>
+
+<h3>4.4 경계에서 깨지지 않게</h3>
+<div class="step"><span class="n">1</span><div><b>등호를 어느 쪽에 둘지 말로 먼저 정한다.</b> "a + b가 c보다 커야 삼각형"인가, "크거나 같아야"인가. 문제 본문의 단어를 그대로 옮긴다.</div></div>
+<div class="step"><span class="n">2</span><div><b>가장 작은 입력과 가장 큰 입력을 손으로 넣어 본다.</b> 원소 0개, 값 1개, 최댓값. 이 세 개가 대부분의 경계 오류를 잡는다.</div></div>
+<div class="step"><span class="n">3</span><div><b>합이 범위를 넘는지 본다.</b> <code>int</code>는 약 ±21억까지다. 32비트 int에서 10억 + 10억 = 20억은 범위 안이지만, 20억 + 20억 = 40억은 범위를 넘는다. 더하기 전에 <code>long long</code>으로 바꾼다.</div></div>
+
+<h2 id="e">5. 자체 예제</h2>
+<p class="lead">세 예제는 C11 기준으로 작성되었다. 아래 정답 코드와 예시 입력으로 구현을 확인한다.</p>
+
+<div class="q"><span class="tag">예제 1 · 삼각형 판정 — 등호 경계와 오버플로</span>
+<p>세 변의 길이 a, b, c (1 ≤ a, b, c ≤ 10<sup>9</sup>)가 주어진다. 삼각형을 이루지 못하면 <code>NO</code>를, 이루면 <code>정삼각형</code> / <code>이등변삼각형</code> / <code>부등변삼각형</code> 중 하나를 출력하라.</p>
+<div class="io"><div><b>입력</b><pre>3 4 5</pre></div><div><b>출력</b><pre>부등변삼각형</pre></div></div><div class="io"><div><b>입력</b><pre>1 2 3</pre></div><div><b>출력</b><pre>NO</pre></div></div><h4>생각하는 순서</h4>
+<div class="step"><span class="n">1</span><div>삼각형 조건은 "가장 긴 변이 나머지 두 변의 합보다 <b>작다</b>"이다. 같으면 세 점이 한 직선 위에 놓이므로 삼각형이 아니다. 등호가 어느 쪽인지가 이 문제의 전부다.</div></div>
+<div class="step"><span class="n">2</span><div>세 변을 정렬해 두면 검사할 부등식이 하나로 줄어든다. 정렬하지 않으면 세 개를 모두 봐야 한다.</div></div>
+<div class="step"><span class="n">3</span><div>a와 b가 각각 10억이면 합은 20억이다. <code>int</code>의 한계(약 21억)에 아슬아슬하게 들어오지만, 변의 범위가 조금만 커져도 넘친다. 처음부터 <code>long long</code>으로 받는다.</div></div>
+<pre><code>/* 예제 1-1. 삼각형 판정
+   입력: a b c (1 &lt;= a,b,c &lt;= 1e9)
+   출력: NO / 정삼각형 / 이등변삼각형 / 부등변삼각형
+   핵심: 최대변 &lt; 나머지 두 변의 합. 등호는 삼각형이 아님.
+         현재 제한에서는 32비트 int로 충분하지만, 범위 확장을 고려해 long long을 사용한다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    long long a, b, c, t;
+    if (scanf(&quot;%lld %lld %lld&quot;, &amp;a, &amp;b, &amp;c) != 3) return 0;
+
+    /* 세 변을 오름차순으로: a &lt;= b &lt;= c */
+    if (a &gt; b) { t = a; a = b; b = t; }
+    if (b &gt; c) { t = b; b = c; c = t; }
+    if (a &gt; b) { t = a; a = b; b = t; }
+
+    if (a + b &lt;= c) {            /* 등호 포함: 일직선이므로 삼각형 아님 */
+        printf(&quot;NO\n&quot;);
+    } else if (a == b &amp;&amp; b == c) {
+        printf(&quot;정삼각형\n&quot;);
+    } else if (a == b || b == c) { /* 정렬했으므로 a == c 는 따로 볼 필요 없음 */
+        printf(&quot;이등변삼각형\n&quot;);
+    } else {
+        printf(&quot;부등변삼각형\n&quot;);
+    }
+    return 0;
+}</code></pre><div class="trap"><b>흔한 오답</b> <code>a + b &lt; c</code> 로 쓰면 1, 2, 3이 삼각형으로 판정된다. 또 정렬하지 않고 <code>a == b || b == c</code> 만 보면 a와 c만 같은 경우(예: 5 8 5)를 놓친다.</div></div>
+
+<div class="q"><span class="tag">예제 2 · 두 집합의 연산 — 빈도 배열</span>
+<p>집합 A의 입력 개수 N과 N개의 정수, 이어서 집합 B의 입력 개수 M과 M개의 정수가 주어진다 (0 ≤ N, M ≤ 100,000, 값은 1 이상 1000 이하, 중복 입력 가능). N과 M은 중복을 포함한 입력 개수이며 실제 집합의 크기와 다를 수 있다. |A ∪ B|, |A ∩ B|, |A − B| 를 한 줄에 출력하고, 다음 줄에 A ∩ B의 원소를 오름차순으로 출력하라. 교집합이 공집합이면 <code>EMPTY</code>를 출력한다.</p>
+<div class="io"><div><b>입력</b><pre>5
+1 2 3 4 5
+4
+4 5 6 7</pre></div><div><b>출력</b><pre>7 2 3
+4 5</pre></div></div><div class="io"><div><b>입력</b><pre>2
+1 2
+2
+3 4</pre></div><div><b>출력</b><pre>4 0 2
+EMPTY</pre></div></div><h4>생각하는 순서</h4>
+<div class="step"><span class="n">1</span><div>원소 값이 1000 이하다. 이 한 줄이 풀이를 정한다. 배열 1001칸을 잡고 "있다 / 없다"를 0과 1로 적는다.</div></div>
+<div class="step"><span class="n">2</span><div>중복 입력을 따로 걸러낼 필요가 없다. 같은 값을 열 번 넣어도 <code>inA[v] = 1</code>은 한 번 넣은 것과 결과가 같다. 집합의 성질이 배열에 그대로 들어온다.</div></div>
+<div class="step"><span class="n">3</span><div>값을 1부터 1000까지 훑으면서 세 조건식을 각각 세면 끝이다. 오름차순 출력도 같은 순서로 훑으면 저절로 된다.</div></div>
+<pre><code>/* 예제 1-2. 두 집합의 연산
+   입력: N  / A의 원소 N개 / M / B의 원소 M개   (원소는 1 이상 1000 이하, 중복 입력 가능)
+   출력: |A∪B| |A∩B| |A−B| 를 한 줄에, 다음 줄에 A∩B의 원소를 오름차순으로
+         (A∩B가 공집합이면 EMPTY)
+   핵심: 값의 범위가 작으므로 &#x27;있다/없다&#x27;를 배열 한 칸으로 표현한다. */
+#include &lt;stdio.h&gt;
+#define MAXV 1000
+
+int main(void) {
+    int inA[MAXV + 1] = {0}, inB[MAXV + 1] = {0};
+    int n, m, i, v;
+
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0;
+        inA[v] = 1;                      /* 중복 입력이 와도 저절로 한 번만 표시된다 */
+    }
+    if (scanf(&quot;%d&quot;, &amp;m) != 1) return 0;
+    for (i = 0; i &lt; m; i++) {
+        if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0;
+        inB[v] = 1;
+    }
+
+    int uni = 0, inter = 0, diff = 0;
+    for (v = 1; v &lt;= MAXV; v++) {
+        if (inA[v] || inB[v]) uni++;        /* 합집합 */
+        if (inA[v] &amp;&amp; inB[v]) inter++;      /* 교집합 */
+        if (inA[v] &amp;&amp; !inB[v]) diff++;      /* 차집합 A-B */
+    }
+    printf(&quot;%d %d %d\n&quot;, uni, inter, diff);
+
+    if (inter == 0) {
+        printf(&quot;EMPTY\n&quot;);
+    } else {
+        int first = 1;
+        for (v = 1; v &lt;= MAXV; v++)
+            if (inA[v] &amp;&amp; inB[v]) { printf(first ? &quot;%d&quot; : &quot; %d&quot;, v); first = 0; }
+        printf(&quot;\n&quot;);
+    }
+    return 0;
+}</code></pre><div class="note"><b>복잡도</b> 전체 시간복잡도 O(N + M + V), 공간복잡도 O(V)이다. 여기서 V는 값의 범위(1000)이고 N, M과 무관하다. 원소가 몇 개든 뒤쪽 반복은 1000번으로 고정이다.</div>
+<div class="trap"><b>흔한 오답</b> 교집합이 공집합일 때 아무것도 출력하지 않고 끝내는 경우. 빈 줄과 <code>EMPTY</code>는 다르다. 문제가 요구한 형식을 그대로 지켜야 한다.</div></div>
+
+<div class="q"><span class="tag">예제 3 · 어느 것의 배수도 아닌 수 — 드모르간을 코드로 확인</span>
+<p>N과 세 정수 x, y, z가 주어진다 (1 ≤ N ≤ 10<sup>6</sup>, 2 ≤ x, y, z ≤ 1000). 1 이상 N 이하의 정수 중 x의 배수도 아니고, y의 배수도 아니고, z의 배수도 아닌 수의 개수를 출력하라.</p>
+<div class="io"><div><b>입력</b><pre>30 2 3 5</pre></div><div><b>출력</b><pre>8</pre></div></div><div class="io"><div><b>입력</b><pre>1000000 2 3 5</pre></div><div><b>출력</b><pre>266666</pre></div></div><h4>생각하는 순서</h4>
+<p>구하려는 조건은 ¬A ∧ ¬B ∧ ¬C 이고, 드모르간에 따라 이것은 ¬(A ∨ B ∨ C)와 같다. 아래 코드는 <b>두 식을 따로 세어서 결과가 같은지 직접 확인</b>한다. 법칙을 외우는 대신 눈으로 보게 하는 것이 목적이다.</p>
+<pre><code>/* 예제 1-3. 어느 것의 배수도 아닌 수 세기
+   입력: N x y z   (1 &lt;= N &lt;= 1000000, 2 &lt;= x,y,z &lt;= 1000)
+   출력: 1 이상 N 이하 정수 중 x의 배수도 아니고 y의 배수도 아니고 z의 배수도 아닌 수의 개수
+   핵심: &quot;A도 아니고 B도 아니고 C도 아니다&quot; = ¬(A ∨ B ∨ C) = ¬A ∧ ¬B ∧ ¬C  (드모르간)
+         두 식이 같다는 것을 코드 두 벌로 확인한다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    long long n;
+    int x, y, z, i;
+    long long cntA = 0, cntB = 0;
+
+    if (scanf(&quot;%lld %d %d %d&quot;, &amp;n, &amp;x, &amp;y, &amp;z) != 4) return 0;
+
+    for (i = 1; i &lt;= n; i++) {
+        /* 왼쪽 식: 배수인 것들의 &#x27;합집합&#x27;을 부정한다 */
+        if (!(i % x == 0 || i % y == 0 || i % z == 0)) cntA++;
+        /* 오른쪽 식: 각각을 부정해서 모두 만족시킨다 */
+        if (i % x != 0 &amp;&amp; i % y != 0 &amp;&amp; i % z != 0) cntB++;
+    }
+
+    printf(&quot;%lld\n&quot;, cntA);
+    if (cntA != cntB) printf(&quot;두 식의 결과가 다릅니다\n&quot;);  /* 드모르간이 맞다면 절대 출력되지 않는다 */
+    return 0;
+}</code></pre><div class="ok"><b>확인 방법</b> 문제의 입력 범위를 만족하는 경우 "두 식의 결과가 다릅니다"는 출력되지 않는다. 유효한 입력에서 결과가 다르면 수학 법칙이 아니라 구현 또는 실행 환경의 오류를 의심해야 한다. 수업에서는 학생이 직접 여러 입력을 넣어 보게 한다.</div>
+<div class="note"><b>이어지는 단원</b> 이 풀이는 1부터 N까지 전부 훑으므로 O(N)이다. 겹친 몫을 빼는 계산으로 바꾸면 반복문 없이 끝난다. 02단원 포함배제에서 같은 문제를 다시 만난다.</div></div>
+
+<h2 id="p">6. 연계 문제</h2>
+<p class="lead">자체 제작 연계 문제와 기준 정답 코드를 제공한다. 이 HTML에는 별도 테스트 파일 및 채점 스크립트가 포함되어 있지 않다.</p>
+<div class="panel tight"><b style="color:var(--acc2);font-size:13px">채점 방법</b>
+<pre style="margin:8px 0 0"><code>python3 judge.py 내코드.c p1</code></pre>
+<p style="font-size:13px;color:var(--mute);margin:8px 0 0">위 명령은 별도의 judge.py 및 테스트 데이터가 준비되었을 때 사용할 수 있는 예시이다. 현재는 C 코드를 컴파일한 후 제시된 입력·출력 예와 직접 비교한다.</p></div>
+
+<div class="q"><span class="tag">연계 1 (p1) · 동아리 선발 — 복합 조건과 과락</span>
+<p>지원자 수 N (1 ≤ N ≤ 100,000)이 주어지고, 다음 N줄에 각 지원자의 수학 점수 m과 정보 점수 c가 주어진다 (0 ≤ m, c ≤ 100).</p>
+<p>선발 규칙은 다음과 같다.</p>
+<ul style="font-size:13.5px">
+<li>수학과 정보 중 <b>하나라도 40점 미만</b>이면 과락으로 즉시 불합격이다.</li>
+<li>과락이 아닌 지원자 중 <b>(수학 ≥ 70 그리고 정보 ≥ 70)</b> 이거나 <b>(두 점수의 합 ≥ 160)</b> 이면 합격이다.</li>
+</ul>
+<p>합격 인원 수와 과락 인원 수를 공백으로 구분해 한 줄에 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>5
+70 70
+100 39
+80 85
+60 60
+39 100</pre></div><div><b>출력 예</b><pre>2 2</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>과락 조건을 그대로 옮기면 ¬(m ≥ 40 ∧ c ≥ 40)이고, 드모르간으로 <code>m &lt; 40 || c &lt; 40</code>이 된다. 부정이 붙은 긴 식보다 이쪽이 읽기 쉽다.</p>
+<p>순서도 중요하다. 과락을 먼저 걸러내고 <code>continue</code>로 빠져나가면, 뒤쪽 합격 조건에서 과락을 다시 생각하지 않아도 된다. 조건을 한 덩어리로 묶으려 하지 말고 단계로 나누는 편이 안전하다.</p>
+<p>경계값은 40, 70, 160 세 개다. <code>39 39</code>는 과락, <code>40 40</code>은 과락은 아니지만 불합격, <code>69 91</code>은 합이 정확히 160이라 합격이다. 이 세 가지를 경계 테스트로 사용한다.</p>
+<pre><code>/* 연계 문제 1. 동아리 선발
+   입력: N (1 &lt;= N &lt;= 100000), 다음 N줄에 수학 점수 m, 정보 점수 c (0 &lt;= m,c &lt;= 100)
+   규칙: 수학과 정보 중 하나라도 40점 미만이면 과락으로 불합격.
+         과락이 아닌 지원자 중 (m &gt;= 70 그리고 c &gt;= 70) 또는 (m + c &gt;= 160) 이면 합격.
+   출력: 합격 인원 수, 과락 인원 수를 공백으로 구분해 한 줄에 */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n, i, m, c;
+    int pass = 0, fail_cut = 0;
+
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%d %d&quot;, &amp;m, &amp;c) != 2) return 0;
+
+        /* 과락: ¬(m &gt;= 40 ∧ c &gt;= 40)  =  (m &lt; 40 ∨ c &lt; 40)   — 드모르간 */
+        if (m &lt; 40 || c &lt; 40) { fail_cut++; continue; }
+
+        if ((m &gt;= 70 &amp;&amp; c &gt;= 70) || (m + c &gt;= 160)) pass++;
+    }
+    printf(&quot;%d %d\n&quot;, pass, fail_cut);
+    return 0;
+}</code></pre>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(N). 추가 공간 O(1). 실행 시간은 환경에 따라 달라진다.</p>
+</div></details></div>
+
+<div class="q"><span class="tag">연계 2 (p2) · 두 구간이 겹치는가 — 드모르간의 실전</span>
+<p>질의 수 T (1 ≤ T ≤ 200,000)가 주어지고, 다음 T줄에 네 정수 a, b, c, d가 주어진다 (−10<sup>9</sup> ≤ a ≤ b ≤ 10<sup>9</sup>, c와 d도 같다).</p>
+<p>닫힌 구간 [a, b]와 [c, d]가 <b>한 점이라도 공유하면</b> 1을, 아니면 0을 각 줄에 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>4
+1 5 5 9
+1 5 6 9
+1 10 3 4
+-5 -1 -1 3</pre></div><div><b>출력 예</b><pre>1
+0
+1
+1</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>"겹친다"를 직접 쓰려 들면 경우가 여럿이다. 한쪽이 다른 쪽을 포함할 수도, 왼쪽만 걸칠 수도, 오른쪽만 걸칠 수도 있다. 학생들이 여기서 조건을 네댓 개 나열하다 하나를 빠뜨린다.</p>
+<p>여사건을 보면 단 두 가지다. <b>겹치지 않는다 = (b &lt; c) ∨ (d &lt; a)</b>. 한 구간이 다른 구간보다 통째로 왼쪽에 있거나, 통째로 오른쪽에 있거나다. 여기에 드모르간을 적용하면,</p>
+<p style="text-align:center;font-family:var(--mono);color:var(--acc);font-size:14px">겹친다 = ¬(b &lt; c ∨ d &lt; a) = (b ≥ c) ∧ (d ≥ a)</p>
+<p>조건 두 개짜리 한 줄로 끝난다. 이것이 드모르간을 배우는 이유다.</p>
+<p>경계는 한 점만 닿는 경우다. [1,5]와 [5,9]는 5를 공유하므로 1이다. 문제가 "한 점이라도"라고 했으므로 등호를 포함한다. 만약 "겹치는 구간의 길이가 0보다 커야 한다"였다면 <code>max(a,c) &lt; min(b,d)</code>를 검사해야 한다. 길이가 0인 구간까지 허용되므로 단순히 두 비교식에서 등호만 빼는 것은 충분하지 않다.</p>
+<p>좌표가 ±10<sup>9</sup>이지만 이 풀이는 비교만 하고 더하거나 빼지 않으므로 <code>int</code>로도 넘치지 않는다. 그래도 습관을 들이기 위해 <code>long long</code>으로 받았다.</p>
+<pre><code>/* 연계 문제 2. 두 구간이 겹치는가
+   입력: T (1 &lt;= T &lt;= 200000), 다음 T줄에 a b c d  (-1e9 &lt;= a &lt;= b &lt;= 1e9, c &lt;= d 동일)
+   출력: 구간 [a,b]와 [c,d]가 한 점이라도 공유하면 1, 아니면 0 (각 줄에 하나)
+   핵심: &quot;겹친다&quot;를 바로 쓰면 경우가 여럿이지만, 여사건은 단 두 가지다.
+         겹치지 않는다  =  (b &lt; c)  ∨  (d &lt; a)
+         겹친다        = ¬(b &lt; c ∨ d &lt; a) = (b &gt;= c) ∧ (d &gt;= a)    — 드모르간 */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    int t;
+    long long a, b, c, d;
+    if (scanf(&quot;%d&quot;, &amp;t) != 1) return 0;
+    while (t--) {
+        if (scanf(&quot;%lld %lld %lld %lld&quot;, &amp;a, &amp;b, &amp;c, &amp;d) != 4) return 0;
+        printf(&quot;%d\n&quot;, (b &gt;= c &amp;&amp; d &gt;= a) ? 1 : 0);
+    }
+    return 0;
+}</code></pre>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(T). 추가 공간 O(1).</p>
+</div></details></div>
+
+<div class="q"><span class="tag">연계 3 (p3) · 세 집합의 소속 세기</span>
+<p>세 줄이 주어진다. 각 줄은 원소 개수 k 다음에 k개의 정수가 오며, 차례대로 집합 A, B, C이다 (1 ≤ 값 ≤ 2000, 0 ≤ k ≤ 2000, 같은 줄 안에 중복이 있을 수 있다).</p>
+<p><b>정확히 한 집합에만</b> 속하는 값의 개수와, <b>세 집합 모두에</b> 속하는 값의 개수를 공백으로 구분해 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>3 1 2 3
+3 2 3 4
+3 3 4 5</pre></div><div><b>출력 예</b><pre>2 1</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>집합을 세 개 따로 두고 교집합·차집합을 조합하려 들면 식이 복잡해진다. 관점을 바꿔서 <b>값마다 "몇 개의 집합에 들어 있는가"</b>를 세면 두 답이 한 번에 나온다. <code>cnt[v]</code>가 1이면 한 집합에만, 3이면 세 집합 모두에 속한다.</p>
+<p>주의할 곳은 같은 줄 안의 중복이다. A에 7이 두 번 나와도 <code>cnt[7]</code>은 1만 올라야 한다. 집합마다 <code>seen</code> 배열을 따로 초기화해서 해결한다. 이 처리를 빼면 추가 반례(<code>2 7 7 / 1 7 / 1 7</code>)에서 <code>cnt[7]</code>이 4가 되어 답이 틀린다.</p>
+<p>k가 0일 수 있다. 세 줄 모두 0이면 답은 <code>0 0</code>이다. 반복문이 0번 도는 경우를 코드가 자연스럽게 처리하는지 확인하라.</p>
+<pre><code>/* 연계 문제 3. 세 집합의 소속 세기
+   입력: 세 줄. 각 줄은  k  다음에 k개의 정수 (1 &lt;= 값 &lt;= 2000, 0 &lt;= k &lt;= 2000, 중복 가능)
+         차례대로 집합 A, B, C 이다.
+   출력: 정확히 한 집합에만 속하는 값의 개수, 세 집합 모두에 속하는 값의 개수
+   핵심: 값마다 &#x27;몇 개의 집합에 들어 있는가&#x27;를 세면 두 답이 동시에 나온다. */
+#include &lt;stdio.h&gt;
+#define MAXV 2000
+
+int main(void) {
+    static int cnt[MAXV + 1];   /* cnt[v] = v를 가진 집합의 개수 (0~3) */
+    int s, k, i, v;
+
+    for (s = 0; s &lt; 3; s++) {
+        static int seen[MAXV + 1];
+        for (i = 0; i &lt;= MAXV; i++) seen[i] = 0;   /* 집합마다 초기화 */
+        if (scanf(&quot;%d&quot;, &amp;k) != 1) return 0;
+        for (i = 0; i &lt; k; i++) {
+            if (scanf(&quot;%d&quot;, &amp;v) != 1) return 0;
+            if (!seen[v]) { seen[v] = 1; cnt[v]++; } /* 같은 집합 안의 중복은 한 번만 */
+        }
+    }
+
+    int only_one = 0, all_three = 0;
+    for (v = 1; v &lt;= MAXV; v++) {
+        if (cnt[v] == 1) only_one++;
+        if (cnt[v] == 3) all_three++;
+    }
+    printf(&quot;%d %d\n&quot;, only_one, all_three);
+    return 0;
+}</code></pre>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(총 원소 수 + V), V = 2000. 추가 공간 O(V).</p>
+</div></details></div>
+
+<h2 id="x">7. 연습문제</h2>
+<p class="lead">개념 3 · 코드 추적 2 · 구현 3 · 심화 2. 답을 펼치기 전에 반드시 손으로 먼저 쓴다.</p>
+<div class="q"><span class="tag">개념 1</span><p>함의 p → q 가 거짓이 되는 경우는 언제인가? 그리고 "x &gt; 10 이면 x &gt; 5 이다"가 모든 정수 x에 대해 참인 이유를 설명하라.</p><details><summary>해설 보기</summary><div class="bd"><p>p → q 는 <b>p가 참이고 q가 거짓일 때만</b> 거짓이다. 나머지 세 경우는 모두 참이다.</p><p>"x &gt; 10 이면 x &gt; 5"가 거짓이 되려면 x &gt; 10 이면서 x ≤ 5 인 정수가 있어야 한다. 그런 x는 존재하지 않으므로 거짓이 되는 경우가 아예 없고, 따라서 항상 참이다. x = 3처럼 전제가 거짓인 경우는 공허참으로 참이 된다는 점에 주의하라.</p></div></details></div>
+<div class="q"><span class="tag">개념 2</span><p>다음 C 조건식에서 <code>!</code>를 괄호 안으로 밀어 넣어 동치인 식으로 다시 써라.</p><pre><code>!(a &gt;= 0 &amp;&amp; a &lt; n &amp;&amp; b != 0)</code></pre><details><summary>해설 보기</summary><div class="bd"><pre><code>a &lt; 0 || a &gt;= n || b == 0</code></pre><p>∧ 셋의 부정이므로 ∨ 셋이 되고, 각 비교 연산자는 반대로 뒤집힌다. <code>&gt;=</code>의 반대는 <code>&lt;</code>, <code>&lt;</code>의 반대는 <code>&gt;=</code>, <code>!=</code>의 반대는 <code>==</code>이다.</p><div class="trap"><b>자주 틀리는 곳</b> <code>&gt;=</code>의 반대를 <code>&lt;=</code>로 쓰는 것. 등호가 양쪽에 다 들어가 버려 경계값에서 틀린다.</div></div></details></div>
+<div class="q"><span class="tag">개념 3</span><p>전체집합 U = {1, 2, …, 20}, A = U 안의 2의 배수, B = U 안의 3의 배수라 하자. |A ∪ B|, |(A ∪ B)<sup>c</sup>|, |A<sup>c</sup> ∩ B<sup>c</sup>| 를 각각 구하고, 뒤의 두 값이 같은 이유를 말하라.</p><details><summary>해설 보기</summary><div class="bd"><p>|A| = 10, |B| = 6, |A ∩ B| = (6의 배수) = 3 이므로 |A ∪ B| = 10 + 6 − 3 = <b>13</b>.</p><p>|(A ∪ B)<sup>c</sup>| = 20 − 13 = <b>7</b>, |A<sup>c</sup> ∩ B<sup>c</sup>| = <b>7</b>.</p><p>두 값이 같은 이유는 드모르간 법칙 (A ∪ B)<sup>c</sup> = A<sup>c</sup> ∩ B<sup>c</sup> 때문이다. 우연히 같은 수가 나온 것이 아니라 두 집합이 아예 같은 집합이다. 해당하는 7개는 1, 5, 7, 11, 13, 17, 19 이다.</p></div></details></div>
+<div class="q"><span class="tag">추적 1</span><p>다음 코드의 출력은 무엇인가? 그리고 0으로 나누기 오류가 나지 않는 이유를 설명하라.</p><pre><code>int a = 0, b = 5;
+if (a != 0 &amp;&amp; b / a &gt; 1) printf("A");
+else                      printf("B");
+printf("%d\n", b);</code></pre><details><summary>해설 보기</summary><div class="bd"><p>출력은 <code>B5</code> 이다.</p><p><code>&amp;&amp;</code>는 왼쪽이 거짓이면 오른쪽을 아예 계산하지 않는다(단락 평가). <code>a != 0</code>이 거짓이므로 <code>b / a</code>는 실행되지 않고, 따라서 0으로 나누기가 일어나지 않는다.</p><div class="note"><b>확인</b> 두 피연산자의 순서를 <code>b / a &gt; 1 &amp;&amp; a != 0</code>으로 바꾸면 0으로 나누기가 실행되어 정의되지 않은 동작(Undefined Behavior)이 발생한다. 비정상 종료할 수도 있지만 결과는 보장되지 않는다.</div></div></details></div>
+<div class="q"><span class="tag">추적 2</span><p><code>x = 7</code>, <code>n = 5</code> 일 때 다음 코드의 출력은 무엇인가? 그렇게 되는 과정을 단계별로 적어라.</p><pre><code>if (0 &lt;= x &lt; n) printf("안쪽\n");
+else            printf("바깥\n");</code></pre><details><summary>해설 보기</summary><div class="bd"><p>출력은 <code>안쪽</code> 이다. 사람의 눈에는 7이 0 이상 5 미만이 아니므로 "바깥"이 나와야 할 것 같지만 그렇지 않다.</p><p>C는 이 식을 왼쪽부터 둘씩 묶는다.</p><pre><code>0 &lt;= x        ->  0 &lt;= 7   ->  1
+(그 결과) &lt; n  ->  1 &lt; 5    ->  1  (참)</code></pre><p>이 입력에서는 첫 비교 결과가 1이므로 <code>1 &lt; n</code>만 남는다. x가 음수라면 첫 결과는 0이다. n이 2 이상이면 x가 무엇이든 참이 된다. 올바른 식은 <code>0 &lt;= x &amp;&amp; x &lt; n</code> 이다.</p><div class="trap"><b>이 함정의 위험성</b> 컴파일 오류가 아니라 <b>조용히 잘못 동작</b>한다. 격자 범위 검사에 이 식을 쓰면 배열 범위를 벗어나 접근할 수 있으며, 이는 정의되지 않은 동작이다.</div></div></details></div>
+<div class="q"><span class="tag">구현 1</span><p>연도 y (1 ≤ y ≤ 9999)가 주어질 때 윤년이면 <code>1</code>, 아니면 <code>0</code>을 출력하는 프로그램을 작성하라. 윤년은 4의 배수이면서 100의 배수가 아니거나, 400의 배수인 해이다.</p><details><summary>해설 보기</summary><div class="bd"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int y;
+    if (scanf("%d", &amp;y) != 1) return 0;
+    printf("%d\n", ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0) ? 1 : 0);
+    return 0;
+}</code></pre><p>검사할 값: 2000 → 1(400의 배수), 1900 → 0(100의 배수인데 400의 배수가 아님), 2024 → 1, 2023 → 0.</p><div class="trap"><b>가독성 주의</b> <code>y % 4 == 0 &amp;&amp; y % 100 != 0 || y % 400 == 0</code> 처럼 괄호를 빼는 것. C에서 <code>&amp;&amp;</code>가 <code>||</code>보다 먼저 묶이므로 이 식은 연산자 우선순위에 따라 올바르게 평가된다. 다만 가독성과 조건 변경 시 실수 방지를 위해 괄호를 쓰는 것이 좋다.</div></div></details></div>
+<div class="q"><span class="tag">구현 2</span><p>N개의 정수가 주어진다 (1 ≤ N ≤ 100,000, 각 값은 1 이상 1,000,000 이하). 이 중 <b>3의 배수이면서 짝수가 아닌</b> 수가 몇 개인지 출력하라.</p><details><summary>해설 보기</summary><div class="bd"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int n, v, cnt = 0;
+    if (scanf("%d", &amp;n) != 1) return 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (scanf("%d", &amp;v) != 1) return 0;
+        if (v % 3 == 0 &amp;&amp; v % 2 != 0) cnt++;
+    }
+    printf("%d\n", cnt);
+    return 0;
+}</code></pre><p>조건은 "3의 배수다" ∧ ¬"짝수다" 이다. 이 조건을 만족하는 수는 결국 6으로 나눈 나머지가 3인 수, 즉 3, 9, 15, 21, … 이다. 두 표현이 같다는 것을 작은 수로 확인해 보라.</p></div></details></div>
+<div class="q"><span class="tag">구현 3</span><p>예제 2와 같은 형식으로 두 집합 A, B가 주어질 때, <b>대칭차집합</b> (A − B) ∪ (B − A) 의 크기를 첫 줄에, 원소를 둘째 줄에 오름차순으로 출력하라. 공집합이면 첫 줄에 0, 둘째 줄에 <code>EMPTY</code>를 출력한다.</p><details><summary>해설 보기</summary><div class="bd"><p>대칭차집합은 "한쪽에만 있는" 원소의 모임이다. 조건식 하나면 된다.</p><pre><code>if (inA[v] != inB[v]) { /* v는 대칭차집합의 원소 */ }</code></pre><p><code>inA[v]</code>와 <code>inB[v]</code>가 0 또는 1이므로, 둘이 다르다는 것이 곧 "정확히 한쪽에만 있다"는 뜻이다. <code>(inA[v] &amp;&amp; !inB[v]) || (!inA[v] &amp;&amp; inB[v])</code> 로 써도 같지만 위쪽이 짧고 틀릴 여지가 적다.</p><h4>전체 정답 코드 (C11)</h4><pre><code>#include &lt;stdio.h&gt;
+#define V 1000
+int main(void) {
+    int a[V+1]={0}, b[V+1]={0};
+    int n,m,v,count=0,first=1;
+    if (scanf(&quot;%d&quot;, &amp;n)!=1 || n&lt;0 || n&gt;100000) return 0;
+    for (int i=0;i&lt;n;i++) {
+        if (scanf(&quot;%d&quot;, &amp;v)!=1 || v&lt;1 || v&gt;V) return 0;
+        a[v]=1;
+    }
+    if (scanf(&quot;%d&quot;, &amp;m)!=1 || m&lt;0 || m&gt;100000) return 0;
+    for (int i=0;i&lt;m;i++) {
+        if (scanf(&quot;%d&quot;, &amp;v)!=1 || v&lt;1 || v&gt;V) return 0;
+        b[v]=1;
+    }
+    for (v=1;v&lt;=V;v++) if (a[v]!=b[v]) count++;
+    printf(&quot;%d\n&quot;,count);
+    if (!count) puts(&quot;EMPTY&quot;);
+    else {
+        for (v=1;v&lt;=V;v++) if (a[v]!=b[v]) {
+            printf(first ? &quot;%d&quot; : &quot; %d&quot;,v); first=0;
+        }
+        putchar(&#x27;\n&#x27;);
+    }
+    return 0;
+}</code></pre><p>시간복잡도 O(N + M + V), 공간복잡도 O(V).</p><div class="note"><b>연결</b> 이 연산은 12단원에서 비트 XOR <code>^</code>로 다시 만난다. <code>inA[v] ^ inB[v]</code> 가 정확히 같은 뜻이다(두 값이 0 또는 1인 경우).</div></div></details></div>
+<div class="q"><span class="tag">심화 1</span><p>연계 2를 변형한다. 두 구간 [a, b]와 [c, d]가 <b>겹치기는 하지만 어느 쪽도 다른 쪽을 완전히 포함하지는 않는</b> 경우에만 1을 출력하라. 조건을 논리식으로 먼저 쓰고 C로 구현하라.</p><details><summary>해설 보기</summary><div class="bd"><p>두 조건의 조합이다.</p><p style="text-align:center;font-family:var(--mono);color:var(--acc)">겹친다 ∧ ¬(한쪽이 다른 쪽을 포함한다)</p><p>겹친다 = (b ≥ c) ∧ (d ≥ a). 포함한다 = (a ≤ c ∧ d ≤ b) ∨ (c ≤ a ∧ b ≤ d). 두 번째 식은 "A가 B를 포함" 또는 "B가 A를 포함"이다.</p><pre><code>/* 심화 1. [a,b]와 [c,d]가 겹치되, 어느 쪽도 다른 쪽을 포함하지 않는 경우 판정 */
+#include &lt;stdio.h&gt;
+int main(void) {
+    int t; long long a, b, c, d;
+    if (scanf(&quot;%d&quot;, &amp;t) != 1) return 0;
+    while (t--) {
+        if (scanf(&quot;%lld %lld %lld %lld&quot;, &amp;a, &amp;b, &amp;c, &amp;d) != 4) return 0;
+        int overlap  = (b &gt;= c &amp;&amp; d &gt;= a);            /* 겹친다 */
+        int contains = (a &lt;= c &amp;&amp; d &lt;= b) || (c &lt;= a &amp;&amp; b &lt;= d); /* 한쪽이 다른 쪽을 포함 */
+        printf(&quot;%d\n&quot;, (overlap &amp;&amp; !contains) ? 1 : 0);
+    }
+    return 0;
+}</code></pre><p>검증 결과: [1,5]·[3,8] → 1, [1,10]·[3,4] → 0(포함), [1,5]·[5,9] → 1(한 점만 닿아도 겹침), [1,5]·[6,9] → 0(안 겹침), [2,4]·[2,4] → 0(서로 포함).</p><div class="note"><b>생각할 거리</b> 두 구간이 완전히 같을 때 답이 0인 이유는 무엇인가? "포함한다"의 정의에 같은 경우가 들어가기 때문이다. 문제가 요구하는 바에 따라 등호를 넣을지 뺄지가 달라진다.</div></div></details></div>
+<div class="q"><span class="tag">심화 2</span><p>¬(p ∧ (q ∨ r)) 를 ¬, ∧, ∨ 만 사용한 식으로 전개하라. 그리고 전개한 식과 원래 식의 값이 8가지 모든 경우에 같다는 것을 보이는 진리표를 출력하는 C 프로그램을 작성하라.</p><details><summary>해설 보기</summary><div class="bd"><p>드모르간을 두 번 적용한다.</p><p style="text-align:center;font-family:var(--mono);color:var(--acc)">¬(p ∧ (q ∨ r)) ≡ ¬p ∨ ¬(q ∨ r) ≡ ¬p ∨ (¬q ∧ ¬r)</p><pre><code>/* 심화 2. ¬(p ∧ (q ∨ r)) 와 ¬p ∨ (¬q ∧ ¬r) 가 같은지 8줄 진리표로 확인 */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot; p q r | 왼쪽 오른쪽\n&quot;);
+    printf(&quot;-------+-----------\n&quot;);
+    int same = 1;
+    for (int p = 0; p &lt;= 1; p++)
+        for (int q = 0; q &lt;= 1; q++)
+            for (int r = 0; r &lt;= 1; r++) {
+                int left  = !(p &amp;&amp; (q || r));
+                int right = !p || (!q &amp;&amp; !r);
+                if (left != right) same = 0;
+                printf(&quot; %d %d %d |  %d     %d\n&quot;, p, q, r, left, right);
+            }
+    printf(&quot;%s\n&quot;, same ? &quot;두 식은 모든 경우에 같다&quot; : &quot;두 식이 다른 경우가 있다&quot;);
+    return 0;
+}</code></pre><p>실행 결과 8줄 모두 왼쪽과 오른쪽이 일치하고, 마지막에 "두 식은 모든 경우에 같다"가 출력된다. 세 변수의 모든 경우를 만드는 데 삼중 반복문을 쓴 점에 주목하라. 변수가 n개면 2<sup>n</sup>가지이며, 이 구조는 12단원 비트마스크에서 반복문 하나로 줄어든다.</p></div></details></div>
+
+<footer>SCM - Ph.D KIM &nbsp;·&nbsp; 중등 정보올림피아드 융합 교육과정 &nbsp;·&nbsp; UNIT 01 명제·집합·분기</footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const n = document.createElement(tag);
+  if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+const TF = v => { const s = el('span', v ? 'T' : 'F', v ? 'T' : 'F'); return s; };
+
+/* ---------- 실험실 1 : 진리표 ---------- */
+const OPS = [
+  ['¬p',    (p,q) => !p],
+  ['p ∧ q', (p,q) => p && q],
+  ['p ∨ q', (p,q) => p || q],
+  ['p → q', (p,q) => !p || q],
+  ['p ↔ q', (p,q) => p === q]
+];
+let P = false, Q = false;
+
+function drawLive() {
+  $('pBtn').textContent = 'p = ' + (P ? 'T' : 'F');
+  $('qBtn').textContent = 'q = ' + (Q ? 'T' : 'F');
+  $('pBtn').classList.toggle('on', P);
+  $('qBtn').classList.toggle('on', Q);
+
+  const box = $('ttLive');
+  box.textContent = '';
+  const t = el('table');
+  const hr = el('tr');
+  OPS.forEach(o => { const th = el('th', 'c', o[0]); hr.appendChild(th); });
+  t.appendChild(hr);
+  const dr = el('tr');
+  OPS.forEach(o => { const td = el('td', 'c'); td.appendChild(TF(o[1](P, Q))); dr.appendChild(td); });
+  t.appendChild(dr);
+  box.appendChild(t);
+
+  const why = el('p', null, P && !Q
+    ? 'p가 참인데 q가 거짓이다. 함의 p → q 가 거짓이 되는 유일한 경우가 바로 지금이다.'
+    : (!P ? 'p가 거짓이므로 q가 무엇이든 p → q 는 참이다. 이것이 공허참이다.'
+          : 'p와 q가 모두 참이므로 p → q 도 참이다.'));
+  why.style.cssText = 'font-size:13px;color:#93a4c0;margin:10px 0 0';
+  box.appendChild(why);
+}
+$('pBtn').onclick = () => { P = !P; drawLive(); };
+$('qBtn').onclick = () => { Q = !Q; drawLive(); };
+
+let fullShown = false;
+$('ttAll').onclick = () => {
+  const box = $('ttFull');
+  fullShown = !fullShown;
+  $('ttAll').textContent = fullShown ? '전체 진리표 닫기' : '전체 진리표 보기';
+  box.textContent = '';
+  if (!fullShown) return;
+  const t = el('table');
+  const hr = el('tr');
+  ['p', 'q'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  OPS.forEach(o => hr.appendChild(el('th', 'c', o[0])));
+  t.appendChild(hr);
+  [[true, true], [true, false], [false, true], [false, false]].forEach(([p, q]) => {
+    const tr = el('tr');
+    if (p && !q) tr.style.background = 'rgba(248,113,113,.10)';
+    [p, q].forEach(v => { const td = el('td', 'c'); td.appendChild(TF(v)); tr.appendChild(td); });
+    OPS.forEach(o => { const td = el('td', 'c'); td.appendChild(TF(o[1](p, q))); tr.appendChild(td); });
+    t.appendChild(tr);
+  });
+  box.appendChild(t);
+  const cap = el('p', null, '붉은 줄이 p → q 가 거짓이 되는 단 하나의 경우다.');
+  cap.style.cssText = 'font-size:12.5px;color:#93a4c0;margin:8px 0 0';
+  box.appendChild(cap);
+};
+drawLive();
+
+/* ---------- 실험실 2 : 드모르간 변환기 ---------- */
+const DM = [
+  { src: '!(p && q)', dst: '!p || !q', f: (p,q) => !(p && q),  g: (p,q) => !p || !q,
+    note: '그리고의 부정은 또는(OR)가 된다.' },
+  { src: '!(p || q)', dst: '!p && !q', f: (p,q) => !(p || q),  g: (p,q) => !p && !q,
+    note: '또는의 부정은 그리고가 된다.' },
+  { src: '!(a >= 0 && a < n)', dst: 'a < 0 || a >= n', f: (p,q) => !(p && q), g: (p,q) => !p || !q,
+    note: 'p는 a >= 0, q는 a < n 으로 두었다. 격자 범위 검사를 뒤집을 때 쓰는 형태다.' },
+  { src: '!(b < c || d < a)', dst: 'b >= c && d >= a', f: (p,q) => !(p || q), g: (p,q) => !p && !q,
+    note: 'p는 b < c, q는 d < a. 연계 문제 2의 핵심 변형이 바로 이것이다.' }
+];
+let dmIdx = 0;
+DM.forEach((d, i) => {
+  const b = el('button', 'btn sm', d.src);
+  b.onclick = () => { dmIdx = i; drawDM(); };
+  b.dataset.dm = i;
+  $('dmBtns').appendChild(b);
+});
+function drawDM() {
+  const d = DM[dmIdx];
+  Array.prototype.forEach.call($('dmBtns').children,
+    (b, i) => b.classList.toggle('on', i === dmIdx));
+  const box = $('dmOut');
+  box.textContent = '';
+
+  const eq = el('div', null, d.src + '   ≡   ' + d.dst);
+  eq.style.cssText = 'font-family:var(--mono);font-size:15px;color:#2dd4bf;text-align:center;margin:14px 0 6px';
+  box.appendChild(eq);
+
+  const t = el('table');
+  const hr = el('tr');
+  ['p', 'q', '왼쪽', '오른쪽', '같은가'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  t.appendChild(hr);
+  [[true, true], [true, false], [false, true], [false, false]].forEach(([p, q]) => {
+    const tr = el('tr');
+    [p, q].forEach(v => { const td = el('td', 'c'); td.appendChild(TF(v)); tr.appendChild(td); });
+    const L = d.f(p, q), R = d.g(p, q);
+    [L, R].forEach(v => { const td = el('td', 'c'); td.appendChild(TF(v)); tr.appendChild(td); });
+    const ok = el('td', 'c', L === R ? '✓' : '✗');
+    ok.style.color = L === R ? '#4ade80' : '#f87171';
+    ok.style.fontWeight = '700';
+    tr.appendChild(ok);
+    t.appendChild(tr);
+  });
+  box.appendChild(t);
+  const n = el('p', null, d.note);
+  n.style.cssText = 'font-size:13px;color:#93a4c0;margin:8px 0 0';
+  box.appendChild(n);
+}
+drawDM();
+
+/* ---------- 실험실 3 : 집합 연산 ---------- */
+const NV = 12;
+const state = new Array(NV + 1).fill(0);   /* 0 없음 / 1 A만 / 2 A와 B / 3 B만 */
+function drawSet() {
+  const g = $('setGrid');
+  g.textContent = '';
+  for (let v = 1; v <= NV; v++) {
+    const c = el('button', 'cell', String(v));
+    c.type = 'button';
+    c.setAttribute('aria-label', v + ': ' + ['없음','A만','A와 B','B만'][state[v]]);
+    if (state[v] === 1) c.classList.add('a');
+    else if (state[v] === 2) c.classList.add('ab');
+    else if (state[v] === 3) c.classList.add('b');
+    c.onclick = () => { state[v] = (state[v] + 1) % 4; drawSet(); };
+    g.appendChild(c);
+  }
+  const A = [], B = [];
+  for (let v = 1; v <= NV; v++) {
+    if (state[v] === 1 || state[v] === 2) A.push(v);
+    if (state[v] === 2 || state[v] === 3) B.push(v);
+  }
+  const inA = v => state[v] === 1 || state[v] === 2;
+  const inB = v => state[v] === 2 || state[v] === 3;
+  const pick = f => { const r = []; for (let v = 1; v <= NV; v++) if (f(v)) r.push(v); return r; };
+  const show = a => a.length ? '{ ' + a.join(', ') + ' }' : '∅ (공집합)';
+
+  const uni = pick(v => inA(v) || inB(v));
+  const inter = pick(v => inA(v) && inB(v));
+  const diff = pick(v => inA(v) && !inB(v));
+  const sym = pick(v => inA(v) !== inB(v));
+  const comp = pick(v => !inA(v) && !inB(v));
+
+  $('setOut').textContent =
+    'A         = ' + show(A) + '\n' +
+    'B         = ' + show(B) + '\n' +
+    'A ∪ B     = ' + show(uni) + '   크기 ' + uni.length + '\n' +
+    'A ∩ B     = ' + show(inter) + '   크기 ' + inter.length + '\n' +
+    'A − B     = ' + show(diff) + '   크기 ' + diff.length + '\n' +
+    '대칭차집합 = ' + show(sym) + '   크기 ' + sym.length + '\n' +
+    '(A∪B)ᶜ    = ' + show(comp) + '   ← Aᶜ ∩ Bᶜ 와 항상 같다 (드모르간)\n' +
+    '\n|A| + |B| − |A∩B| = ' + A.length + ' + ' + B.length + ' − ' + inter.length +
+    ' = ' + (A.length + B.length - inter.length) + ' = |A∪B|';
+}
+[3, 3, 2, 2, 1, 1].forEach((s, i) => { state[i + 1] = s; });
+drawSet();
+
+/* ---------- 실험실 4 : 연속 비교 함정 ---------- */
+$('ccGo').onclick = () => {
+  const x = Number($('ccx').value), n = Number($('ccn').value);
+  if (!$('ccx').value.trim() || !$('ccn').value.trim() || !Number.isInteger(x) || !Number.isInteger(n) || x < -2147483648 || x > 2147483647 || n < -2147483648 || n > 2147483647) { $('ccOut').textContent = '32비트 int 범위의 정수를 입력하라.'; return; }
+  const step1 = (0 <= x) ? 1 : 0;
+  const wrong = (step1 < n) ? 1 : 0;
+  const right = (0 <= x && x < n) ? 1 : 0;
+  $('ccOut').textContent =
+    'x = ' + x + ', n = ' + n + '\n\n' +
+    '[틀린 식]  0 <= x < n\n' +
+    '  1단계  0 <= ' + x + '        ->  ' + step1 + '\n' +
+    '  2단계  ' + step1 + ' < ' + n + '          ->  ' + wrong + (wrong ? '  (참)' : '  (거짓)') + '\n' +
+    '  => x 자체 대신 첫 비교 결과(0 또는 1)를 n과 비교한다.\n\n' +
+    '[옳은 식]  0 <= x && x < n\n' +
+    '  0 <= ' + x + ' 는 ' + (0 <= x ? '참' : '거짓') + ', ' + x + ' < ' + n + ' 는 ' + (x < n ? '참' : '거짓') +
+    '  ->  ' + right + (right ? '  (참)' : '  (거짓)') + '\n\n' +
+    (wrong !== right ? '>>> 두 식의 결과가 다르다. 이것이 함정이다.'
+                     : '>>> 이 입력에서는 우연히 결과가 같다. x와 n을 바꿔 다른 경우를 찾아보라.');
+};
+$('ccGo').click();
+</script>
+</body>
+</html>
