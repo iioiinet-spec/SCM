@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03단원 정수론·모듈러 | 중등 정보올림피아드 융합 교육과정</title>
+<style>
+:root{
+  --bg:#0a1020; --bg2:#0e1729; --panel:#131f36; --panel2:#182845;
+  --line:#24345a; --ink:#e6edf7; --mute:#93a4c0; --dim:#6b7fa0;
+  --acc:#f472b6; --acc2:#7dd3fc; --warn:#fbbf24; --bad:#f87171; --good:#4ade80;
+  --mono:'D2Coding','Consolas','Menlo','Courier New',monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0a1020,#0c1426 60%,#0a1020);color:var(--ink);
+     font-family:'Pretendard','Noto Sans KR',system-ui,-apple-system,sans-serif;line-height:1.75;}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 90px}
+header{border-bottom:1px solid var(--line);background:rgba(10,16,32,.9);backdrop-filter:blur(8px);
+       position:sticky;top:0;z-index:50}
+.hd{max-width:1060px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hd .u{font-family:var(--mono);color:var(--acc);font-weight:700;letter-spacing:.06em}
+.hd h1{font-size:17px;margin:0;font-weight:700}
+.hd .by{margin-left:auto;font-size:12px;color:var(--dim);font-family:var(--mono)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px;border-bottom:1px solid var(--line);margin-bottom:30px}
+nav a{font-size:12.5px;color:var(--mute);text-decoration:none;padding:5px 11px;border:1px solid var(--line);
+      border-radius:999px;transition:.15s}
+nav a:hover{color:var(--acc);border-color:var(--acc)}
+h2{font-size:21px;margin:52px 0 6px;padding-top:14px;border-top:2px solid var(--acc);display:inline-block}
+h3{font-size:16px;margin:30px 0 10px;color:var(--acc2)}
+h4{font-size:14px;margin:20px 0 8px;color:var(--ink)}
+p{margin:10px 0}
+.lead{color:var(--mute);font-size:14.5px;margin:4px 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.panel.tight{padding:14px 16px}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin:14px 0}
+.goal div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+          border-radius:8px;padding:12px 14px;font-size:13.5px}
+.goal b{display:block;color:var(--acc);font-family:var(--mono);font-size:11.5px;margin-bottom:4px}
+pre{background:#060c18;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;
+    font-family:var(--mono);font-size:13px;line-height:1.65;margin:12px 0}
+code{font-family:var(--mono);font-size:.93em;background:rgba(244,114,182,.13);color:#fbc3dc;
+     padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0;color:#cfe3f5}
+.cm{color:#5f7fa6}.kw{color:#c792ea}.st{color:#a8e6a3}.nm{color:#ffcb8b}.fn{color:#82aaff}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--panel2);color:var(--acc);font-weight:600;font-size:12.5px}
+td.c,th.c{text-align:center}
+.T{color:var(--good);font-weight:700}.F{color:var(--bad);font-weight:700}
+.widget{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #2d4570;
+        border-radius:12px;padding:18px 20px;margin:18px 0}
+.widget .wt{font-size:12px;font-family:var(--mono);color:var(--acc);letter-spacing:.08em;margin-bottom:12px}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid #33507f;border-radius:8px;
+     padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);color:#2a0a1a;border-color:var(--acc);font-weight:700}
+.btn.sm{padding:4px 10px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:9px 0}
+.row label{font-size:13px;color:var(--mute)}
+input[type=number],input[type=text]{background:#060c18;border:1px solid var(--line);color:var(--ink);
+     border-radius:7px;padding:6px 10px;font-family:var(--mono);font-size:13px;width:92px}
+.note{border-left:3px solid var(--warn);background:rgba(251,191,36,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.note b{color:var(--warn)}
+.trap{border-left:3px solid var(--bad);background:rgba(248,113,113,.07);padding:11px 15px;
+      border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.trap b{color:var(--bad)}
+.ok{border-left:3px solid var(--good);background:rgba(74,222,128,.07);padding:11px 15px;
+    border-radius:0 8px 8px 0;margin:14px 0;font-size:13.5px}
+.ok b{color:var(--good)}
+details{border:1px solid var(--line);border-radius:9px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;padding:10px 15px;font-size:13.5px;color:var(--acc2);user-select:none}
+summary:hover{color:var(--acc)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .bd{padding:13px 16px;font-size:13.5px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 18px;margin:14px 0}
+.q .tag{font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.07em;display:block;margin-bottom:6px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.io>div>b{font-size:11.5px;font-family:var(--mono);color:var(--mute);display:block;margin-bottom:5px}
+.io pre{margin:0;font-size:12.5px}
+@media(max-width:700px){.io{grid-template-columns:1fr}}
+.vennbox{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.cell{width:38px;height:38px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;
+      justify-content:center;font-family:var(--mono);font-size:13px;cursor:pointer;background:#060c18;
+      color:var(--dim);transition:.12s;user-select:none}
+.cell.a{background:rgba(56,189,248,.22);border-color:var(--acc2);color:#bfe9ff}
+.cell.b{background:rgba(251,191,36,.2);border-color:var(--warn);color:#ffe3a3}
+.cell.ab{background:rgba(244,114,182,.32);border-color:var(--acc);color:#ffd6e8;font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.out{font-family:var(--mono);font-size:13px;background:#060c18;border:1px solid var(--line);
+     border-radius:8px;padding:11px 14px;margin:10px 0;white-space:pre-wrap;color:#cfe3f5;min-height:22px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:22px 0;color:var(--dim);font-size:12px;
+       font-family:var(--mono);text-align:center}
+.step{display:flex;gap:11px;margin:9px 0;font-size:13.5px}
+.step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--acc);color:#2a0a1a;
+         display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+
+input[type=text]{width: min(240px,100%)}
+h2{scroll-margin-top:90px}.btn:disabled{opacity:.5;cursor:default}
+@media print {
+ @page{size:A4;margin:13mm} :root{--ink:#000;--mute:#222;--dim:#333;--acc:#000;--acc2:#000;--line:#aaa;--panel:#fff;--panel2:#fff;--warn:#000;--bad:#000;--good:#000}
+ body,.wrap,header,.panel,.goal div,.widget,.q,details,pre,code,.out,th,.note,.trap,.ok,.cell{background:white!important;color:black!important;box-shadow:none!important}
+ *{color:black!important;text-shadow:none!important} header{position:static;backdrop-filter:none} .wrap{padding:0;max-width:none} nav,.tools,.widget button{display:none!important} pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10pt} h2,h3,h4{break-after:avoid} tr{break-inside:avoid} .io{grid-template-columns:1fr 1fr} .step .n{border:1px solid #777;background:white!important} footer{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <span class="u">UNIT 03</span>
+  <h1>정수론 · 모듈러</h1>
+  <span class="by">SCM - Ph.D KIM</span>
+</div></header>
+<div class="wrap">
+<nav>
+  <a href="#g">학습 목표</a><a href="#t">이론</a><a href="#k">1교시형</a><a href="#c">C 구현 패턴</a>
+  <a href="#e">자체 예제</a><a href="#p">연계 문제</a><a href="#x">연습문제</a>
+</nav><div class="row tools"><button class="btn" onclick="window.print()">인쇄 (A4)</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">해설 전체 펼치기</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">해설 전체 접기</button></div>
+
+<h2 id="g">1. 학습 목표와 선수 지식</h2>
+<p class="lead">02단원에서 포함배제를 쓰며 최소공배수를 꺼내 썼다. 이 단원은 그 도구들을 정면으로 다룬다. 정수론은 올림피아드에서 가장 자주, 가장 조용히 나오는 분야다.</p>
+<div class="goal">
+  <div><b>목표 1</b>유클리드 호제법으로 최대공약수를 구하고, 왜 성립하는지 한 줄로 설명한다.</div>
+  <div><b>목표 2</b>에라토스테네스의 체를 구현하고 왜 i·i부터 지우는지 설명한다.</div>
+  <div><b>목표 3</b>합동식의 성질을 써서 아주 큰 수의 나머지를 계산한다.</div>
+  <div><b>목표 4</b>음수 나머지와 곱셈 오버플로에서 깨지지 않는 모듈러 연산을 작성한다.</div>
+</div>
+<div class="panel tight">
+  <b style="color:var(--acc2);font-size:13px">선수 지식</b>
+  <p style="margin:6px 0 0;font-size:13.5px;color:var(--mute)">01단원의 경계 처리와 <code>long long</code> 감각, 02단원의 복잡도 추정. 중학 수학의 약수·배수·소수.</p>
+</div>
+
+<h2 id="t">2. 이론</h2>
+
+<h3>2.1 약수는 짝을 이룬다</h3>
+<p>N의 약수 d를 하나 찾으면 N/d도 자동으로 약수다. 두 값은 √N을 사이에 두고 마주 본다. 그래서 1부터 √N 까지만 확인하면 모든 약수를 찾을 수 있다.</p>
+<p>36의 약수를 보자. 1−36, 2−18, 3−12, 4−9, 6−6. 6에서 두 값이 만나고 그 뒤로는 앞서 본 짝이 뒤집혀 다시 나올 뿐이다.</p>
+<div class="trap"><b>조건을 어떻게 쓰는가</b> "√N 까지"를 <code>i * i &lt;= n</code> 으로 쓰면 n이 클 때 <code>i * i</code> 가 넘친다. i가 40억이면 i·i는 1.6×10<sup>19</sup> 로 <code>long long</code>의 한계(약 9.2×10<sup>18</sup>)를 초과한다. C11의 부호 있는 정수 오버플로는 정의되지 않은 동작(Undefined Behavior)이다. <b><code>i &lt;= n / i</code> 로 쓰면</b> 곱셈이 없으므로 넘치지 않는다.</div>
+
+<h3>2.2 최대공약수와 유클리드 호제법</h3>
+<p>두 수의 최대공약수를 구하는 대표적인 효율적 방법은 유클리드 호제법이다. <b>나머지로 바꿔 가는 것</b>이다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:15px;color:var(--acc)">
+  gcd(a, b) = gcd(b, a mod b),&nbsp;&nbsp; gcd(a, 0) = a
+</div>
+<p>왜 성립하는가. a = qb + r 이라 하자. a와 b의 공약수 d는 r = a − qb 도 나누므로 b와 r의 공약수다. 거꾸로 b와 r의 공약수는 a = qb + r 도 나눈다. <b>두 쌍의 공약수 집합이 같으므로</b> 최대공약수도 같다.</p>
+<p>양의 정수에서는 최대 두 단계마다 작은 피연산자가 절반 미만으로 줄어든다. 따라서 단계 수는 O(log(min(a,b)))이다(작은 값이 1일 때는 상수 시간). 같은 두 수를 넣으면 한 단계면 끝난다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 1 · 유클리드 호제법 추적</div>
+  <div class="row">
+    <label>a =</label><input type="text" inputmode="numeric" id="ga" value="240">
+    <label>b =</label><input type="text" inputmode="numeric" id="gb" value="46">
+    <button class="btn sm" id="gGo">단계별로 보기</button>
+  </div>
+  <div id="gOut"></div>
+</div>
+
+<p>최소공배수는 최대공약수에서 바로 나온다. 두 수의 곱은 최대공약수와 최소공배수의 곱과 같기 때문이다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:14px;color:var(--acc)">
+  a × b = gcd(a, b) × lcm(a, b) &nbsp;&nbsp;→&nbsp;&nbsp; lcm(a, b) = a / gcd(a, b) × b
+</div>
+<div class="note"><b>순서가 중요하다</b> <code>a * b / g</code> 로 쓰면 곱하는 순간 넘친다. <code>a / g * b</code> 로 쓰면 중간값을 줄인다. 단 최종 최소공배수도 자료형 범위 안이어야 한다. 양의 정수를 전제로 하며, 0이 포함되면 최소공배수를 0으로 처리한다. a가 g로 나누어떨어지므로 이 나눗셈은 손실이 없다.</div>
+
+<h3>2.3 소수와 에라토스테네스의 체</h3>
+<p>N 이하의 소수를 전부 구할 때, 수마다 일일이 나누어 보면 느리다. 반대로 <b>소수를 찾을 때마다 그 배수를 전부 지우는</b> 쪽이 훨씬 빠르다.</p>
+<p>지우기를 i·i부터 시작하는 이유가 있다. i보다 작은 소수의 배수는 이미 지워졌기 때문이다. 예를 들어 5의 배수를 지울 때 10, 15, 20은 이미 2와 3이 지웠고, 새로 지울 것은 25부터다.</p>
+<div class="ok"><b>복잡도</b> O(N log log N) 이다. log log N은 아주 천천히 자라서 N이 10<sup>6</sup>일 때 3 정도다. 사실상 O(N)에 가깝고, 공간복잡도는 O(N)이며 실제 시간은 실행 환경에 따라 달라진다.</div>
+
+<div class="widget">
+  <div class="wt">실험실 2 · 에라토스테네스의 체</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">단계를 눌러 어떤 소수가 어떤 수를 지우는지 보라. 이미 지워진 칸도 반복문에서 방문할 수 있지만 새로 지워진 수와 구분한다.</p>
+  <div class="row">
+    <button class="btn sm" id="sStep">다음 소수로 지우기</button>
+    <button class="btn sm" id="sReset">처음부터</button>
+    <span id="sMsg" style="font-size:13px;color:var(--mute)"></span>
+  </div>
+  <div class="vennbox" id="sGrid" style="gap:5px"></div>
+  <div class="out" id="sOut"></div>
+</div>
+
+<h3>2.4 합동식 — 나머지만 보고 계산한다</h3>
+<p>양의 정수 m에 대해 a−b가 m의 배수일 때(수학적 나머지가 같을 때) a ≡ b (mod m) 이라 쓰고 "a와 b는 m을 법으로 합동"이라 읽는다. 합동식의 쓸모는 <b>덧셈과 곱셈이 나머지만으로 보존된다</b>는 데 있다.</p>
+<div class="panel" style="font-family:var(--mono);font-size:13.5px;color:var(--acc);line-height:2;text-align:center">
+  (a + b) mod m = ((a mod m) + (b mod m)) mod m<br>
+  (a × b) mod m = ((a mod m) × (b mod m)) mod m
+</div>
+<p>그래서 큰 수를 끝까지 계산한 뒤 나머지를 구할 필요가 없다. <b>계산 도중에 계속 나머지로 줄여도 답이 같다.</b> 연계 문제 3에서 1000자리 수를 담지 않고도 나머지를 구하는 근거가 이것이다.</p>
+<div class="trap"><b>나눗셈은 보존되지 않는다</b> 덧셈·뺄셈·곱셈은 되지만 일반적인 나눗셈은 보존되지 않는다. (a / b) mod m 과 (a mod m) / (b mod m) 은 항상 같지는 않다. 나눗셈이 필요하면 역원을 써야 하고, 그것은 심화 1의 확장 유클리드로 이어진다.</div>
+<div class="trap"><b>C의 음수 나머지</b> C에서 <code>-7 % 3</code> 은 <code>-1</code> 이다. 수학의 나머지는 0 이상 m 미만이므로 2가 되어야 한다. m &gt; 0일 때 <code>r = a % m; if (r &lt; 0) r += m;</code> 으로 정규화한다. 이 방식은 양수 나머지에 m을 불필요하게 더하지 않아 오버플로도 방지한다.</div>
+
+<h3>2.5 빠른 거듭제곱</h3>
+<p>a<sup>b</sup> mod m 을 구할 때 a를 b번 곱하면 b가 10<sup>18</sup>일 때 끝나지 않는다. 지수를 반으로 접으면 반복 횟수가 O(log b)로 줄어든다(b = 0이면 반복하지 않는다).</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:14px;color:var(--acc)">
+  a<sup>b</sup> = (a<sup>⌊b/2⌋</sup>)<sup>2</sup> · (b가 홀수면 a를 한 번 더)
+</div>
+<p>b를 2진법으로 보면 더 분명하다. b의 각 자리가 1인 곳에서만 그 자리에 해당하는 a<sup>2<sup>k</sup></sup> 를 곱하면 된다. b = 13 = 1101₂ 이면 a<sup>8</sup> · a<sup>4</sup> · a<sup>1</sup> 이다.</p>
+
+<div class="widget">
+  <div class="wt">실험실 3 · 빠른 거듭제곱 단계 추적</div>
+  <div class="row">
+    <label>a =</label><input type="text" inputmode="numeric" id="pa" value="2">
+    <label>b =</label><input type="text" inputmode="numeric" id="pb" value="100">
+    <label>m =</label><input type="text" inputmode="numeric" id="pm" value="100">
+    <button class="btn sm" id="pGo">추적</button>
+  </div>
+  <div id="pOut"></div>
+</div>
+
+<div class="widget">
+  <div class="wt">실험실 4 · 나머지의 주기</div>
+  <p style="font-size:13.5px;margin:0 0 10px;color:var(--mute)">a의 거듭제곱을 m으로 나눈 나머지는 반드시 어느 지점부터 되풀이된다. 나머지가 m가지뿐이기 때문이다.</p>
+  <div class="row">
+    <label>a =</label><input type="text" inputmode="numeric" id="ca" value="2">
+    <label>m =</label><input type="text" inputmode="numeric" id="cm" value="10">
+    <button class="btn sm" id="cGo">주기 찾기</button>
+  </div>
+  <div class="out" id="cOut"></div>
+</div>
+
+<h2 id="k">3. 1교시형 문항</h2>
+<p class="lead">1교시에 가장 자주 나오는 정수론 유형은 "아주 큰 수의 끝자리"다. 합동식을 손으로 쓰는 연습이 그대로 쓰인다.</p>
+
+<div class="q">
+  <span class="tag">1교시형 · 거듭제곱의 자릿수</span>
+  <p>2<sup>100</sup>을 10진법으로 나타냈을 때, <b>10의 자리 숫자</b>는 무엇인가?</p>
+  <p style="font-family:var(--mono);font-size:13.5px;color:var(--mute)">① 4 &nbsp; ② 5 &nbsp; ③ 6 &nbsp; ④ 7 &nbsp; ⑤ 8</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: ④ 7</b></p>
+    <p>10의 자리와 1의 자리를 알려면 <b>100으로 나눈 나머지</b>를 구하면 된다. 2<sup>100</sup> 전체를 계산할 필요가 없다.</p>
+    <p>2<sup>k</sup> mod 100 을 차례로 적어 보면 주기가 보인다.</p>
+    <pre><code>k  : 1  2  3  4  5  6  7  8  9 10 11 12 ...
+2^k: 2  4  8 16 32 64 28 56 12 24 48 96 ...
+     ... 20번째에서 76, 그리고 22번째에서 다시 4로 돌아온다</code></pre>
+    <p>즉 k = 2 부터 <b>주기 20</b>으로 되풀이된다. 100 = 2 + 98 이고 98을 20으로 나눈 나머지가 18이므로, k = 100 은 k = 2 + 18 = 20 과 같은 값이다. 2<sup>20</sup> mod 100 = 76 이므로 2<sup>100</sup> mod 100 = 76, 10의 자리는 <b>7</b>이다.</p>
+    <p>실제로 2<sup>100</sup> = 1267650600228229401496703205376 이고 끝 두 자리가 76이다.</p>
+    <div class="note"><b>1교시 전략</b> 주기를 찾을 때까지 손으로 몇 줄 적는 것이 가장 빠르다. 공식을 찾으려 하지 말고, 되풀이가 보일 때까지 쓴다. 실험실 4에서 a = 2, m = 100 을 넣으면 같은 주기가 나온다.</div>
+  </div></details>
+</div>
+
+<div class="q">
+  <span class="tag">1교시형 · 일의 자리의 합</span>
+  <p>7<sup>2026</sup> + 3<sup>2026</sup> 을 10으로 나눈 나머지는 무엇인가?</p>
+  <p style="font-family:var(--mono);font-size:13.5px;color:var(--mute)">① 0 &nbsp; ② 2 &nbsp; ③ 6 &nbsp; ④ 8 &nbsp; ⑤ 9</p>
+  <details><summary>정답과 풀이 보기</summary><div class="bd">
+    <p><b>정답: ④ 8</b></p>
+    <p>합동식에서 덧셈이 보존되므로 두 항을 따로 구해 더한 뒤 다시 나머지를 취하면 된다.</p>
+    <table>
+      <tr><th class="c">k</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr>
+      <tr><td class="c">7<sup>k</sup> mod 10</td><td class="c">7</td><td class="c">9</td><td class="c">3</td><td class="c">1</td><td class="c">7</td></tr>
+      <tr><td class="c">3<sup>k</sup> mod 10</td><td class="c">3</td><td class="c">9</td><td class="c">7</td><td class="c">1</td><td class="c">3</td></tr>
+    </table>
+    <p>둘 다 주기가 4다. 2026 ÷ 4 = 506 나머지 2 이므로 k = 2 일 때와 같다. 7<sup>2026</sup> ≡ 9, 3<sup>2026</sup> ≡ 9 이고 9 + 9 = 18 이므로 10으로 나눈 나머지는 <b>8</b>이다.</p>
+    <div class="trap"><b>자주 틀리는 곳</b> 나머지가 0일 때를 4번째가 아니라 0번째로 세는 것. 2026을 4로 나눈 나머지가 0이었다면 k = 4 일 때의 값을 봐야 한다. 나머지 0은 주기의 <b>마지막</b> 칸이다.</div>
+  </div></details>
+</div>
+
+<h2 id="c">4. C 구현 패턴</h2>
+
+<h3>4.1 √N 까지의 반복 — 곱하지 말고 나눠라</h3>
+<pre><code><span class="cm">/* 위험: i가 커지면 i*i 가 표현 범위를 초과하면 정의되지 않은 동작이 발생한다 */</span>
+<span class="kw">for</span> (i = <span class="nm">1</span>; i * i &lt;= n; i++) ...
+
+<span class="cm">/* 안전: 곱셈이 없으므로 넘칠 수 없다 */</span>
+<span class="kw">for</span> (i = <span class="nm">1</span>; i &lt;= n / i; i++) ...</code></pre>
+<div class="trap"><b>오버플로 주의</b> <code>long long i = 4000000000LL;</code> 의 제곱은 1.6×10<sup>19</sup>로 64비트 signed long long의 범위를 넘는다. 음수로 돌아간다고 보장되지 않으며 결과나 종료 여부도 보장되지 않는다.</div>
+
+<h3>4.2 최대공약수와 최소공배수</h3>
+<pre><code><span class="kw">static</span> <span class="kw">long</span> <span class="kw">long</span> <span class="fn">gcd</span>(<span class="kw">long</span> <span class="kw">long</span> a, <span class="kw">long</span> <span class="kw">long</span> b) {
+    <span class="kw">while</span> (b) { <span class="kw">long</span> <span class="kw">long</span> t = a % b; a = b; b = t; }
+    <span class="kw">return</span> a;
+}
+
+<span class="cm">/* a,b > 0이고 최종 최소공배수가 표현 가능하다는 전제 */</span>
+<span class="kw">long</span> <span class="kw">long</span> l = a / <span class="fn">gcd</span>(a, b) * b;</code></pre>
+<p>셋 이상이면 둘씩 접는다. <code>gcd(gcd(a,b),c)</code> 이고, <code>gcd(0, v) = v</code> 이므로 <b>0에서 시작해 차례로 접으면</b> 첫 원소를 따로 처리할 필요가 없다.</p>
+
+<h3>4.3 에라토스테네스의 체</h3>
+<pre><code><span class="kw">static char</span> comp[MAXN + <span class="nm">1</span>];              <span class="cm">// comp[v]==1 이면 소수가 아님</span>
+comp[<span class="nm">0</span>] = comp[<span class="nm">1</span>] = <span class="nm">1</span>;                <span class="cm">// 0과 1은 소수가 아니다</span>
+<span class="kw">for</span> (i = <span class="nm">2</span>; i &lt;= n / i; i++)
+    <span class="kw">if</span> (!comp[i])
+        <span class="kw">for</span> (j = i * i; j &lt;= n; j += i)  <span class="cm">// i*i 부터. 그 앞은 이미 지워졌다</span>
+            comp[j] = <span class="nm">1</span>;</code></pre>
+<div class="note"><b>세 가지 포인트</b> 바깥 반복은 √N 까지만 돌면 된다. 안쪽은 i·i에서 시작한다. 그리고 <b>1을 소수로 두지 않는다</b> — 1을 소수로 취급하면 소인수분해의 유일성이 깨진다.</div>
+
+<h3>4.4 모듈러 연산 세 가지 주의</h3>
+<div class="step"><span class="n">1</span><div><b>음수 나머지.</b> C에서 <code>-7 % 3</code> 은 <code>-1</code> 이다. m &gt; 0이면 <code>r = a % m; if (r &lt; 0) r += m;</code> 으로 정규화한다.</div></div>
+<div class="step"><span class="n">2</span><div><b>곱셈 오버플로.</b> m이 10<sup>9</sup> 이면 두 나머지의 곱이 10<sup>18</sup> 에 가까워진다. <code>int</code>로는 당연히 넘치고, <code>long long</code>이어야 겨우 들어온다. 곱하기 전에 양쪽을 먼저 정규화한다. 단 m이 매우 크면 나머지끼리의 곱도 넘칠 수 있다. 이 패턴은 m ≤ 1,000,000,007에서 안전하다.</div></div>
+<div class="step"><span class="n">3</span><div><b>m이 1인 경우.</b> 모든 나머지가 0이다. <code>result = 1</code> 로 시작하면 b가 0일 때 1을 출력해 틀린다. <code>result = 1 % m</code> 으로 시작하면 저절로 해결된다.</div></div>
+
+<h3>4.5 빠른 거듭제곱</h3>
+<pre><code><span class="cm">/* 전제: b >= 0, 1 <= m <= 1000000007 */</span>
+<span class="kw">long long</span> base = a % m, result = <span class="nm">1</span> % m;
+<span class="kw">if</span> (base &lt; 0) base += m;
+<span class="kw">while</span> (b &gt; <span class="nm">0</span>) {
+    <span class="kw">if</span> (b &amp; <span class="nm">1</span>) result = result * base % m;   <span class="cm">// 이 자리가 1이면 곱한다</span>
+    base = base * base % m;                  <span class="cm">// 다음 자리를 위해 제곱</span>
+    b &gt;&gt;= <span class="nm">1</span>;
+}</code></pre>
+<p>b가 10<sup>18</sup> 이어도 반복은 60번뿐이다. 02단원의 복잡도 감각으로 보면, O(b)와 O(log b)는 비교할 대상이 아니다.</p>
+
+<h3>4.6 이 단원의 함정 요약</h3>
+<table>
+<tr><th style="width:30%">함정</th><th>증상</th><th>처방</th></tr>
+<tr><td><code>i * i &lt;= n</code></td><td>큰 n에서 무한 반복 또는 오답</td><td><code>i &lt;= n / i</code></td></tr>
+<tr><td>1을 소수로 둠</td><td>소수 개수가 1 많음</td><td><code>comp[1] = 1</code></td></tr>
+<tr><td><code>a * b / g</code></td><td>큰 수에서 정의되지 않은 동작</td><td><code>a / g * b</code> (최종 범위 확인)</td></tr>
+<tr><td>음수 나머지</td><td>음수가 섞인 입력에서만 오답</td><td><code>r = a % m; if (r &lt; 0) r += m;</code></td></tr>
+<tr><td>곱셈 오버플로</td><td>m이 클 때만 오답</td><td>나머지의 곱도 범위 확인</td></tr>
+<tr><td>m = 1 처리</td><td>b = 0 일 때 1을 출력</td><td><code>result = 1 % m</code></td></tr>
+</table>
+
+<h2 id="e">5. 자체 예제</h2>
+<p class="lead">수정본의 전체 C 프로그램 11개를 GCC C11로 경고 없이 컴파일하고, 본문 입출력 예제 및 일부 무작위 입력을 검증했다.</p>
+<div class="q"><span class="tag">예제 1 · 약수의 개수와 합</span>
+<p>N이 주어진다 (1 ≤ N ≤ 10<sup>12</sup>). N의 약수의 개수와 모든 약수의 합을 공백으로 구분해 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>36</pre></div><div><b>출력 예</b><pre>9 91</pre></div></div><div class="io"><div><b>입력 예</b><pre>1000000000000</pre></div><div><b>출력 예</b><pre>169 2499694822171</pre></div></div>
+<h4>생각하는 순서</h4>
+<div class="step"><span class="n">1</span><div><b>먼저 추정한다.</b> N이 10<sup>12</sup> 이므로 1부터 N까지 도는 것은 불가능하다. 하지만 √N 까지면 10<sup>6</sup> 번이고, 02단원 기준으로 충분히 가능하다.</div></div>
+<div class="step"><span class="n">2</span><div>약수가 짝을 이루므로 i를 찾으면 N/i도 같이 센다. 다만 N이 제곱수일 때 한가운데 약수는 하나뿐이므로 두 번 세지 않도록 분기한다.</div></div>
+<div class="step"><span class="n">3</span><div>조건을 <code>i &lt;= n / i</code> 로 쓴다. 이 예제의 long long 범위에서는 제곱도 안전하지만, 더 큰 제한에 대비해 나눗셈 조건을 쓴다.</div></div>
+<pre><code>/* 예제 3-1. 약수의 개수와 합
+   입력: N  (1 &lt;= N &lt;= 10^12)
+   출력: N의 약수의 개수와 모든 약수의 합을 공백으로 구분해 한 줄에
+   핵심: 약수는 짝을 이룬다. d가 약수면 N/d도 약수다.
+         그래서 sqrt(N) 까지만 보면 되고, 조건은 i*i &lt;= N 이 아니라 i &lt;= N/i 로 쓴다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    long long n, i, cnt = 0, sum = 0;
+    if (scanf(&quot;%lld&quot;, &amp;n) != 1) return 0;
+
+    for (i = 1; i &lt;= n / i; i++) {          /* i*i &lt;= n 은 i가 크면 넘친다 */
+        if (n % i == 0) {
+            long long j = n / i;
+            if (i == j) { cnt += 1; sum += i; }        /* 제곱수의 한가운데 약수 */
+            else        { cnt += 2; sum += i + j; }    /* 짝으로 두 개 */
+        }
+    }
+    printf(&quot;%lld %lld\n&quot;, cnt, sum);
+    return 0;
+}</code></pre>
+<div class="trap"><b>제곱수 경계</b> 36에서 i = 6 일 때 N/i 도 6이다. 여기서 <code>cnt += 2</code> 를 하면 약수 개수가 10으로 나와 틀린다. 36, 1, 4 같은 제곱수를 반드시 시험 입력에 넣는다.</div>
+<div class="ok"><b>검증</b> 1→(1, 1), 12→(6, 28), 36→(9, 91), 97→(2, 98), 10<sup>12</sup>→(169, 2499694822171), 10<sup>12</sup> 근처의 소수 999999999989→(2, 999999999990). 모두 파이썬 완전탐색과 일치.</div>
+</div>
+<div class="q"><span class="tag">예제 2 · 에라토스테네스의 체와 소인수분해</span>
+<p>N이 주어진다 (2 ≤ N ≤ 10<sup>6</sup>). 첫 줄에 N 이하의 소수의 개수를, 둘째 줄에 N의 소인수분해 결과를 "밑^지수" 꼴로 공백으로 구분해 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>360</pre></div><div><b>출력 예</b><pre>72
+2^3 3^2 5^1</pre></div></div><div class="io"><div><b>입력 예</b><pre>97</pre></div><div><b>출력 예</b><pre>25
+97^1</pre></div></div>
+<h4>생각하는 순서</h4>
+<p>두 가지를 한 프로그램에서 한다. 체는 소수를 <b>전부</b> 구할 때 쓰고, 소인수분해는 <b>한 수</b>를 분해할 때 쓴다. 쓰임이 다르다.</p>
+<div class="step"><span class="n">1</span><div>체: 2부터 √N 까지, 아직 지워지지 않은 수 i를 만나면 i·i부터 i씩 뛰며 지운다.</div></div>
+<div class="step"><span class="n">2</span><div>소인수분해: 2부터 차례로 나누어 보되, 나누어떨어지면 <b>더 나누어지지 않을 때까지</b> 나눈다. 이렇게 하면 합성수가 약수로 잡히는 일이 없다. 4로 나누려 할 때는 이미 2를 다 뽑아냈기 때문이다.</div></div>
+<div class="step"><span class="n">3</span><div>반복이 끝났는데 남은 값이 1보다 크면, 그것은 현재 남은 값 자체가 소수라는 뜻이다. 원래 N의 제곱근보다 클 필요는 없다(예: 12의 마지막 소인수 3). 이 경우를 빼먹으면 97 같은 큰 소수가 출력되지 않는다.</div></div>
+<pre><code>/* 예제 3-2. 에라토스테네스의 체와 소인수분해
+   입력: N  (2 &lt;= N &lt;= 1000000)
+   출력: 첫 줄에 N 이하의 소수의 개수
+         둘째 줄에 N의 소인수분해 결과를 &quot;밑^지수&quot; 꼴로 공백으로 구분해
+   핵심: 체는 소수의 배수를 지워 나간다. 1은 소수가 아니므로 처음부터 제외한다. */
+#include &lt;stdio.h&gt;
+#define MAXN 1000000
+
+static char comp[MAXN + 1];      /* comp[v] = 1 이면 소수가 아님 */
+
+int main(void) {
+    long long n, i, j;
+    if (scanf(&quot;%lld&quot;, &amp;n) != 1) return 0;
+
+    comp[0] = comp[1] = 1;                     /* 0과 1은 소수가 아니다 */
+    for (i = 2; i &lt;= n / i; i++)               /* i*i &lt;= n 과 같되 넘치지 않는다 */
+        if (!comp[i])
+            for (j = i * i; j &lt;= n; j += i)    /* i*i 부터 지운다. 그 앞은 이미 지워졌다 */
+                comp[j] = 1;
+
+    long long cnt = 0;
+    for (i = 2; i &lt;= n; i++) if (!comp[i]) cnt++;
+    printf(&quot;%lld\n&quot;, cnt);
+
+    /* 소인수분해: 2부터 나누어 보되 나누어떨어지면 끝까지 나눈다 */
+    long long m = n, first = 1;
+    for (i = 2; i &lt;= m / i; i++) {
+        if (m % i) continue;
+        int e = 0;
+        while (m % i == 0) { m /= i; e++; }
+        printf(first ? &quot;%lld^%d&quot; : &quot; %lld^%d&quot;, i, e);
+        first = 0;
+    }
+    if (m &gt; 1) printf(first ? &quot;%lld^1&quot; : &quot; %lld^1&quot;, m);   /* 남은 큰 소인수 하나 */
+    printf(&quot;\n&quot;);
+    return 0;
+}</code></pre>
+<div class="ok"><b>검증</b> N = 10<sup>6</sup> 에서 소수 개수 78,498 — 알려진 π(10<sup>6</sup>) 값과 일치. 소인수분해도 360 = 2³·3²·5, 97 = 97¹ 로 파이썬 결과와 일치.</div>
+</div>
+<div class="q"><span class="tag">예제 3 · 모듈러 거듭제곱</span>
+<p>a, b, m이 주어진다 (0 ≤ a ≤ 10<sup>9</sup>, 0 ≤ b ≤ 10<sup>18</sup>, 1 ≤ m ≤ 1,000,000,007). a<sup>b</sup> 를 m으로 나눈 나머지를 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>2 100 100</pre></div><div><b>출력 예</b><pre>76</pre></div></div><div class="io"><div><b>입력 예</b><pre>2 1000000000000000000 1000000007</pre></div><div><b>출력 예</b><pre>719476260</pre></div></div>
+<p>b가 10<sup>18</sup> 이므로 a를 b번 곱하는 것은 생각할 수도 없다. 지수를 반으로 접어 60번 안에 끝낸다.</p>
+<pre><code>/* 예제 3-3. 모듈러 거듭제곱
+   입력: a b m  (0 &lt;= a &lt;= 10^9, 0 &lt;= b &lt;= 10^18, 1 &lt;= m &lt;= 1000000007)
+   출력: a^b 를 m으로 나눈 나머지
+   핵심: b를 반으로 접어 가며 곱한다. 곱셈 횟수가 b번이 아니라 log b 번이 된다.
+         a^b = (a^(b/2))^2 이고, b가 홀수면 a를 한 번 더 곱한다. */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    long long a, b, m, result = 1, base;
+    if (scanf(&quot;%lld %lld %lld&quot;, &amp;a, &amp;b, &amp;m) != 3) return 0;
+
+    base = a % m;                    /* 먼저 줄여 둔다 */
+    result = 1 % m;                  /* m == 1 이면 답이 0 이어야 한다 */
+
+    while (b &gt; 0) {
+        if (b &amp; 1) result = result * base % m;   /* 지금 자리가 1이면 곱한다 */
+        base = base * base % m;                  /* 다음 자리를 위해 제곱 */
+        b &gt;&gt;= 1;
+    }
+    printf(&quot;%lld\n&quot;, result);
+    return 0;
+}</code></pre>
+<div class="note"><b>세 가지 경계</b> b = 0 이면 답은 1 (단 m = 1 이면 0). a = 0 이고 b = 0 이면 이 문제에서는 0의 0제곱을 1로 정의하므로 1 % m을 낸다 — 0<sup>0</sup> 을 1로 보는 관례이며 파이썬 <code>pow</code>도 같다. m = 1 이면 무조건 0이고, <code>result = 1 % m</code> 으로 시작했기 때문에 저절로 처리된다.</div>
+<div class="ok"><b>검증</b> 무작위 입력 500회에 대해 파이썬 <code>pow(a, b, m)</code> 과 대조해 전부 일치. 1교시형 1번의 2<sup>100</sup> mod 100 = 76 도 이 코드로 확인할 수 있다.</div>
+</div>
+
+<h2 id="p">6. 연계 문제</h2>
+<p class="lead">자체 연습용 문제와 기준 정답 코드를 제공한다. 별도 채점 스크립트와 테스트 데이터는 이 HTML에 포함되지 않는다.</p>
+<div class="panel tight"><b style="color:var(--acc2);font-size:13px">채점 방법</b>
+<pre style="margin:8px 0 0"><code>gcc -std=c11 -O2 -Wall -Wextra main.c -o main
+./main  # Windows: main.exe</code></pre></div>
+<div class="q"><span class="tag">연계 1 (p1) · N개 수의 최대공약수와 최소공배수</span>
+<p>N이 주어지고 (2 ≤ N ≤ 100,000), 다음 줄에 N개의 정수가 주어진다 (1 ≤ 값 ≤ 10<sup>9</sup>). 최소공배수는 10<sup>18</sup> 이하임이 보장된다. 모든 수의 최대공약수와 최소공배수를 공백으로 구분해 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>3
+12 18 24</pre></div><div><b>출력 예</b><pre>6 72</pre></div></div><div class="io"><div><b>입력 예</b><pre>2
+7 13</pre></div><div><b>출력 예</b><pre>1 91</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>셋 이상의 최대공약수는 둘씩 접으면 된다. gcd(a, b, c) = gcd(gcd(a, b), c) 이고, 이것이 성립하는 이유는 세 수의 공약수 집합이 "a와 b의 공약수 중 c도 나누는 것"과 같기 때문이다.</p>
+<p><code>gcd(0, v) = v</code> 라는 성질 덕분에 <b>0에서 시작해 차례로 접으면</b> 첫 원소를 따로 처리할 필요가 없다. 반복문 안에 특별한 경우가 사라진다.</p>
+<pre><code>/* 연계 1 (p1) · N개 수의 최대공약수와 최소공배수
+   입력: N (2 &lt;= N &lt;= 100000), 다음 줄에 N개 정수 (1 &lt;= 값 &lt;= 10^9)
+         최소공배수는 10^18 이하임이 보장된다.
+   출력: 최대공약수와 최소공배수를 공백으로 구분해 한 줄에
+   핵심: 셋 이상의 gcd는 둘씩 차례로 접으면 된다. gcd(a,b,c) = gcd(gcd(a,b),c)
+         lcm도 마찬가지이지만, 곱하기 전에 먼저 나누어야 넘치지 않는다. */
+#include &lt;stdio.h&gt;
+
+static long long gcd(long long a, long long b) {
+    while (b) { long long t = a % b; a = b; b = t; }
+    return a;
+}
+
+int main(void) {
+    int n, i;
+    long long v, g = 0, l = 1;
+
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%lld&quot;, &amp;v) != 1) return 0;
+        g = gcd(g, v);                 /* gcd(0, v) = v 이므로 0으로 시작해도 된다 */
+        l = l / gcd(l, v) * v;         /* 먼저 나누고 나중에 곱한다 */
+    }
+    printf(&quot;%lld %lld\n&quot;, g, l);
+    return 0;
+}</code></pre>
+<div class="trap"><b>오버플로</b> <code>l = l * v / gcd(l, v)</code> 로 쓰면 l이 10<sup>18</sup> 가까이 커졌을 때 곱하는 순간 넘친다. <code>l / gcd(l, v) * v</code> 로 써야 한다. l이 gcd로 나누어떨어지므로 이 나눗셈에는 손실이 없다.</div>
+<p style="font-size:13px;color:var(--mute)">복잡도 O(N log(최댓값)). 공간복잡도 O(1).</p>
+</div></details>
+</div>
+<div class="q"><span class="tag">연계 2 (p2) · 서로 다른 소인수가 K개인 수 세기</span>
+<p>N과 K가 주어진다 (2 ≤ N ≤ 10<sup>6</sup>, 1 ≤ K ≤ 7). 2 이상 N 이하의 정수 중 <b>서로 다른 소인수의 개수가 정확히 K개</b>인 수가 몇 개인지 출력하라. 예를 들어 12 = 2²·3 의 서로 다른 소인수는 2와 3 두 개다.</p>
+<div class="io"><div><b>입력 예</b><pre>30 2</pre></div><div><b>출력 예</b><pre>12</pre></div></div><div class="io"><div><b>입력 예</b><pre>30 3</pre></div><div><b>출력 예</b><pre>1</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>수마다 소인수분해하면 N개의 수에 대해 각각 √N 번이므로 10<sup>6</sup> × 10<sup>3</sup> = 10<sup>9</sup> 번이다. 02단원 기준으로 불가능하다.</p>
+<p><b>체를 뒤집는다.</b> 소수 p를 찾을 때마다 p의 모든 배수에 "소인수 하나 추가"를 표시한다. 그러면 모든 수의 소인수 개수가 한 번에 구해진다.</p>
+<pre><code>/* 연계 2 (p2) · 서로 다른 소인수가 정확히 k개인 수 세기
+   입력: N K  (2 &lt;= N &lt;= 1000000, 1 &lt;= K &lt;= 7)
+   출력: 2 이상 N 이하의 정수 중 서로 다른 소인수가 정확히 K개인 수의 개수
+   핵심: 수마다 소인수분해하면 느리다. 체를 뒤집어서, 소수 p를 찾을 때마다
+         p의 모든 배수에 &#x27;소인수 하나 추가&#x27; 를 표시한다. */
+#include &lt;stdio.h&gt;
+#define MAXN 1000000
+
+static int omega[MAXN + 1];      /* omega[v] = v의 서로 다른 소인수의 개수 */
+
+int main(void) {
+    int n, k, i, j, cnt = 0;
+    if (scanf(&quot;%d %d&quot;, &amp;n, &amp;k) != 2) return 0;
+
+    for (i = 2; i &lt;= n; i++)
+        if (omega[i] == 0)                       /* 아직 표시가 없으면 i는 소수다 */
+            for (j = i; j &lt;= n; j += i)
+                omega[j]++;                      /* i를 소인수로 갖는 모든 수에 1 */
+
+    for (i = 2; i &lt;= n; i++) if (omega[i] == k) cnt++;
+    printf(&quot;%d\n&quot;, cnt);
+    return 0;
+}</code></pre>
+<p>핵심은 <code>omega[i] == 0</code> 이면 i가 소수라는 판정이다. i보다 작은 소인수가 하나라도 있었다면 이미 표시가 되어 있을 것이기 때문이다. 별도의 소수 판별이 필요 없다.</p>
+<div class="note"><b>지우기 시작점이 다르다</b> 일반 체는 i·i부터 지우지만 여기서는 <b>i부터</b> 센다. 개수를 세는 것이므로 i 자신도 자기 소인수를 하나 갖기 때문이다. 복잡도는 조화급수 합이 되어 O(N log log N) 이다.</div>
+<div class="ok"><b>검증</b> N = 30 에서 K = 1, 2, 3 이 각각 16, 12, 1 — 파이썬 완전탐색과 일치. 30 = 2·3·5 가 유일하게 소인수 3개다. N = 10<sup>6</sup> 에서 K = 1 이 78,734개(소수와 소수의 거듭제곱), K = 7 이 8개. 공간복잡도 O(N).</div>
+</div></details>
+</div>
+<div class="q"><span class="tag">연계 3 (p3) · 1000자리 수의 나머지</span>
+<p>첫 줄에 최대 1000자리의 음이 아닌 정수 N이 주어진다. 둘째 줄에 m이 주어진다 (1 ≤ m ≤ 10<sup>9</sup>).</p>
+<p>첫 줄에 N % m 을, 둘째 줄에 N이 3의 배수이면 1 아니면 0을, 셋째 줄에 N이 11의 배수이면 1 아니면 0을 출력하라.</p>
+<div class="io"><div><b>입력 예</b><pre>123456789
+1000</pre></div><div><b>출력 예</b><pre>789
+1
+0</pre></div></div><div class="io"><div><b>입력 예</b><pre>121
+5</pre></div><div><b>출력 예</b><pre>1
+0
+1</pre></div></div>
+<details><summary>기준 정답 코드와 해설 보기</summary><div class="bd">
+<p>1000자리 수는 C의 일반적인 고정 폭 정수형에 들어가지 않는다. 하지만 <b>나머지만 알면 되므로 전체를 담을 필요가 없다.</b> 합동식에서 덧셈과 곱셈이 보존되기 때문이다.</p>
+<p>왼쪽 자리부터 하나씩 읽으며 다음을 반복한다.</p>
+<div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">
+r ← (r × 10 + 자릿수) mod m
+</div>
+<p>1234를 읽는다면 r은 1 → 12 → 123 → 1234 로 자라는데, 매번 mod m 으로 줄여도 최종 나머지가 같다. 그래서 r은 언제나 m보다 작게 유지된다.</p>
+<p>3과 11의 배수 판정도 같은 원리다. 10 ≡ 1 (mod 3) 이므로 모든 자리의 가중치가 1이 되어 <b>자릿수의 합</b>만 보면 된다. 10 ≡ −1 (mod 11) 이므로 가중치가 1, −1 로 번갈아 바뀌어 <b>번갈아 더하고 뺀 값</b>을 보면 된다.</p>
+<pre><code>/* 연계 3 (p3) · 아주 큰 수의 나머지
+   입력: 첫 줄에 최대 1000자리의 음이 아닌 정수 N (선행 0도 허용)
+         둘째 줄에 m  (1 &lt;= m &lt;= 10^9)
+   출력: 첫 줄에 N % m
+         둘째 줄에 N이 3의 배수이면 1, 아니면 0
+         셋째 줄에 N이 11의 배수이면 1, 아니면 0
+   핵심: N을 수로 담을 수 없으니 자릿수를 왼쪽부터 읽으며 나머지를 이어 간다.
+         r = (r * 10 + 자릿수) % m 이 성립하는 근거가 합동식이다. */
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#define MAXLEN 1005
+
+int main(void) {
+    static char s[MAXLEN];
+    long long m, r = 0, digit_sum = 0, alt = 0;
+    int i, len, sign;
+
+    if (scanf(&quot;%1000s&quot;, s) != 1) return 0;
+    if (scanf(&quot;%lld&quot;, &amp;m) != 1) return 0;
+    len = (int)strlen(s);
+
+    for (i = 0; i &lt; len; i++) {
+        int d = s[i] - &#x27;0&#x27;;
+        r = (r * 10 + d) % m;          /* 자릿수를 하나씩 붙여 나간다 */
+        digit_sum += d;                 /* 3의 배수 판정: 자릿수의 합 */
+        /* 11의 배수 판정: 오른쪽부터 번갈아 더하고 뺀 값 */
+        sign = ((len - 1 - i) % 2 == 0) ? 1 : -1;
+        alt += sign * d;
+    }
+    printf(&quot;%lld\n&quot;, r);
+    printf(&quot;%d\n&quot;, digit_sum % 3 == 0 ? 1 : 0);
+    printf(&quot;%d\n&quot;, alt % 11 == 0 ? 1 : 0);
+    return 0;
+}</code></pre>
+<div class="trap"><b>곱셈 오버플로</b> m이 10<sup>9</sup> 이면 r은 최대 10<sup>9</sup> − 1 이고 <code>r * 10</code> 은 10<sup>10</sup> 이다. <code>int</code>로는 넘친다. <code>long long</code>이어야 한다.</div>
+<div class="ok"><b>검증</b> 자릿수를 1, 2, 5, 50, 500, 1000 으로 섞어 무작위 400회를 파이썬과 대조해 전부 일치. 0을 넣으면 3의 배수와 11의 배수 모두 1이 나오는 것도 확인했다(0은 모든 수의 배수다).</div>
+</div></details>
+</div>
+
+<h2 id="x">7. 연습문제</h2>
+<p class="lead">개념 3 · 코드 추적 2 · 구현 3 · 심화 2. 답을 펼치기 전에 반드시 손으로 먼저 쓴다.</p>
+<div class="q"><span class="tag">개념 1</span><p>gcd(a, b) = gcd(b, a mod b) 가 성립하는 이유를 설명하라. 그리고 이 성질을 써서 gcd(1071, 462)를 단계별로 구하라.</p><details><summary>해설 보기</summary><div class="bd"><p><b>이유.</b> a = qb + r 이라 하자 (r = a mod b).</p><p>a와 b의 공약수 d는 r = a − qb 도 나눈다. 따라서 d는 b와 r의 공약수다.</p><p>거꾸로 b와 r의 공약수 e는 a = qb + r 도 나눈다. 따라서 e는 a와 b의 공약수다.</p><p>두 쌍의 <b>공약수 집합이 완전히 같으므로</b> 그중 가장 큰 것도 같다.</p><p><b>단계.</b></p><pre><code>gcd(1071, 462)   1071 = 2 x 462 + 147
+gcd(462, 147)     462 = 3 x 147 +  21
+gcd(147,  21)     147 = 7 x  21 +   0
+gcd = 21</code></pre><p>세 단계 만에 끝났다. 수가 한 단계마다 급격히 줄어드는 것이 호제법이 빠른 이유다.</p></div></details></div>
+<div class="q"><span class="tag">개념 2</span><p>1은 왜 소수가 아닌가? "1보다 큰 자연수 중 1과 자기 자신만을 약수로 갖는 수"라는 정의에서 "1보다 큰"을 빼면 어떤 문제가 생기는지 구체적으로 설명하라.</p><details><summary>해설 보기</summary><div class="bd"><p>소인수분해의 <b>유일성</b>이 깨진다.</p><p>12 = 2² × 3 이 유일한 분해인데, 1을 소수로 치면 12 = 1 × 2² × 3 = 1² × 2² × 3 = 1³ × 2² × 3 … 처럼 무한히 많은 분해가 생긴다.</p><p>코드에서도 바로 문제가 된다. 에라토스테네스의 체에서 1을 소수로 두면 1의 배수, 즉 모든 수를 지우게 되어 소수가 하나도 남지 않는다. 그래서 <code>comp[1] = 1</code> 을 반드시 먼저 적는다.</p><div class="note"><b>같은 이유로</b> 0도 소수가 아니고, 음수도 소수로 다루지 않는다. 소수는 2부터 시작한다.</div></div></details></div>
+<div class="q"><span class="tag">개념 3</span><p>합동식에서 덧셈과 곱셈은 보존되지만 나눗셈은 보존되지 않는다. 나눗셈이 깨지는 구체적인 반례를 하나 들어라.</p><details><summary>해설 보기</summary><div class="bd"><p>m = 10 에서 보자. 20 ≡ 0, 4 ≡ 4 이고 20 / 4 = 5 다.</p><p>그런데 나머지끼리 나누면 0 / 4 = 0 이 되어 5와 다르다.</p><p>더 분명한 예: m = 6 에서 2 × 4 = 8 ≡ 2 이고 2 × 1 = 2 ≡ 2 다. 양변을 2로 나누면 4 ≡ 1 (mod 6) 이 되어야 하는데 4와 1은 6으로 나눈 나머지가 다르다.</p><p><b>왜 그런가.</b> 2와 6이 서로소가 아니기 때문이다. m과 서로소인 수로만 "나누기"가 가능하며, 그 나누기는 실제로는 <b>역원을 곱하는 것</b>이다. 역원을 구하는 방법이 심화 1의 확장 유클리드다.</p></div></details></div>
+<div class="q"><span class="tag">추적 1</span><p>유클리드 호제법으로 gcd(252, 105)를 구하는 과정을 표로 적어라. 각 단계의 a, b, a mod b 를 모두 쓰라.</p><details><summary>해설 보기</summary><div class="bd"><table><tr><th class="c">단계</th><th class="c">a</th><th class="c">b</th><th class="c">a = qb + r</th><th class="c">a mod b</th></tr><tr><td class="c">1</td><td class="c">252</td><td class="c">105</td><td class="c">252 = 2×105 + 42</td><td class="c">42</td></tr><tr><td class="c">2</td><td class="c">105</td><td class="c">42</td><td class="c">105 = 2×42 + 21</td><td class="c">21</td></tr><tr><td class="c">3</td><td class="c">42</td><td class="c">21</td><td class="c">42 = 2×21 + 0</td><td class="c">0</td></tr></table><p>b가 0이 되었을 때의 a, 즉 <b>21</b>이 최대공약수다. 252 = 2²·3²·7, 105 = 3·5·7 이므로 공통 부분은 3·7 = 21 로 확인된다.</p><p>최소공배수는 252 / 21 × 105 = 12 × 105 = <b>1260</b> 이다.</p></div></details></div>
+<div class="q"><span class="tag">추적 2</span><p>빠른 거듭제곱으로 3<sup>13</sup> mod 1000 을 구하는 과정을 단계별로 적어라. 각 단계의 b, result, base 를 모두 쓰라.</p><pre><code>base = a % m;  result = 1 % m;
+while (b &gt; 0) {
+    if (b &amp; 1) result = result * base % m;
+    base = base * base % m;
+    b &gt;&gt;= 1;
+}</code></pre><details><summary>해설 보기</summary><div class="bd"><p>13 = 1101₂ 이다.</p><table><tr><th class="c">단계</th><th class="c">b</th><th class="c">b가 홀수?</th><th class="c">result</th><th class="c">base (갱신 후)</th></tr><tr><td class="c">시작</td><td class="c">13</td><td class="c">—</td><td class="c">1</td><td class="c">3</td></tr><tr><td class="c">1</td><td class="c">13</td><td class="c">예</td><td class="c">1×3 = 3</td><td class="c">9</td></tr><tr><td class="c">2</td><td class="c">6</td><td class="c">아니오</td><td class="c">3</td><td class="c">81</td></tr><tr><td class="c">3</td><td class="c">3</td><td class="c">예</td><td class="c">3×81 = 243</td><td class="c">6561 mod 1000 = 561</td></tr><tr><td class="c">4</td><td class="c">1</td><td class="c">예</td><td class="c">243×561 = 136323 → <b>323</b></td><td class="c">721</td></tr></table><p>답은 <b>323</b>이다. 실제로 3<sup>13</sup> = 1,594,323 이고 끝 세 자리가 323이다.</p><p>반복이 13회가 아니라 <b>4단계</b>로 끝난 것에 주목하라. 지수가 10<sup>18</sup>이어도 60단계면 된다.</p></div></details></div>
+<div class="q"><span class="tag">구현 1</span><p>N이 주어진다 (2 ≤ N ≤ 10<sup>6</sup>). N 이하의 소수의 개수를 출력하라. 각 수를 따로 소수 판별하지 말고 체를 쓰라.</p><details><summary>해설 보기</summary><div class="bd"><p>예제 2의 앞부분이 그대로 답이다. 핵심은 세 가지다.</p><pre><code>comp[0] = comp[1] = 1;              // 1은 소수가 아니다
+for (i = 2; i &lt;= n / i; i++)        // 바깥은 √N 까지
+    if (!comp[i])
+        for (j = i * i; j &lt;= n; j += i) // i*i 부터 지운다
+            comp[j] = 1;</code></pre><h4>전체 정답 C 코드</h4><pre><code>#include &lt;stdio.h&gt;
+#define MAXN 1000000
+static char comp[MAXN + 1];
+int main(void) {
+    int n, cnt = 0;
+    if (scanf(&quot;%d&quot;, &amp;n) != 1) return 0;
+    comp[0] = comp[1] = 1;
+    for (int i = 2; i &lt;= n / i; i++)
+        if (!comp[i])
+            for (int j = i * i; j &lt;= n; j += i) comp[j] = 1;
+    for (int i = 2; i &lt;= n; i++) if (!comp[i]) cnt++;
+    printf(&quot;%d\n&quot;, cnt);
+    return 0;
+}</code></pre><p>N = 10<sup>6</sup> 에서 78,498개다. 이 값은 π(10<sup>6</sup>) 으로 알려진 값과 같다.</p><div class="trap"><b>자주 하는 실수</b> 바깥 반복을 N까지 돌리는 것. 답은 맞지만 불필요하게 느리다. 그리고 안쪽을 <code>j = i * 2</code> 부터 시작하면 이미 지워진 칸을 또 지나며 시간이 늘어난다.</div></div></details></div>
+<div class="q"><span class="tag">구현 2</span><p>두 정수 a, b가 주어진다 (1 ≤ a, b ≤ 10<sup>9</sup>). 최대공약수와 최소공배수를 출력하라. 최소공배수가 <code>int</code> 범위를 넘을 수 있음에 주의하라.</p><details><summary>해설 보기</summary><div class="bd"><pre><code>#include &lt;stdio.h&gt;
+static long long gcd(long long a, long long b) {
+    while (b) { long long t = a % b; a = b; b = t; }
+    return a;
+}
+int main(void) {
+    long long a, b;
+    if (scanf("%lld %lld", &amp;a, &amp;b) != 2) return 0;
+    long long g = gcd(a, b);
+    printf("%lld %lld\n", g, a / g * b);
+    return 0;
+}</code></pre><p>a와 b가 각각 10<sup>9</sup> 이하이면 최소공배수는 최대 10<sup>18</sup> 이하이다. 예를 들어 10억과 999,999,999는 서로소다. <code>int</code>는 약 21억까지이므로 반드시 <code>long long</code>이어야 한다.</p><div class="trap"><b>순서</b> <code>a * b / g</code> 는 이 문제에서는 long long으로 곱하면 안전하지만 int 곱셈은 넘칠 수 있다. 더 큰 입력에서는 long long도 넘칠 수 있다. <code>a / g * b</code> 로 쓴다.</div></div></details></div>
+<div class="q"><span class="tag">구현 3</span><p>N과 m이 주어지고 (1 ≤ N ≤ 100,000, 1 ≤ m ≤ 10<sup>9</sup>), 절댓값이 10<sup>9</sup> 이하인 정수 N개가 주어진다. 모든 수의 합을 m으로 나눈 나머지를 <b>0 이상 m 미만</b>으로 출력하라.</p><details><summary>해설 보기</summary><div class="bd"><p>합이 음수가 될 수 있다는 것이 전부다. C의 <code>%</code>는 음수에 대해 음수를 돌려주므로 마지막에 정규화한다.</p><pre><code>/* 연습 구현 3. 음수가 섞인 나머지 정규화
+   입력: N (1 &lt;= N &lt;= 100000), m (1 &lt;= m &lt;= 10^9), 다음 줄에 N개의 정수 (절댓값 10^9 이하)
+   출력: 모든 수의 합을 m으로 나눈 나머지 (0 이상 m 미만) */
+#include &lt;stdio.h&gt;
+int main(void) {
+    int n, i; long long m, v, s = 0;
+    if (scanf(&quot;%d %lld&quot;, &amp;n, &amp;m) != 2) return 0;
+    for (i = 0; i &lt; n; i++) {
+        if (scanf(&quot;%lld&quot;, &amp;v) != 1) return 0;
+        s = (s + v % m) % m;          /* 중간에 음수가 될 수 있다 */
+    }
+    printf(&quot;%lld\n&quot;, ((s % m) + m) % m);   /* 0 이상 m 미만으로 되돌린다 */
+    return 0;
+}</code></pre><p><code>3 7</code> / <code>-10 -10 -10</code> → 합 −30, −30 mod 7 은 C에서 −2 이지만 정규화하면 <b>5</b>. 파이썬의 <code>-30 % 7</code> 이 5인 것과 같다.</p><div class="note"><b>왜 중간에도 <code>% m</code> 을 하는가</b> N이 10만이고 각 값이 10<sup>9</sup> 이면 합이 10<sup>14</sup> 로 <code>long long</code> 안에 들어오기는 한다. 하지만 N이나 값의 범위가 조금만 커져도 넘치므로, 더할 때마다 줄이는 습관을 들인다.</div></div></details></div>
+<div class="q"><span class="tag">심화 1</span><p>두 정수 a, b가 주어진다 (1 ≤ a, b ≤ 10<sup>9</sup>). ax + by = gcd(a, b) 를 만족하는 정수 x, y를 하나 찾아 gcd와 함께 출력하라.</p><p>힌트: 유클리드 호제법을 거꾸로 되짚으면 x와 y가 따라 나온다.</p><details><summary>해설 보기</summary><div class="bd"><p>gcd(b, a mod b) 에 대한 해 (x₁, y₁)를 이미 알고 있다고 하자. 즉</p><pre><code>b·x₁ + (a mod b)·y₁ = g</code></pre><p>여기에 a mod b = a − (a/b)·b 를 대입한다.</p><pre><code>b·x₁ + (a − (a/b)·b)·y₁ = g
+a·y₁ + b·(x₁ − (a/b)·y₁) = g</code></pre><p>따라서 <b>x = y₁, y = x₁ − (a/b)·y₁</b> 이다. 기저는 b = 0 일 때로, a·1 + 0·0 = a 이므로 x = 1, y = 0 이다.</p><pre><code>/* 심화 1. 확장 유클리드 — ax + by = gcd(a, b) 의 해 하나 구하기
+   입력: a b  (1 &lt;= a, b &lt;= 10^9)
+   출력: gcd(a,b) 와 그것을 만드는 x, y 를 공백으로 구분해 한 줄에
+   핵심: gcd(a,b) = gcd(b, a%b) 를 거꾸로 되짚으면 x와 y가 따라 나온다. */
+#include &lt;stdio.h&gt;
+
+/* gcd를 돌려주고, *x 와 *y 에 a*x + b*y = gcd 를 만족하는 값을 넣는다 */
+static long long extgcd(long long a, long long b, long long *x, long long *y) {
+    if (b == 0) { *x = 1; *y = 0; return a; }     /* a*1 + 0*0 = a */
+    long long x1, y1;
+    long long g = extgcd(b, a % b, &amp;x1, &amp;y1);     /* b*x1 + (a%b)*y1 = g */
+    /* a%b = a - (a/b)*b 를 대입하면  a*y1 + b*(x1 - (a/b)*y1) = g */
+    *x = y1;
+    *y = x1 - (a / b) * y1;
+    return g;
+}
+
+int main(void) {
+    long long a, b, x, y;
+    if (scanf(&quot;%lld %lld&quot;, &amp;a, &amp;b) != 2) return 0;
+    long long g = extgcd(a, b, &amp;x, &amp;y);
+    printf(&quot;%lld %lld %lld\n&quot;, g, x, y);
+    return 0;
+}</code></pre><p>a = 240, b = 46 이면 g = 2, x = −9, y = 47 이 나온다. 확인하면 240×(−9) + 46×47 = −2160 + 2162 = 2 로 맞다.</p><div class="ok"><b>검증</b> 무작위 500쌍에 대해 (1) gcd가 파이썬 <code>math.gcd</code>와 같은지, (2) ax + by = g 가 실제로 성립하는지 두 가지를 모두 확인해 전부 통과.</div><div class="note"><b>어디에 쓰이는가</b> gcd(a, m) = 1 일 때 ax + my = 1 이므로 ax ≡ 1 (mod m) 이다. 이 x가 a의 <b>모듈러 역원</b>이고, 개념 3에서 "나눗셈이 안 된다"던 문제를 푸는 열쇠다. 조합 수를 소수로 나눈 나머지로 구할 때 쓰이며 19단원 DP 심화에서 다시 만난다.</div></div></details></div>
+<div class="q"><span class="tag">심화 2</span><p>N이 주어진다 (1 ≤ N ≤ 10<sup>18</sup>). N! 을 10진법으로 썼을 때 <b>끝에 붙는 0의 개수</b>를 구하라. N!을 실제로 계산하지 않고 푸는 방법을 찾아라.</p><details><summary>해설 보기</summary><div class="bd"><p>끝의 0 하나는 인수 10 하나이고, 10 = 2 × 5 다. N! 안에서 2는 5보다 훨씬 많으므로 <b>5가 몇 개 들어 있는지만 세면</b> 된다.</p><p>1부터 N까지 중 5의 배수가 ⌊N/5⌋ 개다. 그런데 25의 배수는 5를 두 개 갖고 있으므로 ⌊N/25⌋ 개를 더 세야 한다. 125의 배수는 세 개이므로 또 ⌊N/125⌋ 개를 더한다.</p><div class="panel" style="text-align:center;font-family:var(--mono);font-size:13.5px;color:var(--acc)">답 = ⌊N/5⌋ + ⌊N/25⌋ + ⌊N/125⌋ + ⌊N/625⌋ + …</div><pre><code>/* 심화 2. N! 의 끝에 붙는 0의 개수
+   입력: N  (1 &lt;= N &lt;= 10^18)
+   출력: N! 을 10진법으로 썼을 때 끝에 붙는 0의 개수
+   핵심: 끝의 0 하나는 10 = 2 x 5 하나다. N! 안에 2는 5보다 훨씬 많으므로
+         5가 몇 개 들어 있는지만 세면 된다.
+         5의 배수가 N/5개, 25의 배수가 N/25개 더, 125의 배수가 N/125개 더... */
+#include &lt;stdio.h&gt;
+
+int main(void) {
+    long long n, p, cnt = 0;
+    if (scanf(&quot;%lld&quot;, &amp;n) != 1) return 0;
+    for (p = 5; p &lt;= n; p *= 5) {
+        cnt += n / p;
+        if (p &gt; n / 5) break;        /* 다음 p*5 가 넘치기 전에 멈춘다 */
+    }
+    printf(&quot;%lld\n&quot;, cnt);
+    return 0;
+}</code></pre><p>N = 100 이면 20 + 4 = 24 개다. N = 25 면 5 + 1 = 6 개다. 25가 5를 두 개 갖는다는 것을 놓치면 5로 답해 틀린다.</p><div class="trap"><b>반복의 종료 조건</b> <code>p *= 5</code> 를 그냥 두면 더 큰 입력 범위에서는 p가 long long 범위를 넘어 정의되지 않은 동작이 발생할 수 있다. 이 문제의 제한에서는 다음 5의 거듭제곱도 표현 가능하지만 안전한 패턴을 사용한다. 다음 곱이 넘치기 전에 <code>p &gt; n / 5</code> 로 검사해 멈춘다. 4.1에서 본 것과 같은 요령이다.</div><div class="ok"><b>검증</b> 1→0, 5→1, 10→2, 25→6, 100→24, 12345→3082, 10<sup>18</sup>→249999999999999995. 모두 파이썬과 일치.</div></div></details></div>
+<h2>8. 수업 운영 메모 (A형 블록 240분)</h2>
+<table>
+<tr><th class="c" style="width:62px">시간</th><th>활동</th><th>산출물·점검</th></tr>
+<tr><td class="c">20분</td><td>사고력 워밍업 — 1교시형 2문항</td><td>2<sup>k</sup> mod 100 을 주기가 보일 때까지 손으로 적게 한다</td></tr>
+<tr><td class="c">35분</td><td>이론 2.1~2.5</td><td>호제법이 성립하는 이유를 학생이 말로 설명하게 한다</td></tr>
+<tr><td class="c">25분</td><td>손 추적 — gcd(252, 105), 3<sup>13</sup> mod 1000</td><td>단계표 2장</td></tr>
+<tr><td class="c">45분</td><td>C 구현 — 예제 1, 2</td><td>예제 1은 36, 1, 4 같은 제곱수를 반드시 넣어 보게 한다</td></tr>
+<tr><td class="c">10분</td><td>휴식</td><td></td></tr>
+<tr><td class="c">65분</td><td>자체 채점 — 필수 p1·p3 / 표준 p2 / 도전 심화 2</td><td>p3은 1000자리 입력을 직접 만들어 넣게 한다</td></tr>
+<tr><td class="c">30분</td><td>반례·오답</td><td>오버플로가 나는 입력을 각자 하나씩 찾아 적는다</td></tr>
+<tr><td class="c">10분</td><td>정리</td><td>실패 원인 분류표 기입</td></tr>
+</table>
+<div class="note"><b>교사 메모</b> 이 단원의 오답은 거의 전부 <b>큰 입력에서만</b> 드러난다. 작은 입력으로는 <code>i * i</code>도, <code>a * b / g</code>도 멀쩡히 돌아간다. 그래서 학생이 "맞았는데요"라고 말하는 순간이 가르칠 기회다. 자료형과 연산식에 따라 실제 오버플로가 가능한 경계값을 검토하고, 왜 정의되지 않은 동작이 발생하는지 <code>long long</code>의 한계 수치를 칠판에 적어 함께 계산한다. 01단원에서 "합이 범위를 넘는지 본다"고 배운 습관이 여기서 처음 실전이 된다.</div>
+<div class="note"><b>진도 조절</b> 2.5 빠른 거듭제곱과 심화 1 확장 유클리드는 분량이 크다. 시간이 모자라면 확장 유클리드는 다음 회차 워밍업으로 넘기고, 빠른 거듭제곱은 반드시 이 회차에 끝낸다. 이후 모듈러 계산 및 심화 정수론에서 활용되기 때문이다.</div>
+
+<footer>SCM - Ph.D KIM &nbsp;·&nbsp; 중등 정보올림피아드 융합 교육과정 &nbsp;·&nbsp; UNIT 03 정수론·모듈러</footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const n = document.createElement(t);
+  if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+const fmt = v => v.toLocaleString('en-US');
+function readInt(id, min, max) {
+  const raw = $(id).value.trim();
+  if (!/^-?\d{1,20}$/.test(raw)) return null;
+  const x = BigInt(raw);
+  return x >= min && x <= max ? x : null;
+}
+
+/* ---------- 실험실 1 : 유클리드 호제법 ---------- */
+$('gGo').onclick = () => {
+  let a = readInt('ga', 0n, 10n**18n);
+  let b = readInt('gb', 0n, 10n**18n);
+  if (a === null || b === null) { $('gOut').textContent = '0 이상 10^18 이하의 정수를 입력하세요.'; return; }
+  const A = a, B = b;
+  const box = $('gOut'); box.textContent = '';
+  if (a === 0n && b === 0n) { box.appendChild(el('p', null, '둘 다 0이면 최대공약수가 정의되지 않는다.')); return; }
+
+  const t = el('table');
+  const hr = el('tr'); ['단계', 'a', 'b', 'a = q·b + r', 'r = a mod b'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  t.appendChild(hr);
+  let step = 0;
+  while (b !== 0n) {
+    step++;
+    const q = a / b, r = a % b;
+    const tr = el('tr');
+    [String(step), fmt(a), fmt(b), `${fmt(a)} = ${fmt(q)}×${fmt(b)} + ${fmt(r)}`, fmt(r)]
+      .forEach((v, i) => tr.appendChild(el('td', 'c', v)));
+    if (r === 0n) tr.style.background = 'rgba(244,114,182,.12)';
+    t.appendChild(tr);
+    a = b; b = r;
+  }
+  box.appendChild(t);
+  const g = a;
+  const p = el('p', null,
+    `b가 0이 된 순간의 a, 즉 ${fmt(g)} 가 최대공약수다. 단계 수는 ${step}번.` +
+    (A && B ? `  최소공배수는 ${fmt(A)} / ${fmt(g)} × ${fmt(B)} = ${fmt(A / g * B)} 이다.` : ' 최소공배수는 0이다.'));
+  p.style.cssText = 'font-size:13px;color:#93a4c0;margin:9px 0 0';
+  box.appendChild(p);
+};
+
+/* ---------- 실험실 2 : 에라토스테네스의 체 ---------- */
+const SN = 60;
+let comp = [], killer = [], curP = 1, log = [];
+function sieveReset() {
+  comp = new Array(SN + 1).fill(false);
+  killer = new Array(SN + 1).fill(0);
+  comp[0] = comp[1] = true; killer[1] = -1;
+  curP = 1; log = [];
+  $('sStep').disabled = false;
+  $('sMsg').textContent = '2부터 시작한다. 1은 처음부터 소수가 아니다.';
+  drawSieve();
+  $('sOut').textContent = '아직 아무 수도 지우지 않았다. 버튼을 눌러 진행하라.';
+}
+function drawSieve() {
+  const g = $('sGrid'); g.textContent = '';
+  for (let v = 1; v <= SN; v++) {
+    const c = el('div', 'cell', String(v));
+    c.style.width = '34px'; c.style.height = '30px'; c.style.fontSize = '12px';
+    if (v === 1) { c.style.opacity = '.35'; c.style.textDecoration = 'line-through'; }
+    else if (comp[v]) {
+      c.style.textDecoration = 'line-through';
+      c.style.opacity = killer[v] === curP ? '1' : '.4';
+      if (killer[v] === curP) { c.classList.add('b'); }
+    } else { c.classList.add('ab'); }
+    g.appendChild(c);
+  }
+}
+$('sReset').onclick = sieveReset;
+$('sStep').onclick = () => {
+  let p = curP + 1;
+  while (p <= SN && comp[p]) p++;
+  if (p > SN || p > Math.floor(SN / p)) {
+    curP = SN + 1;
+    $('sStep').disabled = true;
+    const primes = [];
+    for (let v = 2; v <= SN; v++) if (!comp[v]) primes.push(v);
+    $('sMsg').textContent = `끝났다. √${SN} 보다 큰 수는 더 지울 것이 없다.`;
+    drawSieve();
+    $('sOut').textContent =
+      `1부터 ${SN} 까지의 소수 (${primes.length}개)\n` + primes.join(', ') +
+      `\n\n바깥 반복이 ${Math.floor(Math.sqrt(SN))} 까지만 돌면 되는 이유:\n` +
+      `  ${SN} 이하의 합성수는 반드시 √${SN} 이하의 소인수를 하나 갖는다.`;
+    return;
+  }
+  curP = p;
+  const killed = [];
+  for (let j = p * p; j <= SN; j += p) {
+    if (!comp[j]) { comp[j] = true; killer[j] = p; killed.push(j); }
+    else killed.push(j + '(이미)');
+  }
+  drawSieve();
+  const already = killed.filter(x => String(x).includes('이미'));
+  $('sMsg').textContent = `${p} 의 배수를 ${p}×${p} = ${p * p} 부터 지운다.`;
+  $('sOut').textContent =
+    `소수 ${p} 차례\n\n` +
+    `  시작점: ${p} × ${p} = ${p * p}\n` +
+    `  지운 수: ${killed.map(x => String(x)).join(', ') || '없음'}\n` +
+    (already.length ? `  이 중 ${already.length}개는 이미 지워져 있었다.\n` : '') +
+    `\n왜 ${p * p} 부터인가:\n` +
+    `  ${p}×k (2 ≤ k < ${p})는 k의 소인수 차례에서 이미 지워졌다.`;
+};
+sieveReset();
+
+/* ---------- 실험실 3 : 빠른 거듭제곱 ---------- */
+$('pGo').onclick = () => {
+  const a = readInt('pa', 0n, 10n**9n), m = readInt('pm', 1n, 1000000007n);
+  let b = readInt('pb', 0n, 10n**18n);
+  const box = $('pOut'); box.textContent = '';
+  if (a === null || b === null || m === null) {
+    box.appendChild(el('p', null, 'a: 0~10^9, b: 0~10^18, m: 1~1,000,000,007 범위의 정수를 입력하세요.')); return;
+  }
+  const bBin = b.toString(2);
+  let base = a % m, result = 1n % m, step = 0;
+  const t = el('table');
+  const hr = el('tr'); ['단계', 'b', 'b가 홀수?', 'result', 'base (갱신 후)'].forEach(h => hr.appendChild(el('th', 'c', h)));
+  t.appendChild(hr);
+  const tr0 = el('tr');
+  ['시작', String(b), '—', String(result), String(base)].forEach(v => tr0.appendChild(el('td', 'c', v)));
+  t.appendChild(tr0);
+  while (b > 0n) {
+    step++;
+    const odd = (b & 1n) === 1n;
+    const before = result;
+    if (odd) result = (result * base) % m;
+    const nb = (base * base) % m;
+    const tr = el('tr');
+    [String(step), String(b), odd ? '예' : '아니오',
+     odd ? `${before}×${base} → ${result}` : String(result), String(nb)]
+      .forEach(v => tr.appendChild(el('td', 'c', v)));
+    if (odd) tr.style.background = 'rgba(244,114,182,.10)';
+    t.appendChild(tr);
+    base = nb; b /= 2n;
+  }
+  box.appendChild(t);
+  const p = el('p', null,
+    `b = ${$('pb').value} 를 2진법으로 쓰면 ${bBin} 이다. 1인 자리마다 한 번씩 곱했다. ` +
+    `단순히 ${$('pb').value}번 곱하는 대신 ${step}단계로 끝났고, 답은 ${result} 이다.`);
+  p.style.cssText = 'font-size:13px;color:#93a4c0;margin:9px 0 0';
+  box.appendChild(p);
+};
+
+/* ---------- 실험실 4 : 나머지의 주기 ---------- */
+$('cGo').onclick = () => {
+  const a = readInt('ca', 0n, 10n**18n), m = readInt('cm', 1n, 10n**9n);
+  if (a === null || m === null) {
+    $('cOut').textContent = 'a: 0~10^18, m: 1~10^9 범위의 정수를 입력하세요.'; return;
+  }
+  const seen = new Map(), vals = [];
+  let v = 1n % m, k = 0, startK = -1, period = 0;
+  while (k < 400) {
+    v = (v * a) % m; k++;
+    vals.push(v);
+    if (seen.has(v)) { startK = seen.get(v); period = k - startK; break; }
+    seen.set(v, k);
+  }
+  const head = vals.slice(0, Math.min(vals.length, 40))
+    .map((x, i) => `a^${i + 1}=${x}`).join('  ');
+  let msg = `a = ${a}, m = ${m}\n\n` + head + (vals.length > 40 ? '  …' : '') + '\n\n';
+  if (period > 0) {
+    const cyc = vals.slice(startK - 1, startK - 1 + period);
+    msg += `k = ${startK} 에서 시작해 주기 ${period} 로 되풀이된다.\n` +
+           `  되풀이되는 부분: ${cyc.join(', ')}\n\n` +
+           `큰 지수 b에 대한 a^b mod m 은\n` +
+           `  b = 0이면 1 mod m, 1 ≤ b < ${startK}이면 앞부분을 직접 계산하고,\n` +
+           `  b ≥ ${startK} 이면 ${startK} + ((b − ${startK}) mod ${period}) 번째 값과 같다.`;
+  } else {
+    msg += '400단계 안에 되풀이가 나타나지 않았다. m을 작게 해서 다시 보라.';
+  }
+  msg += `\n\n나머지는 0부터 ${m - 1n} 까지 ${m}가지뿐이므로, 늦어도 ${m + 1n}단계 안에 반드시 되풀이된다.`;
+  $('cOut').textContent = msg;
+};
+$('gGo').click(); $('pGo').click(); $('cGo').click();
+</script>
+</body>
+</html>
